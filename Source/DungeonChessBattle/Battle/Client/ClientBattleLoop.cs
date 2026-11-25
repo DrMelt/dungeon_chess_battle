@@ -6,7 +6,6 @@ namespace DungeonChessBattle.Battle.Client;
 /// 客户端本地战斗循环（LES LocalSingleton）当前只承担展示取数：`Update`/`LateUpdate` 为空实现，
 /// 在线端不跑本地结算；`VisualUpdate` 每渲染帧按网络 ID 配对单位，以 <c>UnitPawn.SyncInto</c>
 /// 把 `UnitPawn` 的 SyncVar 读数回填进本地 `BattleScene`。移动、读条与伤害一律由服务端权威结算。
-/// 现状时序与已知偏差见 docs/flow/client-prediction.md。
 /// </summary>
 internal sealed class ClientBattleLoop(RoomBattleClient owner) : ILocalSingletonWithUpdate
 {

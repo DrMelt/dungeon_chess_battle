@@ -1,0 +1,7 @@
+# 开发规范
+
+修改源码与文档时遵循以下规范。
+
+- [架构](architecture.md)
+- [代码](code.md)
+- [文档](documentation.md)
