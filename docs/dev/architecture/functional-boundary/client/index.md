@@ -4,7 +4,7 @@
 
 ```mermaid
 flowchart TD
-    Client["客户端门面<br>Client/Client"]
+    Client["客户端门面<br>DungeonChessBattle/Client/Client"]
 ```
 
 | 子域 | 项目 | 文件 |

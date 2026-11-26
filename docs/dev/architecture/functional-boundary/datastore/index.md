@@ -4,8 +4,8 @@
 
 ```mermaid
 flowchart TD
-    Store["存储实现<br>DataStore/DataStore"]
-    StoreShared["存储抽象<br>DataStore/Shared"]
+    Store["存储实现<br>DungeonChessBattle/DataStore/DataStore"]
+    StoreShared["存储抽象<br>DungeonChessBattle/DataStore/Shared"]
 
     Store --> StoreShared
 ```

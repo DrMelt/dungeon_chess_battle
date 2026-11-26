@@ -4,7 +4,7 @@
 
 ```mermaid
 flowchart TD
-    Host["服务端宿主<br>Server/Host"]
+    Host["服务端宿主<br>DungeonChessBattle/Server/Host"]
 ```
 
 | 子域 | 项目 | 文件 |

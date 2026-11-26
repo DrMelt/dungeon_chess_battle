@@ -4,16 +4,16 @@
 
 ```mermaid
 flowchart TD
-    Shared["共用形状<br>Battle/Shared"]
-    Config["内容配置<br>Battle/Config/{Shared,Registry}"]
-    Runtime["运行时对象<br>Battle/Runtime/Shared"]
-    Logic["战斗世界<br>Battle/Logic"]
-    Entities["实体同步<br>Battle/Entities"]
-    ModContract["mod 接口<br>Battle/Mod/{Interface,Shared}"]
-    ModManager["mod 装配<br>Battle/Mod/Manager"]
-    Online["在线战斗客户端<br>Battle/Client"]
-    RoomContract["房间服务接口<br>Battle/Server/Shared"]
-    RoomServer["房间服务器<br>Battle/Server/Room"]
+    Shared["共用形状<br>DungeonChessBattle/Battle/Shared"]
+    Config["内容配置<br>DungeonChessBattle/Battle/Config/{Shared,Registry}"]
+    Runtime["运行时对象<br>DungeonChessBattle/Battle/Runtime/Shared"]
+    Logic["战斗世界<br>DungeonChessBattle/Battle/Logic"]
+    Entities["实体同步<br>DungeonChessBattle/Battle/Entities"]
+    ModContract["mod 接口<br>DungeonChessBattle/Battle/Mod/{Interface,Shared}"]
+    ModManager["mod 装配<br>DungeonChessBattle/Battle/Mod/Manager"]
+    Online["在线战斗客户端<br>DungeonChessBattle/Battle/Client"]
+    RoomContract["房间服务接口<br>DungeonChessBattle/Battle/Server/Shared"]
+    RoomServer["房间服务器<br>DungeonChessBattle/Battle/Server/Room"]
 
     Config --> Shared
     Runtime --> Shared

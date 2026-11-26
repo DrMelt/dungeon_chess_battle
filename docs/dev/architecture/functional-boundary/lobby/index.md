@@ -4,10 +4,10 @@
 
 ```mermaid
 flowchart TD
-    Shared["共用值类型<br>Lobby/Shared"]
-    Protocol["协议<br>Lobby/Protocol"]
-    Client["客户端<br>Lobby/Client"]
-    Server["服务器<br>Lobby/Server"]
+    Shared["共用值类型<br>DungeonChessBattle/Lobby/Shared"]
+    Protocol["协议<br>DungeonChessBattle/Lobby/Protocol"]
+    Client["客户端<br>DungeonChessBattle/Lobby/Client"]
+    Server["服务器<br>DungeonChessBattle/Lobby/Server"]
 
     Protocol --> Shared
     Client --> Protocol

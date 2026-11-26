@@ -4,11 +4,11 @@
 
 ```mermaid
 flowchart TD
-    Main["主工程<br>Engine/Game"]
-    Shared["共用展示形状<br>Engine/Shared"]
-    Display["展示注册表<br>Engine/Display/Registry"]
-    ModManager["mod 装配<br>Engine/Mod/Manager"]
-    ModContract["mod 接口<br>Engine/Mod/{Interface,Shared}"]
+    Main["主工程<br>DungeonChessBattle/Engine/Game"]
+    Shared["共用展示形状<br>DungeonChessBattle/Engine/Shared"]
+    Display["展示注册表<br>DungeonChessBattle/Engine/Display/Registry"]
+    ModManager["mod 装配<br>DungeonChessBattle/Engine/Mod/Manager"]
+    ModContract["mod 接口<br>DungeonChessBattle/Engine/Mod/{Interface,Shared}"]
 
     Main --> Shared
     Main --> Display

@@ -4,11 +4,11 @@
 
 ```mermaid
 flowchart TD
-    Format["格式定义<br>Replay/Shared"]
-    Protocol["协议<br>Replay/Protocol"]
-    Engine["回放引擎<br>Replay/Replay"]
-    Client["回放获取客户端<br>Replay/Client"]
-    Server["回放服务端<br>Replay/Server"]
+    Format["格式定义<br>DungeonChessBattle/Replay/Shared"]
+    Protocol["协议<br>DungeonChessBattle/Replay/Protocol"]
+    Engine["回放引擎<br>DungeonChessBattle/Replay/Replay"]
+    Client["回放获取客户端<br>DungeonChessBattle/Replay/Client"]
+    Server["回放服务端<br>DungeonChessBattle/Replay/Server"]
 
     Protocol --> Format
     Engine --> Format
