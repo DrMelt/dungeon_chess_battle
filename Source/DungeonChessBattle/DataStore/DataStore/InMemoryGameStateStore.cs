@@ -297,7 +297,7 @@ public sealed class InMemoryGameStateStore(ILoggerFactory loggerFactory) : IGame
         lock (GetRoomLock(roomId))
         {
             if (_roomPlayerIds.TryGetValue(roomId, out var ids))
-                return new Dictionary<string, string>(ids);
+                return [with(ids)];
             return [];
         }
     }

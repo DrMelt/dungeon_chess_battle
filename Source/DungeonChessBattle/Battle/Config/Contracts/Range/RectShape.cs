@@ -37,8 +37,8 @@ public sealed class RectShape : IRangeShape
         float tanX = Vector2.Dot(toCheck, direction);
         float tanY = VectorMath.Cross(toCheck, direction);
 
-        float closestX = System.Math.Clamp(tanX, NearClamp, FarClamp);
-        float closestY = System.Math.Clamp(tanY, FromLeft, ToRight);
+        float closestX = Math.Clamp(tanX, NearClamp, FarClamp);
+        float closestY = Math.Clamp(tanY, FromLeft, ToRight);
         float dx = tanX - closestX;
         float dy = tanY - closestY;
 
