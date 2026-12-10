@@ -1,5 +1,5 @@
-using DungeonChessBattle.Session.Shared;
-using BattlePhase = DungeonChessBattle.Battle.Shared.Combat.BattlePhase;
+using DungeonChessBattle.Session.Contracts;
+using BattlePhase = DungeonChessBattle.Battle.Contracts.Combat.BattlePhase;
 
 namespace DungeonChessBattle.Battle.Client;
 

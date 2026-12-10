@@ -1,4 +1,4 @@
-using DungeonChessBattle.Game.Shared.Display;
+using DungeonChessBattle.Game.Contracts.Display;
 
 namespace DungeonChessBattle.Game.Display.Registry;
 

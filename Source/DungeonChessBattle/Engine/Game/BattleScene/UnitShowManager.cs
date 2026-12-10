@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
-using DungeonChessBattle.Battle.Shared.Combat;
+using DungeonChessBattle.Battle.Contracts.Combat;
 using DungeonChessBattle.Game.GameAssets;
 using DungeonChessBattle.Game.Services;
 using Godot;

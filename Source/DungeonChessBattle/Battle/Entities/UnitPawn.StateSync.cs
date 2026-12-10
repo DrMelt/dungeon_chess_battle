@@ -1,7 +1,7 @@
-using DungeonChessBattle.Battle.Shared.Combat;
-using DungeonChessBattle.Battle.Shared.ValueObjects;
-using DungeonChessBattle.Battle.Runtime.Shared.Buffs;
-using DungeonChessBattle.Battle.Runtime.Shared.Combat;
+using DungeonChessBattle.Battle.Contracts.Combat;
+using DungeonChessBattle.Battle.Contracts.ValueObjects;
+using DungeonChessBattle.Battle.Runtime.Buffs;
+using DungeonChessBattle.Battle.Runtime.Combat;
 using DungeonChessBattle.Battle.Entities.SyncData;
 
 namespace DungeonChessBattle.Battle.Entities;

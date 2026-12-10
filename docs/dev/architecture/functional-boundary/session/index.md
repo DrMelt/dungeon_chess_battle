@@ -4,9 +4,9 @@
 
 ```mermaid
 flowchart TD
-    RoomId["房间标识类型<br>DungeonChessBattle/Session/Shared"]
+    RoomId["房间标识类型<br>DungeonChessBattle/Session/Contracts"]
 ```
 
 | 子域 | 项目 | 文件 |
 | --- | --- | --- |
-| 房间标识类型 | `DungeonChessBattle.Session.Shared` | [session-shared](session-shared.md) |
+| 房间标识类型 | `DungeonChessBattle.Session.Contracts` | [session-contracts](session-contracts.md) |

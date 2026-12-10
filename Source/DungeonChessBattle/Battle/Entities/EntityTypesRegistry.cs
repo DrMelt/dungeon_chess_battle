@@ -1,5 +1,5 @@
 using System.Numerics;
-using DungeonChessBattle.Battle.Shared.Math;
+using DungeonChessBattle.Battle.Contracts.Math;
 using LiteEntitySystem;
 
 namespace DungeonChessBattle.Battle.Entities;

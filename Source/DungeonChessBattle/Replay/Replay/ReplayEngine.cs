@@ -1,14 +1,14 @@
 using System.Numerics;
-using DungeonChessBattle.Battle.Shared.Combat;
-using DungeonChessBattle.Battle.Shared.Events;
-using DungeonChessBattle.Battle.Shared.ValueObjects;
-using DungeonChessBattle.Battle.Runtime.Shared.Combat;
+using DungeonChessBattle.Battle.Contracts.Combat;
+using DungeonChessBattle.Battle.Contracts.Events;
+using DungeonChessBattle.Battle.Contracts.ValueObjects;
+using DungeonChessBattle.Battle.Runtime.Combat;
 using DungeonChessBattle.Battle.Logic;
 using DungeonChessBattle.Battle.Logic.Control;
 using DungeonChessBattle.Battle.Logic.Movement;
-using DungeonChessBattle.Replay.Shared;
-using DungeonChessBattle.Battle.Config.Shared;
-using DungeonChessBattle.Battle.Config.Shared.Content;
+using DungeonChessBattle.Replay.Format;
+using DungeonChessBattle.Battle.Config.Contracts;
+using DungeonChessBattle.Battle.Config.Contracts.Content;
 using ErrorOr;
 
 namespace DungeonChessBattle.Replay;

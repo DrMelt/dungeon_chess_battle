@@ -1,9 +1,10 @@
 <Project>
   <PropertyGroup>
     <WarningsAsErrors>nullable</WarningsAsErrors>
+    <AnalysisMode>All</AnalysisMode>
     <EmitCompilerGeneratedFiles>true</EmitCompilerGeneratedFiles>
 
-    <Version>0.10.4</Version>
+    <Version>0.11.0</Version>
     <AssemblyVersion>$(Version)</AssemblyVersion>
 
     <IsPackable>false</IsPackable>

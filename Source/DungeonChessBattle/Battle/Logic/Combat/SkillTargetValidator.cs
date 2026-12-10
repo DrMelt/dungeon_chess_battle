@@ -1,5 +1,5 @@
-using DungeonChessBattle.Battle.Shared.Combat;
-using DungeonChessBattle.Battle.Shared.Camp;
+using DungeonChessBattle.Battle.Contracts.Combat;
+using DungeonChessBattle.Battle.Contracts.Camp;
 
 namespace DungeonChessBattle.Battle.Logic.Combat;
 

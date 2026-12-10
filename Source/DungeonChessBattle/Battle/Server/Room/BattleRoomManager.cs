@@ -1,10 +1,10 @@
 using System.Collections.Concurrent;
-using DungeonChessBattle.Replay.Shared;
-using DungeonChessBattle.Battle.Server.Shared;
-using DungeonChessBattle.Server.DataStore.Shared;
-using DungeonChessBattle.Session.Shared;
+using DungeonChessBattle.Replay.Format;
+using DungeonChessBattle.Battle.Server.Contracts;
+using DungeonChessBattle.Server.DataStore.Contracts;
+using DungeonChessBattle.Session.Contracts;
 using Microsoft.Extensions.Logging;
-using DungeonChessBattle.Battle.Config.Shared;
+using DungeonChessBattle.Battle.Config.Contracts;
 using ErrorOr;
 
 namespace DungeonChessBattle.Battle.Server;

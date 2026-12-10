@@ -9,7 +9,7 @@
 
     <ItemGroup>
         <ProjectReference Include="..\Protocol\DungeonChessBattle.Lobby.Protocol.csproj" />
-        <ProjectReference Include="..\..\Session\Shared\DungeonChessBattle.Session.Shared.csproj" />
+        <ProjectReference Include="..\..\Session\Contracts\DungeonChessBattle.Session.Contracts.csproj" />
     </ItemGroup>
 
     <ItemGroup>

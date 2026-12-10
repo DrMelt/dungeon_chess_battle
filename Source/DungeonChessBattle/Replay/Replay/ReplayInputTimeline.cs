@@ -1,5 +1,5 @@
 using System.Numerics;
-using DungeonChessBattle.Replay.Shared;
+using DungeonChessBattle.Replay.Format;
 
 namespace DungeonChessBattle.Replay;
 

@@ -1,6 +1,6 @@
-using DungeonChessBattle.Battle.Config.Shared;
-using DungeonChessBattle.Battle.Server.Shared;
-using DungeonChessBattle.Server.DataStore.Shared;
+using DungeonChessBattle.Battle.Config.Contracts;
+using DungeonChessBattle.Battle.Server.Contracts;
+using DungeonChessBattle.Server.DataStore.Contracts;
 using Microsoft.AspNetCore.SignalR;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;

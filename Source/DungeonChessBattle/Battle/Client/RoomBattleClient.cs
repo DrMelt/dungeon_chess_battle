@@ -8,13 +8,13 @@ using DungeonChessBattle.Battle.Entities.Requests;
 using DungeonChessBattle.Battle.Entities.SyncData;
 using DungeonChessBattle.Battle.Logic;
 using DungeonChessBattle.Battle.Logic.Movement;
-using DungeonChessBattle.Battle.Shared.Combat;
-using DungeonChessBattle.Battle.Shared.Events;
-using DungeonChessBattle.Battle.Shared.ValueObjects;
-using DungeonChessBattle.Battle.Runtime.Shared.Combat;
-using DungeonChessBattle.Session.Shared;
+using DungeonChessBattle.Battle.Contracts.Combat;
+using DungeonChessBattle.Battle.Contracts.Events;
+using DungeonChessBattle.Battle.Contracts.ValueObjects;
+using DungeonChessBattle.Battle.Runtime.Combat;
+using DungeonChessBattle.Session.Contracts;
 using Microsoft.Extensions.Logging;
-using DungeonChessBattle.Battle.Config.Shared;
+using DungeonChessBattle.Battle.Config.Contracts;
 
 namespace DungeonChessBattle.Battle.Client;
 

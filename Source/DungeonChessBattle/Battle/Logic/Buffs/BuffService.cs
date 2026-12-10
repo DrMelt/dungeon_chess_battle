@@ -1,6 +1,6 @@
-using DungeonChessBattle.Battle.Shared.Buffs;
-using DungeonChessBattle.Battle.Shared.Combat;
-using DungeonChessBattle.Battle.Runtime.Shared.Buffs;
+using DungeonChessBattle.Battle.Contracts.Buffs;
+using DungeonChessBattle.Battle.Contracts.Combat;
+using DungeonChessBattle.Battle.Runtime.Buffs;
 
 namespace DungeonChessBattle.Battle.Logic.Buffs;
 

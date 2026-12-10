@@ -1,18 +1,18 @@
 using System.Collections.Concurrent;
-using DungeonChessBattle.Battle.Shared.Camp;
-using DungeonChessBattle.Battle.Shared.ValueObjects;
+using DungeonChessBattle.Battle.Contracts.Camp;
+using DungeonChessBattle.Battle.Contracts.ValueObjects;
 using DungeonChessBattle.Battle.Logic;
 using DungeonChessBattle.Battle.Logic.Control;
 using DungeonChessBattle.Battle.Logic.Movement;
 using DungeonChessBattle.Battle.Entities;
-using DungeonChessBattle.Server.DataStore.Shared;
-using DungeonChessBattle.Session.Shared;
+using DungeonChessBattle.Server.DataStore.Contracts;
+using DungeonChessBattle.Session.Contracts;
 using ErrorOr;
 using LiteEntitySystem;
 using LiteNetLib;
 using Microsoft.Extensions.Logging;
-using DungeonChessBattle.Battle.Config.Shared;
-using DungeonChessBattle.Battle.Config.Shared.Content;
+using DungeonChessBattle.Battle.Config.Contracts;
+using DungeonChessBattle.Battle.Config.Contracts.Content;
 
 namespace DungeonChessBattle.Battle.Server;
 

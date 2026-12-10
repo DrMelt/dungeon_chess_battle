@@ -1,8 +1,8 @@
 using System.Collections.Concurrent;
-using DungeonChessBattle.Lobby.Shared;
-using DungeonChessBattle.Battle.Shared.ValueObjects;
-using DungeonChessBattle.Server.DataStore.Shared;
-using DungeonChessBattle.Session.Shared;
+using DungeonChessBattle.Lobby.Contracts;
+using DungeonChessBattle.Battle.Contracts.ValueObjects;
+using DungeonChessBattle.Server.DataStore.Contracts;
+using DungeonChessBattle.Session.Contracts;
 using Microsoft.Extensions.Logging;
 
 namespace DungeonChessBattle.Server.DataStore;

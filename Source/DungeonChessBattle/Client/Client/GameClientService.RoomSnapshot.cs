@@ -1,5 +1,5 @@
 using DungeonChessBattle.Lobby.Protocol.Dtos;
-using DungeonChessBattle.Session.Shared;
+using DungeonChessBattle.Session.Contracts;
 
 namespace DungeonChessBattle.Client;
 

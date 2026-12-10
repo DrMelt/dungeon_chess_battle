@@ -1,6 +1,6 @@
-using DungeonChessBattle.Battle.Shared.Buffs;
-using DungeonChessBattle.Battle.Shared.Combat;
-using DungeonChessBattle.Battle.Shared.Events;
+using DungeonChessBattle.Battle.Contracts.Buffs;
+using DungeonChessBattle.Battle.Contracts.Combat;
+using DungeonChessBattle.Battle.Contracts.Events;
 using ErrorOr;
 
 namespace DungeonChessBattle.Battle.Entities;

@@ -1,6 +1,6 @@
 using Godot;
 using Microsoft.Extensions.Logging;
-using DungeonChessBattle.Battle.Shared.ValueObjects;
+using DungeonChessBattle.Battle.Contracts.ValueObjects;
 using DungeonChessBattle.Client;
 using DungeonChessBattle.Game.Services;
 using DungeonChessBattle.Lobby.Protocol;

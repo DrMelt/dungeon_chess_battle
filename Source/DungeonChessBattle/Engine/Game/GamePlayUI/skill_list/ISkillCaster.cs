@@ -1,4 +1,4 @@
-using DungeonChessBattle.Battle.Shared.Combat;
+using DungeonChessBattle.Battle.Contracts.Combat;
 
 namespace DungeonChessBattle.Game.GamePlayUI.skill_list;
 

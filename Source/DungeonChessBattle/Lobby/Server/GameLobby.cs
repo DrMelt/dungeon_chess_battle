@@ -1,13 +1,13 @@
-using DungeonChessBattle.Lobby.Shared;
+using DungeonChessBattle.Lobby.Contracts;
 using DungeonChessBattle.Lobby.Protocol;
-using DungeonChessBattle.Battle.Shared.ValueObjects;
+using DungeonChessBattle.Battle.Contracts.ValueObjects;
 using DungeonChessBattle.Lobby.Protocol.Dtos;
-using DungeonChessBattle.Battle.Server.Shared;
-using DungeonChessBattle.Server.DataStore.Shared;
-using DungeonChessBattle.Session.Shared;
+using DungeonChessBattle.Battle.Server.Contracts;
+using DungeonChessBattle.Server.DataStore.Contracts;
+using DungeonChessBattle.Session.Contracts;
 using ErrorOr;
 using Microsoft.Extensions.Logging;
-using DungeonChessBattle.Battle.Config.Shared;
+using DungeonChessBattle.Battle.Config.Contracts;
 
 namespace DungeonChessBattle.Lobby.Server;
 

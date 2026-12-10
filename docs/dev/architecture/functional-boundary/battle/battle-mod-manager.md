@@ -1,4 +1,4 @@
-# DungeonChessBattle.Battle.Mod.Manager
+# DungeonChessBattle.Battle.Modding.Manager
 
 mod 包管理面与数据面内容装配：包布局、清单与启用集、目录装载、入口装载、内容指纹与内容装配引导。
 

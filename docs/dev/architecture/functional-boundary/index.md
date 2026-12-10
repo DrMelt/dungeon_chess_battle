@@ -2,13 +2,13 @@
 
 ```mermaid
 flowchart TD
-    Engine["引擎端<br>DungeonChessBattle/Engine/{Game,Shared,Display,Mod}"]
+    Engine["引擎端<br>DungeonChessBattle/Engine/{Game,Contracts,Display,Modding}"]
     Client["客户端门面<br>DungeonChessBattle/Client/Client"]
-    Session["房间标识<br>DungeonChessBattle/Session/Shared"]
-    Battle["战斗<br>DungeonChessBattle/Battle/{Shared,Config,Runtime,Logic,Entities,Mod,Client,Server}"]
-    Lobby["大厅<br>DungeonChessBattle/Lobby/{Shared,Protocol,Client,Server}"]
-    DataStore["服务端存储<br>DungeonChessBattle/DataStore/{DataStore,Shared}"]
-    Replay["回放<br>DungeonChessBattle/Replay/{Replay,Shared,Protocol,Client,Server}"]
+    Session["房间标识<br>DungeonChessBattle/Session/Contracts"]
+    Battle["战斗<br>DungeonChessBattle/Battle/{Contracts,Config,Runtime,Logic,Entities,Modding,Client,Server}"]
+    Lobby["大厅<br>DungeonChessBattle/Lobby/{Contracts,Protocol,Client,Server}"]
+    DataStore["服务端存储<br>DungeonChessBattle/DataStore/{DataStore,Contracts}"]
+    Replay["回放<br>DungeonChessBattle/Replay/{Replay,Format,Protocol,Client,Server}"]
     Server["服务端宿主<br>DungeonChessBattle/Server/Host"]
 
     Engine --> Battle

@@ -1,7 +1,7 @@
 using DungeonChessBattle.Battle.Logic.Control;
-using DungeonChessBattle.Battle.Shared.Combat;
-using DungeonChessBattle.Battle.Shared.Control;
-using DungeonChessBattle.Battle.Shared.Inputs;
+using DungeonChessBattle.Battle.Contracts.Combat;
+using DungeonChessBattle.Battle.Contracts.Control;
+using DungeonChessBattle.Battle.Contracts.Inputs;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
 

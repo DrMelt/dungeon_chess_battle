@@ -1,4 +1,4 @@
-using DungeonChessBattle.Lobby.Shared;
+using DungeonChessBattle.Lobby.Contracts;
 using DungeonChessBattle.Lobby.Protocol.Dtos;
 using DungeonChessBattle.Game.Services;
 using Godot;

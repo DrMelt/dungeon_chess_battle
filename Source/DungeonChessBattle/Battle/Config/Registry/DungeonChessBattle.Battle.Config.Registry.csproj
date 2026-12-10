@@ -8,8 +8,8 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\Shared\DungeonChessBattle.Battle.Shared.csproj" />
-    <ProjectReference Include="..\Shared\DungeonChessBattle.Battle.Config.Shared.csproj" />
+    <ProjectReference Include="..\..\Contracts\DungeonChessBattle.Battle.Contracts.csproj" />
+    <ProjectReference Include="..\Contracts\DungeonChessBattle.Battle.Config.Contracts.csproj" />
   </ItemGroup>
 
   <ItemGroup>

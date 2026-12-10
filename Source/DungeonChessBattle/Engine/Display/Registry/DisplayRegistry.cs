@@ -1,6 +1,6 @@
-using DungeonChessBattle.Battle.Shared.Combat;
-using DungeonChessBattle.Battle.Shared.ValueObjects;
-using DungeonChessBattle.Game.Shared.Display;
+using DungeonChessBattle.Battle.Contracts.Combat;
+using DungeonChessBattle.Battle.Contracts.ValueObjects;
+using DungeonChessBattle.Game.Contracts.Display;
 
 namespace DungeonChessBattle.Game.Display.Registry;
 

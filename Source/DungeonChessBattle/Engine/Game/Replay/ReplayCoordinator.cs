@@ -1,4 +1,4 @@
-using DungeonChessBattle.Replay.Shared;
+using DungeonChessBattle.Replay.Format;
 using DungeonChessBattle.Replay;
 using DungeonChessBattle.Game.Services;
 using DungeonChessBattle.Game.BattleScene;

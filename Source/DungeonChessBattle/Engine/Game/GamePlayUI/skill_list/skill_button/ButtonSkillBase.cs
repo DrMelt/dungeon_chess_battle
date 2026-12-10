@@ -1,8 +1,8 @@
 using System;
-using DungeonChessBattle.Battle.Config.Shared.Combat;
-using DungeonChessBattle.Battle.Shared.Combat;
+using DungeonChessBattle.Battle.Config.Contracts.Combat;
+using DungeonChessBattle.Battle.Contracts.Combat;
 using DungeonChessBattle.Game.Services;
-using DungeonChessBattle.Game.Shared.Display;
+using DungeonChessBattle.Game.Contracts.Display;
 using Godot;
 using Microsoft.Extensions.Logging;
 

@@ -9,11 +9,11 @@
 
     <ItemGroup>
         <ProjectReference Include="..\..\Lobby\Protocol\DungeonChessBattle.Lobby.Protocol.csproj" />
-        <ProjectReference Include="..\..\Battle\Config\Shared\DungeonChessBattle.Battle.Config.Shared.csproj" />
+        <ProjectReference Include="..\..\Battle\Config\Contracts\DungeonChessBattle.Battle.Config.Contracts.csproj" />
         <ProjectReference Include="..\..\Battle\Entities\DungeonChessBattle.Battle.Entities.csproj" />
         <ProjectReference Include="..\..\Battle\Client\DungeonChessBattle.Battle.Client.csproj" />
         <ProjectReference Include="..\..\Lobby\Client\DungeonChessBattle.Lobby.Client.csproj" />
-        <ProjectReference Include="..\..\Session\Shared\DungeonChessBattle.Session.Shared.csproj" />
+        <ProjectReference Include="..\..\Session\Contracts\DungeonChessBattle.Session.Contracts.csproj" />
     </ItemGroup>
 
     <ItemGroup>

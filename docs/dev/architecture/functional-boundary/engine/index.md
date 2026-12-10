@@ -5,18 +5,18 @@
 ```mermaid
 flowchart TD
     Main["主工程<br>DungeonChessBattle/Engine/Game"]
-    Shared["共用展示形状<br>DungeonChessBattle/Engine/Shared"]
+    Contracts["展示契约<br>DungeonChessBattle/Engine/Contracts"]
     Display["展示注册表<br>DungeonChessBattle/Engine/Display/Registry"]
-    ModManager["mod 装配<br>DungeonChessBattle/Engine/Mod/Manager"]
-    ModContract["mod 接口<br>DungeonChessBattle/Engine/Mod/{Interface,Shared}"]
+    ModManager["mod 装配<br>DungeonChessBattle/Engine/Modding/Manager"]
+    ModContract["mod 契约与入口<br>DungeonChessBattle/Engine/Modding/{Entry,Contracts}"]
 
-    Main --> Shared
+    Main --> Contracts
     Main --> Display
     Main --> ModManager
     Main --> ModContract
-    Display --> Shared
+    Display --> Contracts
     ModManager --> Display
-    ModManager --> Shared
+    ModManager --> Contracts
     ModManager --> ModContract
     ModContract --> Display
 ```
@@ -24,8 +24,8 @@ flowchart TD
 | 子域 | 项目 | 文件 |
 | --- | --- | --- |
 | 主工程 | `DungeonChessBattle.Game` | [game](game.md) |
-| 共用展示形状 | `DungeonChessBattle.Game.Shared` | [game-shared](game-shared.md) |
+| 展示契约 | `DungeonChessBattle.Game.Contracts` | [game-contracts](game-contracts.md) |
 | 展示注册表 | `DungeonChessBattle.Game.Display.Registry` | [game-display-registry](game-display-registry.md) |
-| mod 装配 | `DungeonChessBattle.Game.Mod.Manager` | [game-mod-manager](game-mod-manager.md) |
-| mod 接口 | `DungeonChessBattle.Game.Mod.Interface` | [game-mod-interface](game-mod-interface.md) |
-| mod 接口 | `DungeonChessBattle.Game.Mod.Shared` | [game-mod-shared](game-mod-shared.md) |
+| mod 装配 | `DungeonChessBattle.Game.Modding.Manager` | [game-mod-manager](game-mod-manager.md) |
+| mod 入口 | `DungeonChessBattle.Game.Modding.Entry` | [game-modding-entry](game-modding-entry.md) |
+| mod 契约 | `DungeonChessBattle.Game.Modding.Contracts` | [game-modding-contracts](game-modding-contracts.md) |

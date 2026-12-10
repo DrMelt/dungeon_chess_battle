@@ -8,11 +8,11 @@
     </PropertyGroup>
 
     <ItemGroup>
-        <ProjectReference Include="..\..\Battle\Shared\DungeonChessBattle.Battle.Shared.csproj" />
-        <ProjectReference Include="..\..\Battle\Config\Shared\DungeonChessBattle.Battle.Config.Shared.csproj" />
-        <ProjectReference Include="..\..\Battle\Runtime\Shared\DungeonChessBattle.Battle.Runtime.Shared.csproj" />
+        <ProjectReference Include="..\..\Battle\Contracts\DungeonChessBattle.Battle.Contracts.csproj" />
+        <ProjectReference Include="..\..\Battle\Config\Contracts\DungeonChessBattle.Battle.Config.Contracts.csproj" />
+        <ProjectReference Include="..\..\Battle\Runtime\DungeonChessBattle.Battle.Runtime.csproj" />
         <ProjectReference Include="..\..\Battle\Logic\DungeonChessBattle.Battle.Logic.csproj" />
-        <ProjectReference Include="..\Shared\DungeonChessBattle.Replay.Shared.csproj" />
+        <ProjectReference Include="..\Format\DungeonChessBattle.Replay.Format.csproj" />
     </ItemGroup>
 
     <ItemGroup>

@@ -5,12 +5,12 @@
 ```mermaid
 flowchart TD
     Store["存储实现<br>DungeonChessBattle/DataStore/DataStore"]
-    StoreShared["存储抽象<br>DungeonChessBattle/DataStore/Shared"]
+    StoreContracts["存储契约<br>DungeonChessBattle/DataStore/Contracts"]
 
-    Store --> StoreShared
+    Store --> StoreContracts
 ```
 
 | 子域 | 项目 | 文件 |
 | --- | --- | --- |
-| 存储抽象 | `DungeonChessBattle.Server.DataStore.Shared` | [server-datastore-shared](server-datastore-shared.md) |
+| 存储契约 | `DungeonChessBattle.Server.DataStore.Contracts` | [server-datastore-contracts](server-datastore-contracts.md) |
 | 存储实现 | `DungeonChessBattle.Server.DataStore` | [server-datastore](server-datastore.md) |

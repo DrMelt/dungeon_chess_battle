@@ -1,4 +1,4 @@
-using DungeonChessBattle.Battle.Shared.ValueObjects;
+using DungeonChessBattle.Battle.Contracts.ValueObjects;
 using LiteEntitySystem;
 
 namespace DungeonChessBattle.Battle.Entities.SyncData;

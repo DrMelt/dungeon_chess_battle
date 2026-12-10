@@ -1,4 +1,4 @@
-using DungeonChessBattle.Session.Shared;
+using DungeonChessBattle.Session.Contracts;
 
 namespace DungeonChessBattle.Battle.Client;
 

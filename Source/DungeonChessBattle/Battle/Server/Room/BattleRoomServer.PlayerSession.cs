@@ -1,5 +1,5 @@
 using DungeonChessBattle.Battle.Entities;
-using DungeonChessBattle.Battle.Shared.Inputs;
+using DungeonChessBattle.Battle.Contracts.Inputs;
 using LiteEntitySystem;
 using LiteEntitySystem.Transport;
 using LiteNetLib;

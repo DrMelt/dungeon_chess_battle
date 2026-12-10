@@ -5,8 +5,8 @@ using Microsoft.Extensions.Logging;
 using DungeonChessBattle.Lobby.Protocol.Dtos;
 using DungeonChessBattle.Client;
 using DungeonChessBattle.Game.Services;
-using DungeonChessBattle.Session.Shared;
-using DungeonChessBattle.Battle.Config.Shared.Content;
+using DungeonChessBattle.Session.Contracts;
+using DungeonChessBattle.Battle.Config.Contracts.Content;
 
 namespace DungeonChessBattle.Game.GamePanels;
 

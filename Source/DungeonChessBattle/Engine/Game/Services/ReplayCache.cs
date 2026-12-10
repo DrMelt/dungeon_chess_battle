@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Threading;
 using System.Threading.Tasks;
-using DungeonChessBattle.Replay.Shared;
+using DungeonChessBattle.Replay.Format;
 
 namespace DungeonChessBattle.Game.Services;
 

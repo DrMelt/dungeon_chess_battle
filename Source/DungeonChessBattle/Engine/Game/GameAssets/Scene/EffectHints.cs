@@ -1,5 +1,5 @@
 using System;
-using DungeonChessBattle.Game.Mod.Shared;
+using DungeonChessBattle.Game.Modding.Contracts;
 using DungeonChessBattle.Game.Services;
 using Godot;
 using Microsoft.Extensions.Logging;

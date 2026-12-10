@@ -1,7 +1,7 @@
-using DungeonChessBattle.Battle.Shared;
-using DungeonChessBattle.Battle.Shared.Camp;
-using DungeonChessBattle.Battle.Shared.Combat;
-using DungeonChessBattle.Battle.Shared.Control;
+using DungeonChessBattle.Battle.Contracts;
+using DungeonChessBattle.Battle.Contracts.Camp;
+using DungeonChessBattle.Battle.Contracts.Combat;
+using DungeonChessBattle.Battle.Contracts.Control;
 
 namespace DungeonChessBattle.Battle.Logic.Control;
 

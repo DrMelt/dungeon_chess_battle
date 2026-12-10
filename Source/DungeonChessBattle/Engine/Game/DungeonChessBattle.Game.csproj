@@ -8,24 +8,24 @@
     <NoWarn>$(NoWarn);CS1591</NoWarn>
   </PropertyGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\Lobby\Shared\DungeonChessBattle.Lobby.Shared.csproj" />
+    <ProjectReference Include="..\..\Lobby\Contracts\DungeonChessBattle.Lobby.Contracts.csproj" />
     <ProjectReference Include="..\..\Lobby\Protocol\DungeonChessBattle.Lobby.Protocol.csproj" />
-    <ProjectReference Include="..\..\Session\Shared\DungeonChessBattle.Session.Shared.csproj" />
+    <ProjectReference Include="..\..\Session\Contracts\DungeonChessBattle.Session.Contracts.csproj" />
     <ProjectReference Include="..\..\Client\Client\DungeonChessBattle.Client.csproj" />
     <ProjectReference Include="..\..\Battle\Config\Registry\DungeonChessBattle.Battle.Config.Registry.csproj" />
-    <ProjectReference Include="..\..\Battle\Mod\Manager\DungeonChessBattle.Battle.Mod.Manager.csproj" />
-    <ProjectReference Include="..\Mod\Manager\DungeonChessBattle.Game.Mod.Manager.csproj" />
-    <ProjectReference Include="..\Mod\Shared\DungeonChessBattle.Game.Mod.Shared.csproj" />
-    <ProjectReference Include="..\Shared\DungeonChessBattle.Game.Shared.csproj" />
+    <ProjectReference Include="..\..\Battle\Modding\Manager\DungeonChessBattle.Battle.Modding.Manager.csproj" />
+    <ProjectReference Include="..\Modding\Manager\DungeonChessBattle.Game.Modding.Manager.csproj" />
+    <ProjectReference Include="..\Modding\Contracts\DungeonChessBattle.Game.Modding.Contracts.csproj" />
+    <ProjectReference Include="..\Contracts\DungeonChessBattle.Game.Contracts.csproj" />
     <ProjectReference Include="..\Display\Registry\DungeonChessBattle.Game.Display.Registry.csproj" />
     <ProjectReference Include="..\..\Battle\Client\DungeonChessBattle.Battle.Client.csproj" />
-    <ProjectReference Include="..\..\Battle\Shared\DungeonChessBattle.Battle.Shared.csproj" />
-    <ProjectReference Include="..\..\Battle\Config\Shared\DungeonChessBattle.Battle.Config.Shared.csproj" />
-    <ProjectReference Include="..\..\Battle\Runtime\Shared\DungeonChessBattle.Battle.Runtime.Shared.csproj" />
+    <ProjectReference Include="..\..\Battle\Contracts\DungeonChessBattle.Battle.Contracts.csproj" />
+    <ProjectReference Include="..\..\Battle\Config\Contracts\DungeonChessBattle.Battle.Config.Contracts.csproj" />
+    <ProjectReference Include="..\..\Battle\Runtime\DungeonChessBattle.Battle.Runtime.csproj" />
     <ProjectReference Include="..\..\Battle\Entities\DungeonChessBattle.Battle.Entities.csproj" />
     <ProjectReference Include="..\..\Battle\Logic\DungeonChessBattle.Battle.Logic.csproj" />
     <ProjectReference Include="..\..\Replay\Replay\DungeonChessBattle.Replay.csproj" />
-    <ProjectReference Include="..\..\Replay\Shared\DungeonChessBattle.Replay.Shared.csproj" />
+    <ProjectReference Include="..\..\Replay\Format\DungeonChessBattle.Replay.Format.csproj" />
     <ProjectReference Include="..\..\Replay\Protocol\DungeonChessBattle.Replay.Protocol.csproj" />
     <ProjectReference Include="..\..\Replay\Client\DungeonChessBattle.Replay.Client.csproj" />
   </ItemGroup>

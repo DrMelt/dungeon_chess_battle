@@ -1,4 +1,4 @@
-using DungeonChessBattle.Replay.Shared;
+using DungeonChessBattle.Replay.Format;
 
 namespace DungeonChessBattle.Replay.Protocol.Dtos;
 

@@ -1,5 +1,5 @@
 using DungeonChessBattle.Battle.Config.Registry;
-using DungeonChessBattle.Battle.Server.Shared;
+using DungeonChessBattle.Battle.Server.Contracts;
 using DungeonChessBattle.Lobby.Protocol;
 using DungeonChessBattle.Lobby.Server;
 using DungeonChessBattle.Replay.Server;

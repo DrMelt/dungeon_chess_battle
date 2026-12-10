@@ -1,6 +1,6 @@
 using System.Numerics;
-using DungeonChessBattle.Battle.Config.Shared.Movement;
-using DungeonChessBattle.Battle.Runtime.Shared.Movement;
+using DungeonChessBattle.Battle.Config.Contracts.Movement;
+using DungeonChessBattle.Battle.Runtime.Movement;
 
 namespace DungeonChessBattle.Battle.Logic.Movement;
 

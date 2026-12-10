@@ -8,10 +8,10 @@
     </PropertyGroup>
 
     <ItemGroup>
-        <ProjectReference Include="..\..\Lobby\Shared\DungeonChessBattle.Lobby.Shared.csproj" />
-        <ProjectReference Include="..\..\Battle\Shared\DungeonChessBattle.Battle.Shared.csproj" />
-        <ProjectReference Include="..\Shared\DungeonChessBattle.Server.DataStore.Shared.csproj" />
-        <ProjectReference Include="..\..\Session\Shared\DungeonChessBattle.Session.Shared.csproj" />
+        <ProjectReference Include="..\..\Lobby\Contracts\DungeonChessBattle.Lobby.Contracts.csproj" />
+        <ProjectReference Include="..\..\Battle\Contracts\DungeonChessBattle.Battle.Contracts.csproj" />
+        <ProjectReference Include="..\Contracts\DungeonChessBattle.Server.DataStore.Contracts.csproj" />
+        <ProjectReference Include="..\..\Session\Contracts\DungeonChessBattle.Session.Contracts.csproj" />
     </ItemGroup>
 
     <ItemGroup>

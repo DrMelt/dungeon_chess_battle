@@ -1,5 +1,5 @@
-using DungeonChessBattle.Battle.Shared.Events;
-using DungeonChessBattle.Session.Shared;
+using DungeonChessBattle.Battle.Contracts.Events;
+using DungeonChessBattle.Session.Contracts;
 
 namespace DungeonChessBattle.Battle.Client;
 

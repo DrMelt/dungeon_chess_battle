@@ -1,5 +1,5 @@
 using System.Numerics;
-using DungeonChessBattle.Battle.Shared.ValueObjects;
+using DungeonChessBattle.Battle.Contracts.ValueObjects;
 using LiteEntitySystem;
 using LiteEntitySystem.Extensions;
 using DungeonChessBattle.Battle.Entities.SyncData;

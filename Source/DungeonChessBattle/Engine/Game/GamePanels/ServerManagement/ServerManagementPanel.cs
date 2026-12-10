@@ -101,7 +101,7 @@ public partial class ServerManagementPanel : BaseGamePanel
         }
 
         _logger.LogInformation("停止服务器");
-        ServiceLocator.ServerService.Stop();
+        ServiceLocator.ServerService.StopServer();
     }
 
     /// <summary>

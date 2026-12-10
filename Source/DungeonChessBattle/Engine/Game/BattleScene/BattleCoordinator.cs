@@ -1,10 +1,10 @@
 using System;
 using DungeonChessBattle.Battle.Client;
 using DungeonChessBattle.Game.Services;
-using DungeonChessBattle.Session.Shared;
+using DungeonChessBattle.Session.Contracts;
 using Godot;
 using Microsoft.Extensions.Logging;
-using BattlePhase = DungeonChessBattle.Battle.Shared.Combat.BattlePhase;
+using BattlePhase = DungeonChessBattle.Battle.Contracts.Combat.BattlePhase;
 
 namespace DungeonChessBattle.Game.BattleScene;
 

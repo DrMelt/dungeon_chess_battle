@@ -1,5 +1,5 @@
 using System;
-using DungeonChessBattle.Battle.Shared.Camp;
+using DungeonChessBattle.Battle.Contracts.Camp;
 using Godot;
 
 namespace DungeonChessBattle.Game.Effects;

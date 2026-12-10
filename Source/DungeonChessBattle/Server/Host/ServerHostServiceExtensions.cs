@@ -3,8 +3,8 @@ using DungeonChessBattle.Battle.Server;
 using DungeonChessBattle.Lobby.Server;
 using DungeonChessBattle.Replay.Server;
 using DungeonChessBattle.Server.DataStore;
-using DungeonChessBattle.Server.DataStore.Shared;
-using DungeonChessBattle.Battle.Config.Shared;
+using DungeonChessBattle.Server.DataStore.Contracts;
+using DungeonChessBattle.Battle.Config.Contracts;
 
 namespace DungeonChessBattle.Server.Host;
 

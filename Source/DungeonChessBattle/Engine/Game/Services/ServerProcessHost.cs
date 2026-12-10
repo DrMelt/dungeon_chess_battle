@@ -201,8 +201,8 @@ public sealed class ServerProcessHost : IServerHost
         _ = WaitForReadyAsync(process, port, cts.Token);
     }
 
-    /// <inheritdoc cref="IServerHost.Stop"/>
-    public void Stop()
+    /// <inheritdoc cref="IServerHost.StopServer"/>
+    public void StopServer()
     {
         lock (_lock)
         {
@@ -223,7 +223,7 @@ public sealed class ServerProcessHost : IServerHost
 
     /// <summary>
     /// 子进程退出回调（线程池线程）。仅更新内部状态，不触碰任何 UI/事件。
-    /// 主动停止（<see cref="Stop"/>）时不记"意外退出"日志，避免误导。
+    /// 主动停止（<see cref="StopServer"/>）时不记"意外退出"日志，避免误导。
     /// </summary>
     private void OnProcessExited(object? sender, EventArgs e)
     {

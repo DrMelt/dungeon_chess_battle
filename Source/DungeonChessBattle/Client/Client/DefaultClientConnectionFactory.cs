@@ -1,5 +1,5 @@
 using DungeonChessBattle.Battle.Client;
-using DungeonChessBattle.Battle.Config.Shared;
+using DungeonChessBattle.Battle.Config.Contracts;
 using DungeonChessBattle.Lobby.Client;
 using Microsoft.Extensions.Logging;
 

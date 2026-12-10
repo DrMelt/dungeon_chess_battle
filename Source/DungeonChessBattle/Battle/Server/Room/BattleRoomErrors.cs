@@ -1,5 +1,5 @@
 using DungeonChessBattle.Battle.Entities.SyncData;
-using DungeonChessBattle.Session.Shared;
+using DungeonChessBattle.Session.Contracts;
 using ErrorOr;
 
 namespace DungeonChessBattle.Battle.Server;

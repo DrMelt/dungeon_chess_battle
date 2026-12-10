@@ -1,9 +1,9 @@
-using DungeonChessBattle.Battle.Config.Shared;
-using DungeonChessBattle.Battle.Config.Shared.Buffs;
-using DungeonChessBattle.Battle.Config.Shared.Combat;
-using DungeonChessBattle.Battle.Config.Shared.Content;
-using DungeonChessBattle.Battle.Shared.Combat;
-using DungeonChessBattle.Battle.Shared.ValueObjects;
+using DungeonChessBattle.Battle.Config.Contracts;
+using DungeonChessBattle.Battle.Config.Contracts.Buffs;
+using DungeonChessBattle.Battle.Config.Contracts.Combat;
+using DungeonChessBattle.Battle.Config.Contracts.Content;
+using DungeonChessBattle.Battle.Contracts.Combat;
+using DungeonChessBattle.Battle.Contracts.ValueObjects;
 using ErrorOr;
 
 namespace DungeonChessBattle.Battle.Config.Registry;

@@ -1,9 +1,9 @@
 using DungeonChessBattle.Lobby.Protocol.Dtos;
-using DungeonChessBattle.Battle.Server.Shared;
-using DungeonChessBattle.Server.DataStore.Shared;
-using DungeonChessBattle.Session.Shared;
+using DungeonChessBattle.Battle.Server.Contracts;
+using DungeonChessBattle.Server.DataStore.Contracts;
+using DungeonChessBattle.Session.Contracts;
 using Microsoft.Extensions.Logging;
-using DungeonChessBattle.Battle.Config.Shared;
+using DungeonChessBattle.Battle.Config.Contracts;
 
 namespace DungeonChessBattle.Lobby.Server;
 

@@ -8,11 +8,11 @@
 
   <Folder Name="/Engine/">
     <Project Path="Source\DungeonChessBattle\Engine\Game\DungeonChessBattle.Game.csproj" />
-    <Project Path="Source\DungeonChessBattle\Engine\Shared\DungeonChessBattle.Game.Shared.csproj" />
+    <Project Path="Source\DungeonChessBattle\Engine\Contracts\DungeonChessBattle.Game.Contracts.csproj" />
     <Project Path="Source\DungeonChessBattle\Engine\Display\Registry\DungeonChessBattle.Game.Display.Registry.csproj" />
-    <Project Path="Source\DungeonChessBattle\Engine\Mod\Shared\DungeonChessBattle.Game.Mod.Shared.csproj" />
-    <Project Path="Source\DungeonChessBattle\Engine\Mod\Interface\DungeonChessBattle.Game.Mod.Interface.csproj" />
-    <Project Path="Source\DungeonChessBattle\Engine\Mod\Manager\DungeonChessBattle.Game.Mod.Manager.csproj" />
+    <Project Path="Source\DungeonChessBattle\Engine\Modding\Contracts\DungeonChessBattle.Game.Modding.Contracts.csproj" />
+    <Project Path="Source\DungeonChessBattle\Engine\Modding\Entry\DungeonChessBattle.Game.Modding.Entry.csproj" />
+    <Project Path="Source\DungeonChessBattle\Engine\Modding\Manager\DungeonChessBattle.Game.Modding.Manager.csproj" />
   </Folder>
 
   <Folder Name="/Client/">
@@ -20,33 +20,33 @@
   </Folder>
 
   <Folder Name="/Session/">
-    <Project Path="Source\DungeonChessBattle\Session\Shared\DungeonChessBattle.Session.Shared.csproj" />
+    <Project Path="Source\DungeonChessBattle\Session\Contracts\DungeonChessBattle.Session.Contracts.csproj" />
   </Folder>
 
   <Folder Name="/Battle/">
-    <Project Path="Source\DungeonChessBattle\Battle\Shared\DungeonChessBattle.Battle.Shared.csproj" />
-    <Project Path="Source\DungeonChessBattle\Battle\Config\Shared\DungeonChessBattle.Battle.Config.Shared.csproj" />
-    <Project Path="Source\DungeonChessBattle\Battle\Runtime\Shared\DungeonChessBattle.Battle.Runtime.Shared.csproj" />
+    <Project Path="Source\DungeonChessBattle\Battle\Contracts\DungeonChessBattle.Battle.Contracts.csproj" />
+    <Project Path="Source\DungeonChessBattle\Battle\Config\Contracts\DungeonChessBattle.Battle.Config.Contracts.csproj" />
+    <Project Path="Source\DungeonChessBattle\Battle\Runtime\DungeonChessBattle.Battle.Runtime.csproj" />
     <Project Path="Source\DungeonChessBattle\Battle\Logic\DungeonChessBattle.Battle.Logic.csproj" />
     <Project Path="Source\DungeonChessBattle\Battle\Entities\DungeonChessBattle.Battle.Entities.csproj" />
     <Project Path="Source\DungeonChessBattle\Battle\Config\Registry\DungeonChessBattle.Battle.Config.Registry.csproj" />
-    <Project Path="Source\DungeonChessBattle\Battle\Mod\Shared\DungeonChessBattle.Battle.Mod.Shared.csproj" />
-    <Project Path="Source\DungeonChessBattle\Battle\Mod\Interface\DungeonChessBattle.Battle.Mod.Interface.csproj" />
-    <Project Path="Source\DungeonChessBattle\Battle\Mod\Manager\DungeonChessBattle.Battle.Mod.Manager.csproj" />
+    <Project Path="Source\DungeonChessBattle\Battle\Modding\Contracts\DungeonChessBattle.Battle.Modding.Contracts.csproj" />
+    <Project Path="Source\DungeonChessBattle\Battle\Modding\Entry\DungeonChessBattle.Battle.Modding.Entry.csproj" />
+    <Project Path="Source\DungeonChessBattle\Battle\Modding\Manager\DungeonChessBattle.Battle.Modding.Manager.csproj" />
     <Project Path="Source\DungeonChessBattle\Battle\Client\DungeonChessBattle.Battle.Client.csproj" />
-    <Project Path="Source\DungeonChessBattle\Battle\Server\Shared\DungeonChessBattle.Battle.Server.Shared.csproj" />
+    <Project Path="Source\DungeonChessBattle\Battle\Server\Contracts\DungeonChessBattle.Battle.Server.Contracts.csproj" />
     <Project Path="Source\DungeonChessBattle\Battle\Server\Room\DungeonChessBattle.Battle.Server.csproj" />
   </Folder>
 
   <Folder Name="/Lobby/">
-    <Project Path="Source\DungeonChessBattle\Lobby\Shared\DungeonChessBattle.Lobby.Shared.csproj" />
+    <Project Path="Source\DungeonChessBattle\Lobby\Contracts\DungeonChessBattle.Lobby.Contracts.csproj" />
     <Project Path="Source\DungeonChessBattle\Lobby\Protocol\DungeonChessBattle.Lobby.Protocol.csproj" />
     <Project Path="Source\DungeonChessBattle\Lobby\Client\DungeonChessBattle.Lobby.Client.csproj" />
     <Project Path="Source\DungeonChessBattle\Lobby\Server\DungeonChessBattle.Lobby.Server.csproj" />
   </Folder>
 
   <Folder Name="/Replay/">
-    <Project Path="Source\DungeonChessBattle\Replay\Shared\DungeonChessBattle.Replay.Shared.csproj" />
+    <Project Path="Source\DungeonChessBattle\Replay\Format\DungeonChessBattle.Replay.Format.csproj" />
     <Project Path="Source\DungeonChessBattle\Replay\Protocol\DungeonChessBattle.Replay.Protocol.csproj" />
     <Project Path="Source\DungeonChessBattle\Replay\Replay\DungeonChessBattle.Replay.csproj" />
     <Project Path="Source\DungeonChessBattle\Replay\Client\DungeonChessBattle.Replay.Client.csproj" />
@@ -54,7 +54,7 @@
   </Folder>
 
   <Folder Name="/DataStore/">
-    <Project Path="Source\DungeonChessBattle\DataStore\Shared\DungeonChessBattle.Server.DataStore.Shared.csproj" />
+    <Project Path="Source\DungeonChessBattle\DataStore\Contracts\DungeonChessBattle.Server.DataStore.Contracts.csproj" />
     <Project Path="Source\DungeonChessBattle\DataStore\DataStore\DungeonChessBattle.Server.DataStore.csproj" />
   </Folder>
 

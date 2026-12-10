@@ -1,8 +1,8 @@
 using System.Numerics;
-using DungeonChessBattle.Battle.Config.Shared.Control;
-using DungeonChessBattle.Battle.Shared.Camp;
-using DungeonChessBattle.Battle.Shared.Combat;
-using DungeonChessBattle.Battle.Shared.Control;
+using DungeonChessBattle.Battle.Config.Contracts.Control;
+using DungeonChessBattle.Battle.Contracts.Camp;
+using DungeonChessBattle.Battle.Contracts.Combat;
+using DungeonChessBattle.Battle.Contracts.Control;
 using Microsoft.Extensions.Logging;
 
 namespace DungeonChessBattle.Battle.Logic.Control;

@@ -1,5 +1,5 @@
 using DungeonChessBattle.Battle.Client;
-using DungeonChessBattle.Battle.Shared.Combat;
+using DungeonChessBattle.Battle.Contracts.Combat;
 using DungeonChessBattle.Game.GameAssets;
 using DungeonChessBattle.Game.GamePlayUI;
 using DungeonChessBattle.Game.Services;

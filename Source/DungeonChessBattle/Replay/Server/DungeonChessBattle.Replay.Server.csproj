@@ -9,9 +9,9 @@
 
     <ItemGroup>
         <ProjectReference Include="..\Protocol\DungeonChessBattle.Replay.Protocol.csproj" />
-        <ProjectReference Include="..\Shared\DungeonChessBattle.Replay.Shared.csproj" />
-        <ProjectReference Include="..\..\DataStore\Shared\DungeonChessBattle.Server.DataStore.Shared.csproj" />
-        <ProjectReference Include="..\..\Session\Shared\DungeonChessBattle.Session.Shared.csproj" />
+        <ProjectReference Include="..\Format\DungeonChessBattle.Replay.Format.csproj" />
+        <ProjectReference Include="..\..\DataStore\Contracts\DungeonChessBattle.Server.DataStore.Contracts.csproj" />
+        <ProjectReference Include="..\..\Session\Contracts\DungeonChessBattle.Session.Contracts.csproj" />
     </ItemGroup>
 
     <ItemGroup>

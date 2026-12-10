@@ -1,6 +1,6 @@
-using DungeonChessBattle.Battle.Shared.Combat;
-using DungeonChessBattle.Battle.Shared.Inputs;
-using DungeonChessBattle.Replay.Shared;
+using DungeonChessBattle.Battle.Contracts.Combat;
+using DungeonChessBattle.Battle.Contracts.Inputs;
+using DungeonChessBattle.Replay.Format;
 using ErrorOr;
 
 namespace DungeonChessBattle.Battle.Server.Replay;

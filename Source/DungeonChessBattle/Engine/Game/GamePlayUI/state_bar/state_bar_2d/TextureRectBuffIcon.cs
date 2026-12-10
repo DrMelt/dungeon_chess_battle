@@ -1,5 +1,5 @@
-using DungeonChessBattle.Battle.Shared.Buffs;
-using DungeonChessBattle.Battle.Shared.Combat;
+using DungeonChessBattle.Battle.Contracts.Buffs;
+using DungeonChessBattle.Battle.Contracts.Combat;
 using DungeonChessBattle.Game.Services;
 using Godot;
 using Microsoft.Extensions.Logging;

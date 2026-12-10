@@ -1,5 +1,5 @@
 using System.Collections;
-using DungeonChessBattle.Battle.Shared.Events;
+using DungeonChessBattle.Battle.Contracts.Events;
 
 namespace DungeonChessBattle.Battle.Logic.Events;
 

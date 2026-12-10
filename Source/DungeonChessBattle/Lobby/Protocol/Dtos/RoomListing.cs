@@ -1,4 +1,4 @@
-using DungeonChessBattle.Lobby.Shared;
+using DungeonChessBattle.Lobby.Contracts;
 
 namespace DungeonChessBattle.Lobby.Protocol.Dtos;
 

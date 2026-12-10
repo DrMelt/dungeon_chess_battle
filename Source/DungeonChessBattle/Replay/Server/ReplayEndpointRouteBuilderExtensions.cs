@@ -1,5 +1,5 @@
 using DungeonChessBattle.Replay.Protocol;
-using DungeonChessBattle.Server.DataStore.Shared;
+using DungeonChessBattle.Server.DataStore.Contracts;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Routing;

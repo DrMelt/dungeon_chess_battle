@@ -1,12 +1,12 @@
 using System.Collections.Generic;
-using DungeonChessBattle.Battle.Config.Shared.Combat;
-using DungeonChessBattle.Battle.Config.Shared.Range;
-using DungeonChessBattle.Battle.Shared.Combat;
+using DungeonChessBattle.Battle.Config.Contracts.Combat;
+using DungeonChessBattle.Battle.Config.Contracts.Range;
+using DungeonChessBattle.Battle.Contracts.Combat;
 using DungeonChessBattle.Battle.Logic.Combat;
 using DungeonChessBattle.Game.GameAssets;
 using DungeonChessBattle.Game.BattleScene;
 using DungeonChessBattle.Game.Services;
-using DungeonChessBattle.Game.Mod.Shared;
+using DungeonChessBattle.Game.Modding.Contracts;
 using Godot;
 using Microsoft.Extensions.Logging;
 

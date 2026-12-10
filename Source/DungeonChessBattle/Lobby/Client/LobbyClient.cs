@@ -1,7 +1,7 @@
 using System.Collections.Concurrent;
 using DungeonChessBattle.Lobby.Protocol;
 using DungeonChessBattle.Lobby.Protocol.Dtos;
-using DungeonChessBattle.Session.Shared;
+using DungeonChessBattle.Session.Contracts;
 using Microsoft.AspNetCore.SignalR.Client;
 using Microsoft.Extensions.Logging;
 

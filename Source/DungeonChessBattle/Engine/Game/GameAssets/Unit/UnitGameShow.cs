@@ -1,7 +1,7 @@
 using System;
 using Godot;
-using DungeonChessBattle.Battle.Shared.Combat;
-using DungeonChessBattle.Game.Shared.Display;
+using DungeonChessBattle.Battle.Contracts.Combat;
+using DungeonChessBattle.Game.Contracts.Display;
 
 namespace DungeonChessBattle.Game.GameAssets;
 

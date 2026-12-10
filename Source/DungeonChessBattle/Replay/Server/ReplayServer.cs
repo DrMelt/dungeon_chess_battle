@@ -1,7 +1,7 @@
 using DungeonChessBattle.Replay.Protocol.Dtos;
-using DungeonChessBattle.Replay.Shared;
-using DungeonChessBattle.Server.DataStore.Shared;
-using DungeonChessBattle.Session.Shared;
+using DungeonChessBattle.Replay.Format;
+using DungeonChessBattle.Server.DataStore.Contracts;
+using DungeonChessBattle.Session.Contracts;
 
 namespace DungeonChessBattle.Replay.Server;
 

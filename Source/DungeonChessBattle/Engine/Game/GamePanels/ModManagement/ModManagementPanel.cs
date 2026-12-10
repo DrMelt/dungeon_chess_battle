@@ -2,7 +2,7 @@ using System;
 using System.IO;
 using System.Linq;
 using DungeonChessBattle.Game.GamePanels.ModManagement.ModRowList;
-using DungeonChessBattle.Game.Mod.Manager;
+using DungeonChessBattle.Game.Modding.Manager;
 using DungeonChessBattle.Game.Services;
 using Godot;
 using Microsoft.Extensions.Logging;

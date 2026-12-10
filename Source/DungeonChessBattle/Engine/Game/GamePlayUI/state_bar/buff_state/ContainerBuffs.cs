@@ -1,8 +1,8 @@
 using System;
 using System.Collections.Generic;
 using DungeonChessBattle.Game.Common;
-using DungeonChessBattle.Battle.Shared.Buffs;
-using DungeonChessBattle.Battle.Shared.Combat;
+using DungeonChessBattle.Battle.Contracts.Buffs;
+using DungeonChessBattle.Battle.Contracts.Combat;
 using Godot;
 
 namespace DungeonChessBattle.Game.GamePlayUI;

@@ -44,5 +44,5 @@ public interface IServerHost
     void Start(int port, string? serverPassword = null);
 
     /// <summary>停止服务器。</summary>
-    void Stop();
+    void StopServer();
 }

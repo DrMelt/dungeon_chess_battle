@@ -1,4 +1,4 @@
-using DungeonChessBattle.Battle.Server.Shared;
+using DungeonChessBattle.Battle.Server.Contracts;
 
 namespace DungeonChessBattle.Server.Host;
 

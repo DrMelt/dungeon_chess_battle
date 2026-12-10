@@ -1,7 +1,7 @@
-using DungeonChessBattle.Battle.Shared.Combat;
-using DungeonChessBattle.Battle.Shared.Combat.Hates;
-using DungeonChessBattle.Battle.Shared.Camp;
-using DungeonChessBattle.Battle.Shared.Events;
+using DungeonChessBattle.Battle.Contracts.Combat;
+using DungeonChessBattle.Battle.Contracts.Combat.Hates;
+using DungeonChessBattle.Battle.Contracts.Camp;
+using DungeonChessBattle.Battle.Contracts.Events;
 
 namespace DungeonChessBattle.Battle.Logic.Hates;
 

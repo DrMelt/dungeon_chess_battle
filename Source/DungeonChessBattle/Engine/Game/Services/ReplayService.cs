@@ -4,11 +4,11 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
-using DungeonChessBattle.Battle.Config.Shared;
-using DungeonChessBattle.Battle.Runtime.Shared.Combat;
+using DungeonChessBattle.Battle.Config.Contracts;
+using DungeonChessBattle.Battle.Runtime.Combat;
 using DungeonChessBattle.Replay.Client;
 using DungeonChessBattle.Replay.Protocol.Dtos;
-using DungeonChessBattle.Replay.Shared;
+using DungeonChessBattle.Replay.Format;
 using Microsoft.Extensions.Logging;
 
 namespace DungeonChessBattle.Game.Services;

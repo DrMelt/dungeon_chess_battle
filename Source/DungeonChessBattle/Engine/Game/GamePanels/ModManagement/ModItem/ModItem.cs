@@ -1,5 +1,5 @@
 using System.Linq;
-using DungeonChessBattle.Game.Mod.Manager;
+using DungeonChessBattle.Game.Modding.Manager;
 using DungeonChessBattle.Game.Services;
 using Godot;
 using Microsoft.Extensions.Logging;

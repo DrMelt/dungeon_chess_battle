@@ -1,8 +1,8 @@
 using DungeonChessBattle.Battle.Logic;
-using DungeonChessBattle.Battle.Runtime.Shared.Combat;
-using DungeonChessBattle.Battle.Shared.Inputs;
+using DungeonChessBattle.Battle.Runtime.Combat;
+using DungeonChessBattle.Battle.Contracts.Inputs;
 using DungeonChessBattle.Battle.Server.Replay;
-using DungeonChessBattle.Replay.Shared;
+using DungeonChessBattle.Replay.Format;
 using ErrorOr;
 using Microsoft.Extensions.Logging;
 

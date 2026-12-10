@@ -1,4 +1,4 @@
-# DungeonChessBattle.Game.Mod.Manager
+# DungeonChessBattle.Game.Modding.Manager
 
 引擎端 mod 子系统：mod 包管理、展示装配全过程与装配产物。与数据面 mod 管理的分工：数据面管包形态与内容装配，本库管展示装配与用户管理。
 

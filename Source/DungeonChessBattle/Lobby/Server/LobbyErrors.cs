@@ -1,4 +1,4 @@
-using DungeonChessBattle.Session.Shared;
+using DungeonChessBattle.Session.Contracts;
 using ErrorOr;
 
 namespace DungeonChessBattle.Lobby.Server;

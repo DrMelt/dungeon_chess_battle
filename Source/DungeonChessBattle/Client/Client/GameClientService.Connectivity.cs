@@ -1,6 +1,6 @@
 using DungeonChessBattle.Lobby.Protocol;
 using DungeonChessBattle.Lobby.Protocol.Dtos;
-using DungeonChessBattle.Session.Shared;
+using DungeonChessBattle.Session.Contracts;
 using Microsoft.Extensions.Logging;
 
 namespace DungeonChessBattle.Client;

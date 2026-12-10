@@ -1,8 +1,8 @@
 using System;
 using System.Collections.Generic;
-using DungeonChessBattle.Battle.Shared.Camp;
-using DungeonChessBattle.Battle.Shared.Combat;
-using DungeonChessBattle.Battle.Shared.ValueObjects;
+using DungeonChessBattle.Battle.Contracts.Camp;
+using DungeonChessBattle.Battle.Contracts.Combat;
+using DungeonChessBattle.Battle.Contracts.ValueObjects;
 
 namespace DungeonChessBattle.Game.BattleScene;
 

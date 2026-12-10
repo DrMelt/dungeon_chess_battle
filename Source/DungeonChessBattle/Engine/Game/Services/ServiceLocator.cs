@@ -2,7 +2,7 @@ using System;
 using DungeonChessBattle.Client;
 using DungeonChessBattle.Battle.Entities;
 using DungeonChessBattle.Battle.Config.Registry;
-using DungeonChessBattle.Game.Mod.Manager;
+using DungeonChessBattle.Game.Modding.Manager;
 using DungeonChessBattle.Replay.Client;
 using Godot;
 using Microsoft.Extensions.Logging;

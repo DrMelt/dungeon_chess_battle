@@ -1,10 +1,10 @@
-using DungeonChessBattle.Battle.Shared.Combat;
+using DungeonChessBattle.Battle.Contracts.Combat;
 
 namespace DungeonChessBattle.Battle.Entities;
 
 /// <summary>
 /// 房间级战斗状态只读投影：反映 <see cref="BattleRoomEntity"/> 的同步字段。
-/// 客户端本地世界与 UI 统一取数，隔离 LES SyncVar 类型；仅依赖 Battle.Shared。
+/// 客户端本地世界与 UI 统一取数，隔离 LES SyncVar 类型；仅依赖 Battle.Contracts。
 /// </summary>
 /// <param name="RoomId">房间唯一 ID。</param>
 /// <param name="DungeonKey">选中的副本键，客户端据此加载环境场景。</param>

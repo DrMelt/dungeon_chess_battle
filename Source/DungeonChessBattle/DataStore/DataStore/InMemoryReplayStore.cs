@@ -1,5 +1,5 @@
-using DungeonChessBattle.Server.DataStore.Shared;
-using DungeonChessBattle.Session.Shared;
+using DungeonChessBattle.Server.DataStore.Contracts;
+using DungeonChessBattle.Session.Contracts;
 
 namespace DungeonChessBattle.Server.DataStore;
 

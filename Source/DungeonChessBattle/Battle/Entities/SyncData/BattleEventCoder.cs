@@ -1,6 +1,6 @@
-using DungeonChessBattle.Battle.Shared.Combat;
-using DungeonChessBattle.Battle.Shared.Events;
-using DungeonChessBattle.Battle.Shared.ValueObjects;
+using DungeonChessBattle.Battle.Contracts.Combat;
+using DungeonChessBattle.Battle.Contracts.Events;
+using DungeonChessBattle.Battle.Contracts.ValueObjects;
 using ErrorOr;
 
 namespace DungeonChessBattle.Battle.Entities.SyncData;

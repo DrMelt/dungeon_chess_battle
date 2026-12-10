@@ -1,4 +1,4 @@
-using DungeonChessBattle.Battle.Shared.Events;
+using DungeonChessBattle.Battle.Contracts.Events;
 using DungeonChessBattle.Battle.Logic;
 using LiteEntitySystem;
 

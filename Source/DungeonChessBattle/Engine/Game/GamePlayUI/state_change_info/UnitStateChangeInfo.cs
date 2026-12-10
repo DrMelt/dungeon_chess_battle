@@ -1,13 +1,13 @@
 using System;
 using System.Collections.Generic;
-using DungeonChessBattle.Battle.Shared.Combat;
-using DungeonChessBattle.Battle.Shared.Events;
-using DungeonChessBattle.Battle.Shared.ValueObjects;
+using DungeonChessBattle.Battle.Contracts.Combat;
+using DungeonChessBattle.Battle.Contracts.Events;
+using DungeonChessBattle.Battle.Contracts.ValueObjects;
 using DungeonChessBattle.Game.BattleScene;
 using DungeonChessBattle.Game.Services;
 using Godot;
 using Microsoft.Extensions.Logging;
-using DamageType = DungeonChessBattle.Battle.Shared.Combat.DamageType;
+using DamageType = DungeonChessBattle.Battle.Contracts.Combat.DamageType;
 using DungeonChessBattle.Game.GamePlayUI.state_info;
 
 namespace DungeonChessBattle.Game.GamePlayUI;

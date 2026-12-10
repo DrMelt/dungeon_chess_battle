@@ -10,17 +10,17 @@ New-Item -ItemType Directory -Force -Path $outDir | Out-Null
 # 两个引用锚点 + 传递引用闭包。全部 IsPackable=true 的项目都产包，
 # 锚点包把闭包声明为版本一致的依赖，缺一包则消费方还原失败。
 $projects = @(
-    'Battle/Mod/Interface/DungeonChessBattle.Battle.Mod.Interface.csproj',
-    'Battle/Mod/Shared/DungeonChessBattle.Battle.Mod.Shared.csproj',
-    'Battle/Config/Shared/DungeonChessBattle.Battle.Config.Shared.csproj',
-    'Battle/Shared/DungeonChessBattle.Battle.Shared.csproj',
-    'Engine/Mod/Interface/DungeonChessBattle.Game.Mod.Interface.csproj',
-    'Engine/Mod/Shared/DungeonChessBattle.Game.Mod.Shared.csproj',
+    'Battle/Modding/Entry/DungeonChessBattle.Battle.Modding.Entry.csproj',
+    'Battle/Modding/Contracts/DungeonChessBattle.Battle.Modding.Contracts.csproj',
+    'Battle/Config/Contracts/DungeonChessBattle.Battle.Config.Contracts.csproj',
+    'Battle/Contracts/DungeonChessBattle.Battle.Contracts.csproj',
+    'Engine/Modding/Entry/DungeonChessBattle.Game.Modding.Entry.csproj',
+    'Engine/Modding/Contracts/DungeonChessBattle.Game.Modding.Contracts.csproj',
     'Engine/Display/Registry/DungeonChessBattle.Game.Display.Registry.csproj',
-    'Engine/Shared/DungeonChessBattle.Game.Shared.csproj'
+    'Engine/Contracts/DungeonChessBattle.Game.Contracts.csproj'
 )
 
-# mod 引用闭包不得含运行时层：Battle.Runtime.Shared 不产包，一旦被拉进闭包即分层被破坏。
+# mod 引用闭包不得含运行时层：Battle.Runtime 不产包，一旦被拉进闭包即分层被破坏。
 function Resolve-Closure([string]$csproj, [System.Collections.Generic.HashSet[string]]$seen) {
     $full = [IO.Path]::GetFullPath($csproj)
     if (-not $seen.Add($full)) { return }
@@ -35,7 +35,7 @@ $seen = [System.Collections.Generic.HashSet[string]]::new()
 foreach ($project in $projects) {
     Resolve-Closure (Join-Path $sourceRoot $project) $seen
 }
-$leaked = $seen | Where-Object { $_ -match 'Battle\.Runtime\.Shared' }
+$leaked = $seen | Where-Object { $_ -match 'Battle[\\/]Runtime([\\/]|$)' }
 if ($leaked) {
     Write-Error "mod 引用闭包含运行时层，分层被破坏：$leaked"
     exit 1

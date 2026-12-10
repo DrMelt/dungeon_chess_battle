@@ -1,4 +1,4 @@
-using DungeonChessBattle.Server.DataStore.Shared;
+using DungeonChessBattle.Server.DataStore.Contracts;
 
 namespace DungeonChessBattle.Server.DataStore;
 
