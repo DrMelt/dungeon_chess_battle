@@ -1,6 +1,8 @@
 <Project>
   <PropertyGroup>
     <WarningsAsErrors>nullable</WarningsAsErrors>
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+
     <EmitCompilerGeneratedFiles>true</EmitCompilerGeneratedFiles>
 
     <Version>0.11.0</Version>
