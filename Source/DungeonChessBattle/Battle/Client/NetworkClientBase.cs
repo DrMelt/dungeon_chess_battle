@@ -106,7 +106,7 @@ public abstract class NetworkClientBase : INetEventListener
     {
         ServerPeer = peer;
         if (Logger.IsEnabled(LogLevel.Information))
-            Logger.LogInformation("Connected. PeerId={PeerId}", peer.Id);
+            BattleClientLog.OnPeerConnected_ConnectedPeerId(Logger, peer.Id);
         OnPeerConnectedInternal(peer);
         OnFullyConnected?.Invoke();
     }
@@ -114,7 +114,7 @@ public abstract class NetworkClientBase : INetEventListener
     void INetEventListener.OnPeerDisconnected(NetPeer peer, DisconnectInfo disconnectInfo)
     {
         if (Logger.IsEnabled(LogLevel.Information))
-            Logger.LogInformation("Disconnected. Reason={Reason}", disconnectInfo.Reason);
+            BattleClientLog.OnPeerDisconnected_DisconnectedReason(Logger, disconnectInfo.Reason);
         OnPeerDisconnectedInternal(peer, disconnectInfo);
         OnFullyDisconnected?.Invoke();
     }

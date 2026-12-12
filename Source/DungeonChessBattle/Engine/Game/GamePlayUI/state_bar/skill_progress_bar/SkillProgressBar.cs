@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using System.Globalization;
 using DungeonChessBattle.Battle.Contracts.Combat;
 using DungeonChessBattle.Game.Services;
@@ -71,6 +70,6 @@ public partial class SkillProgressBar : Control
     {
         if (!_warnedMissingSkills.Add(skillKey))
             return;
-        _logger.LogWarning("技能 '{SkillId}' 未注册，施法进度条不展示。", skillKey.Id);
+        GamePlayUiLog.WarnMissingSkill_SkillId(_logger, skillKey.Id);
     }
 }

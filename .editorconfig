@@ -13,5 +13,3 @@ dotnet_diagnostic.IDE0002.severity = suggestion
 dotnet_diagnostic.IDE0005.severity = suggestion
 # IDE0200: 删除不必要的 lambda 表达式
 dotnet_diagnostic.IDE0200.severity = suggestion
-# CA1848: 日志以事件驱动调用为主，非热点路径；保留结构化模板，不引入逐条 LoggerMessage 样板
-dotnet_diagnostic.CA1848.severity = suggestion

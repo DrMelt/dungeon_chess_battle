@@ -145,7 +145,7 @@ public class LobbyClient(ILogger<LobbyClient> logger)
         {
             if (version != _connectionVersion)
                 return;
-            _logger.LogWarning(ex, "连接大厅失败");
+            LobbyClientLog.StartAsync_Message(_logger, ex);
             OnFullyDisconnected?.Invoke();
         }
     }
@@ -156,7 +156,7 @@ public class LobbyClient(ILogger<LobbyClient> logger)
         _ = op().ContinueWith(t =>
         {
             if (t.IsFaulted)
-                _logger.LogWarning(t.Exception?.GetBaseException(), "请求失败");
+                LobbyClientLog.FireAndForget_Message(_logger, t.Exception?.GetBaseException());
         });
     }
 
@@ -196,13 +196,13 @@ public class LobbyClient(ILogger<LobbyClient> logger)
             if (!result.Success)
             {
                 if (_logger.IsEnabled(LogLevel.Warning))
-                    _logger.LogWarning("创建房间失败: {Error}", result.Error);
+                    LobbyClientLog.RequestCreateRoom_Error(_logger, result.Error);
                 return;
             }
             // 回包房间标识先过值对象判定，非法即不对外派发
             if (RoomId.TryCreate(result.RoomId) is not { } roomId)
             {
-                _logger.LogWarning("创建房间回包房间标识非法：{RoomId}", result.RoomId);
+                LobbyClientLog.RequestCreateRoom_RoomId(_logger, result.RoomId);
                 return;
             }
             OnRoomCreated?.Invoke(roomId);
@@ -222,13 +222,13 @@ public class LobbyClient(ILogger<LobbyClient> logger)
             if (!result.Success)
             {
                 if (_logger.IsEnabled(LogLevel.Warning))
-                    _logger.LogWarning("加入房间失败: {Error}", result.Error);
+                    LobbyClientLog.RequestJoinRoom_Error(_logger, result.Error);
                 return;
             }
             // 回包房间标识先过值对象判定，非法即不对外派发
             if (RoomId.TryCreate(result.RoomId) is not { } roomId)
             {
-                _logger.LogWarning("加入房间回包房间标识非法：{RoomId}", result.RoomId);
+                LobbyClientLog.RequestJoinRoom_RoomId(_logger, result.RoomId);
                 return;
             }
             OnRoomJoined?.Invoke(roomId);
@@ -341,7 +341,7 @@ public class LobbyClient(ILogger<LobbyClient> logger)
         // 广播房间标识先过值对象判定，非法即不进缓存也不派发
         if (RoomId.TryCreate(snapshot.RoomId) is not { } roomId)
         {
-            _logger.LogWarning("丢弃房间标识非法的快照：{RoomId}", snapshot.RoomId);
+            LobbyClientLog.HandleRoomSnapshot_RoomId(_logger, snapshot.RoomId);
             return;
         }
         _roomSnapshots[roomId] = snapshot;

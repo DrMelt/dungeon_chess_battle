@@ -1,4 +1,3 @@
-using System;
 using DungeonChessBattle.Battle.Contracts.Camp;
 using DungeonChessBattle.Battle.Contracts.Combat;
 using DungeonChessBattle.Game.Common;
@@ -44,9 +43,9 @@ public partial class UnitTargetMarks : Node
     public override void _Ready()
     {
         if (_sessionRef == null)
-            _logger.LogError("_sessionRef is not assigned!");
+            GamePresentationLog.Ready_SessionRefAssigned(_logger);
         if (_targetMarkPackedScene == null)
-            _logger.LogError("_targetMarkPackedScene is not assigned!");
+            GamePresentationLog.Ready_TargetMarkPackedSceneAssigned(_logger);
     }
 
     /// <summary>
@@ -89,8 +88,7 @@ public partial class UnitTargetMarks : Node
         var focusUnit = session?.LocalFocus;
         bool isFocus = unit == focusUnit;
         if (isFocus != mark.Visible && _logger.IsEnabled(LogLevel.Debug))
-            _logger.LogDebug("Mark unit={UnitId}: visible={Visible}, radius={Radius}",
-                unit.UnitId, isFocus, unit.HitRadius);
+            GamePresentationLog.UpdateMark_MarkUnitVisibleRadius(_logger, unit.UnitId, isFocus, unit.HitRadius);
 
         mark.Visible = isFocus;
         mark.SetRadius(unit.HitRadius);
@@ -99,7 +97,7 @@ public partial class UnitTargetMarks : Node
         if (relation == CampRelation.Unknown && !_unknownRelationLogged)
         {
             _unknownRelationLogged = true;
-            _logger.LogWarning("[UnitTargetMarks] 阵营关系未知，目标标记着色置灰。");
+            GamePresentationLog.UpdateMark_UnitTargetMarks(_logger);
         }
         var pos = unit.Position;
         mark.GlobalPosition = new Vector3(pos.X, 0f, pos.Y);

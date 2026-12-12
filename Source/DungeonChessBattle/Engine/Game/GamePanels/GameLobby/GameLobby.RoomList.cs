@@ -1,5 +1,3 @@
-using System.Collections.Generic;
-using System.Linq;
 using DungeonChessBattle.Game.Services;
 using DungeonChessBattle.Lobby.Protocol.Dtos;
 
@@ -70,7 +68,7 @@ public partial class GameLobby
     private RoomInfo CreateRoomInfoCard(RoomListing room)
     {
         if (InterRefs?.RoomInfoScene is null)
-            throw new System.InvalidOperationException("RoomInfoScene is not assigned.");
+            throw new InvalidOperationException("RoomInfoScene is not assigned.");
         var instance = InterRefs.RoomInfoScene.Instantiate<RoomInfo>();
         instance.Setup(room);
         instance.RoomSelected += OnRoomSelected;

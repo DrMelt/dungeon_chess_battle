@@ -3,7 +3,7 @@ using DungeonChessBattle.Battle.Contracts.Events;
 using DungeonChessBattle.Battle.Contracts.ValueObjects;
 using DungeonChessBattle.Battle.Client;
 
-namespace DungeonChessBattle.Game.GamePlayUI;
+namespace DungeonChessBattle.Game.GamePlayUI.BattleEventLog;
 
 /// <summary>
 /// 战斗事件日志文字化：把领域事件格式化为可读文本。

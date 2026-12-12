@@ -1,4 +1,3 @@
-using System;
 using DungeonChessBattle.Battle.Contracts.Combat;
 using DungeonChessBattle.Game.Common;
 using DungeonChessBattle.Game.BattleScene;
@@ -41,9 +40,9 @@ public partial class StateBarMark : Control
     public override void _Ready()
     {
         if (_sessionRef == null)
-            _logger.LogError("_sessionRef is not assigned!");
+            GamePlayUiLog.Ready_SessionRefAssigned_Error_3(_logger);
         if (stateBarSimple2d_PKD == null)
-            _logger.LogError("stateBarSimple2d_PKD is not assigned!");
+            GamePlayUiLog.Ready_StateBarSimple2dPKDAssigned(_logger);
     }
 
     /// <summary>

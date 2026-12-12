@@ -1,5 +1,3 @@
-using System;
-using System.Collections.Generic;
 using DungeonChessBattle.Game.GamePanels.ModManagement.ModRowList;
 using DungeonChessBattle.Game.Modding.Manager;
 using DungeonChessBattle.Game.Services;
@@ -29,7 +27,7 @@ public partial class ModRowList : Control
         _refs = GetNode<ModRowListInterRefs>("ModRowListInterRefs");
         if (_refs is null)
         {
-            _logger.LogError("ModRowListInterRefs node not found.");
+            GamePanelsLog.Ready_ModRowListInterRefsNodeFound(_logger);
             return;
         }
 
@@ -51,7 +49,7 @@ public partial class ModRowList : Control
     {
         if (_refs is not { ItemScene: { } scene, ModRows: { } rows })
         {
-            _logger.LogError("ItemScene or ModRows is not ready, skip {ModId}.", mod.Id);
+            GamePanelsLog.AddRow_ItemSceneModRowsReadySkip(_logger, mod.Id);
             return;
         }
 

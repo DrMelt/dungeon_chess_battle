@@ -25,6 +25,6 @@ public partial class StateBarMark2dInterRefs : Node
     public override void _Ready()
     {
         if (PanelUnitStateBarRef == null)
-            _logger.LogError("PanelUnitStateBarRef is not assigned!");
+            GamePlayUiLog.Ready_PanelUnitStateBarRefAssigned(_logger);
     }
 }

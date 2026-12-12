@@ -23,6 +23,6 @@ public partial class BattleEventLogPanelInterRefs : Node
     public override void _Ready()
     {
         if (LogLabelRef == null)
-            _logger.LogError("LogLabelRef is not assigned!");
+            GamePlayUiLog.Ready_LogLabelRefAssigned(_logger);
     }
 }

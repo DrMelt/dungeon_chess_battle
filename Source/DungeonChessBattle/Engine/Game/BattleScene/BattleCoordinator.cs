@@ -1,4 +1,3 @@
-using System;
 using DungeonChessBattle.Battle.Client;
 using DungeonChessBattle.Game.Services;
 using DungeonChessBattle.Session.Contracts;
@@ -69,7 +68,7 @@ public partial class BattleCoordinator : Node
         IsInBattle = true;
 
         if (_logger.IsEnabled(LogLevel.Information))
-            _logger.LogInformation("Battle entered: {RoomId}", roomId);
+            GameBattleSceneLog.EnterBattle_BattleEntered(_logger, roomId);
     }
 
     /// <summary>退出战斗：退订阶段事件、解绑统一数据源。</summary>
@@ -120,7 +119,7 @@ public partial class BattleCoordinator : Node
         if (mismatch.RoomId != _roomId)
             return;
         if (_logger.IsEnabled(LogLevel.Information))
-            _logger.LogInformation("战斗中止，本地内容与服务端不一致：{RoomId}（{Reason}）", mismatch.RoomId, mismatch.Reason);
+            GameBattleSceneLog.OnContentMismatch_RoomIdReason(_logger, mismatch.RoomId, mismatch.Reason);
         OnBattleFinished?.Invoke();
     }
 
@@ -142,7 +141,7 @@ public partial class BattleCoordinator : Node
         if (phase == (int)BattlePhase.Finished)
         {
             if (_logger.IsEnabled(LogLevel.Information))
-                _logger.LogInformation("Battle finished detected via LES sync.");
+                GameBattleSceneLog.DeferredBattlePhase_BattleFinishedDetectedVia(_logger);
             OnBattleFinished?.Invoke();
         }
     }

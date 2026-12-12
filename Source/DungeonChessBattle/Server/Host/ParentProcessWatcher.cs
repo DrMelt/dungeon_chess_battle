@@ -59,7 +59,7 @@ public sealed class ParentProcessWatcher
         if (startTime == null)
         {
             // 竞态窗口：入口预检通过后宿主构建期间父进程消失，服务器不应继续运行
-            logger.LogWarning("父进程 {Pid} 已不存在，服务器自动停止。", parentPid);
+            ServerHostLog.Create_Pid(logger, parentPid);
             host.Stop();
             return null;
         }
@@ -96,7 +96,7 @@ public sealed class ParentProcessWatcher
             DateTime? current = _getStartTime(_parentPid);
             if (current == null || current != _parentStartTime)
             {
-                _logger.LogWarning("父进程 {Pid} 已退出，服务器自动停止。", _parentPid);
+                ServerHostLog.WatchLoop_Pid(_logger, _parentPid);
                 _onParentGone();
                 return;
             }

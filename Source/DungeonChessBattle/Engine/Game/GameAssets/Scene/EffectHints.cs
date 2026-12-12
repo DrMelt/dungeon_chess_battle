@@ -1,4 +1,3 @@
-using System;
 using DungeonChessBattle.Game.Modding.Contracts;
 using DungeonChessBattle.Game.Services;
 using Godot;
@@ -40,7 +39,7 @@ public partial class EffectHints : Node
             return null;
         if (hint is not IRectRangeHint rangeHint)
         {
-            _logger.LogError("范围提示场景根未实现 IRectRangeHint，已回收：{ScenePath}", hint.SceneFilePath);
+            GamePresentationLog.ShowRangeHint_IRectRangeHint(_logger, hint.SceneFilePath);
             hint.QueueFree();
             return null;
         }

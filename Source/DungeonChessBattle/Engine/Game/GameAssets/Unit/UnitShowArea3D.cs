@@ -1,6 +1,5 @@
 using DungeonChessBattle.Game.Services;
 using Godot;
-using System;
 using Microsoft.Extensions.Logging;
 
 namespace DungeonChessBattle.Game.GameAssets;
@@ -25,6 +24,6 @@ public partial class UnitShowArea3D : Area3D
     public override void _Ready()
     {
         if (unitShowRef == null)
-            _logger.LogError("unitShowRef is not assigned!");
+            GamePresentationLog.Ready_UnitShowRefAssigned(_logger);
     }
 }

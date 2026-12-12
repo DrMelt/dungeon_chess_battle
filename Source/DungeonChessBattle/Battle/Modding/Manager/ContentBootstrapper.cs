@@ -56,8 +56,7 @@ public static class ContentBootstrapper
         var context = new ModBootstrapContext(registry, loggerFactory ?? NullLoggerFactory.Instance);
 
         if (logger.IsEnabled(LogLevel.Information))
-            logger.LogInformation("内容装配开始：启用 {Count} 个 mod，指纹 {Fingerprint}",
-                result.Mods.Count, string.IsNullOrEmpty(fingerprint) ? "无" : fingerprint);
+            BattleModdingLog.Load_Mod(logger, result.Mods.Count, string.IsNullOrEmpty(fingerprint) ? "无" : fingerprint);
 
         var sources = result.Mods
             .Select(mod => new ModEntrySource(mod.Manifest.Id, mod.CodeEntries, mod.CodeLibraries))
@@ -75,9 +74,10 @@ public static class ContentBootstrapper
             LogBootFailed(logger, error);
 
         if (logger.IsEnabled(LogLevel.Information))
-            logger.LogInformation("内容装配完成：技能 {Skills}/Buff {Buffs}/单位 {Units}/可选单位 {Selectable}/副本 {Dungeons}",
-                registry.Skills.Count, registry.Buffs.Count, registry.Units.Count,
-                registry.GetPlayerSelectableUnits().Count, registry.Dungeons.Count);
+        {
+            int selectable = registry.GetPlayerSelectableUnits().Count;
+            BattleModdingLog.Load_Buff(logger, registry.Skills.Count, registry.Buffs.Count, registry.Units.Count, selectable, registry.Dungeons.Count);
+        }
 
         return new ContentBootResult
         {
@@ -92,6 +92,6 @@ public static class ContentBootstrapper
     private static void LogBootFailed(ILogger logger, ModError error)
     {
         if (logger.IsEnabled(LogLevel.Error))
-            logger.LogError("内容装配失败：{ModId}：{Reason}", error.ModId, error.Message);
+            BattleModdingLog.LogBootFailed_ModIdReason(logger, error.ModId, error.Message);
     }
 }

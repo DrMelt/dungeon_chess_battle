@@ -42,7 +42,7 @@ public class GameLobby(ILoggerFactory loggerFactory, IGameStateStore stateStore,
     {
         if (!string.IsNullOrEmpty(_config.ServerPassword) && serverPassword != _config.ServerPassword)
         {
-            _logger.LogWarning("{Desc}: invalid server password (room '{RoomId}').", responseDesc, roomId);
+            LobbyServerLog.ValidateServerPassword_InvalidServerPasswordRoom(_logger, responseDesc, roomId);
             return false;
         }
         return true;
@@ -131,8 +131,7 @@ public class GameLobby(ILoggerFactory loggerFactory, IGameStateStore stateStore,
         await BroadcastRoomSnapshotAsync(roomId);
 
         if (_logger.IsEnabled(LogLevel.Information))
-            _logger.LogInformation("Room '{RoomId}' created (prepare), player='{Player}' ({PlayerId}).",
-                roomId, hostDisplayName, playerId);
+            LobbyServerLog.HandleCreateRoomAsync_RoomCreatedPreparePlayer(_logger, roomId, hostDisplayName, playerId);
 
         return new LobbyResult(roomId, true);
     }
@@ -175,8 +174,7 @@ public class GameLobby(ILoggerFactory loggerFactory, IGameStateStore stateStore,
         await BroadcastRoomSnapshotAsync(roomId);
 
         if (_logger.IsEnabled(LogLevel.Information))
-            _logger.LogInformation("Player '{Player}' ({PlayerId}) joined room '{RoomId}' (prepare).",
-                displayName, req.PlayerId, roomId);
+            LobbyServerLog.HandleJoinRoomAsync_PlayerJoinedRoomPrepare(_logger, displayName, req.PlayerId, roomId);
 
         return new LobbyResult(roomId, true);
     }
@@ -204,7 +202,7 @@ public class GameLobby(ILoggerFactory loggerFactory, IGameStateStore stateStore,
             })
             .ToList();
         if (_logger.IsEnabled(LogLevel.Information))
-            _logger.LogInformation("Sent listing of {Count} rooms.", rooms.Count);
+            LobbyServerLog.HandleListRoomsAsync_SentListingRooms(_logger, rooms.Count);
         return Task.FromResult(new RoomListResult(rooms));
     }
 
@@ -299,14 +297,12 @@ public class GameLobby(ILoggerFactory loggerFactory, IGameStateStore stateStore,
         // 未选择角色不能准备
         if (!_stateStore.TrySetPlayerReady(roomId, playerName, req.Ready))
         {
-            _logger.LogWarning("Player '{Player}' set_ready rejected in room '{RoomId}' (ready={Ready}).",
-                playerName, roomId, req.Ready);
+            LobbyServerLog.HandleSetReadyAsync_PlayerSetReadyRejected(_logger, playerName, roomId, req.Ready);
             return new LobbyResult(roomId, false, "Select a unit before ready.");
         }
 
         if (_logger.IsEnabled(LogLevel.Information))
-            _logger.LogInformation("Player '{Player}' {Action} in room '{RoomId}'.",
-                playerName, req.Ready ? "ready" : "unready", roomId);
+            LobbyServerLog.HandleSetReadyAsync_PlayerRoom(_logger, playerName, req.Ready ? "ready" : "unready", roomId);
 
         // 广播最新准备状态给房间内所有玩家
         await BroadcastRoomSnapshotAsync(roomId);
@@ -321,7 +317,7 @@ public class GameLobby(ILoggerFactory loggerFactory, IGameStateStore stateStore,
     {
         var broadcast = await BuildAndSendRoomSnapshotAsync(roomId);
         if (broadcast.IsError && _logger.IsEnabled(LogLevel.Error))
-            _logger.LogError("房间快照广播失败，房间 {RoomId}：{Reason}", roomId, broadcast.FirstError.Description);
+            LobbyServerLog.BroadcastRoomSnapshotAsync_RoomIdReason(_logger, roomId, broadcast.FirstError.Description);
     }
 
     /// <summary>
@@ -353,8 +349,7 @@ public class GameLobby(ILoggerFactory loggerFactory, IGameStateStore stateStore,
         await _broadcaster.SendToRoomAsync(roomId, HubMethods.OnRoomSnapshot, snapshot);
 
         if (_logger.IsEnabled(LogLevel.Debug))
-            _logger.LogDebug("Broadcast room snapshot to room '{RoomId}' ({PlayerCount} players, {UnitCount} units)",
-                roomId, snapshot.Players.Count, snapshot.Units.Count);
+            LobbyServerLog.BuildAndSendRoomSnapshotAsync_BroadcastRoomSnapshotPlayers(_logger, roomId, snapshot.Players.Count, snapshot.Units.Count);
         return Result.Success;
     }
 }

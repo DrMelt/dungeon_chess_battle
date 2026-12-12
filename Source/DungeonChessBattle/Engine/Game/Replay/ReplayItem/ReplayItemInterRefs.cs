@@ -37,10 +37,10 @@ public partial class ReplayItemInterRefs : Node
     public override void _Ready()
     {
         if (InfoLabel == null)
-            _logger.LogError("InfoLabel is not assigned!");
+            GameReplayLog.Ready_InfoLabelAssigned(_logger);
         if (ActionButton == null)
-            _logger.LogError("ActionButton is not assigned!");
+            GameReplayLog.Ready_ActionButtonAssigned(_logger);
         if (PlayButton == null)
-            _logger.LogError("PlayButton is not assigned!");
+            GameReplayLog.Ready_PlayButtonAssigned_Error(_logger);
     }
 }

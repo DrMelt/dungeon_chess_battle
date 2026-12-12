@@ -160,7 +160,7 @@ public sealed partial class GameClientService(ILoggerFactory loggerFactory, ICli
     {
         if (IsConnected)
         {
-            _logger.LogWarning("已连接到服务器");
+            ClientLog.Connect_Message(_logger);
             return;
         }
 
@@ -179,7 +179,7 @@ public sealed partial class GameClientService(ILoggerFactory loggerFactory, ICli
         catch (Exception ex)
         {
             SetState(ClientConnectionState.Idle);
-            _logger.LogError(ex, "连接失败");
+            ClientLog.Connect_Message_Error(_logger, ex);
             ConnectionChanged?.Invoke(new ConnectionStatus(host, port, false));
         }
     }
@@ -260,7 +260,7 @@ public sealed partial class GameClientService(ILoggerFactory loggerFactory, ICli
         }
         catch (Exception ex)
         {
-            _logger.LogDebug(ex, "大厅客户端断开异常");
+            ClientLog.Disconnect_Message(_logger, ex);
         }
         try
         {
@@ -268,7 +268,7 @@ public sealed partial class GameClientService(ILoggerFactory loggerFactory, ICli
         }
         catch (Exception ex)
         {
-            _logger.LogDebug(ex, "房间客户端断开异常");
+            ClientLog.Disconnect_Message_Debug(_logger, ex);
         }
 
         ClearRoomReconnectCache();
@@ -276,7 +276,7 @@ public sealed partial class GameClientService(ILoggerFactory loggerFactory, ICli
         _pendingBattleRoomId = RoomId.None;
         SetState(ClientConnectionState.Idle);
 
-        _logger.LogInformation("连接已断开");
+        ClientLog.Disconnect_Message_Information(_logger);
         ConnectionChanged?.Invoke(new ConnectionStatus(Host, Port, false));
     }
 
@@ -295,7 +295,7 @@ public sealed partial class GameClientService(ILoggerFactory loggerFactory, ICli
         }
         catch (Exception ex)
         {
-            _logger.LogDebug(ex, "房间客户端断开异常");
+            ClientLog.LeaveRoom_Message(_logger, ex);
         }
 
         ClearRoomReconnectCache();
@@ -303,7 +303,7 @@ public sealed partial class GameClientService(ILoggerFactory loggerFactory, ICli
         _pendingBattleRoomId = RoomId.None;
         SetState(_lobbyClient.IsConnected ? ClientConnectionState.InLobby : ClientConnectionState.Idle);
 
-        _logger.LogInformation("已离开房间");
+        ClientLog.LeaveRoom_Message_Information(_logger);
 
         if (!roomId.IsDefault)
             OnRoomLeft?.Invoke(roomId);
@@ -351,7 +351,7 @@ public sealed partial class GameClientService(ILoggerFactory loggerFactory, ICli
                 // 清除重连等待，登录失败时重连无法进行，交由超时兜底复位状态
                 _reconnectPendingLogin = false;
                 if (_logger.IsEnabled(LogLevel.Warning))
-                    _logger.LogWarning("登入失败: {Error}", result.Error);
+                    ClientLog.WirePersistentEvents_Error(_logger, result.Error);
                 return;
             }
             // 自动重连路径：登录完成后发送重连请求，避免未登录被服务端拒绝
@@ -373,7 +373,7 @@ public sealed partial class GameClientService(ILoggerFactory loggerFactory, ICli
         _lobbyClient.OnReconnectFailed += error => EnqueueMainThread(() =>
         {
             if (_logger.IsEnabled(LogLevel.Warning))
-                _logger.LogWarning("重连失败: {Error}", error);
+                ClientLog.WirePersistentEvents_Error_Warning(_logger, error);
             // 仅在重连状态中处理，失败后清缓存并复位，避免卡死在 Reconnecting
             if (_state == ClientConnectionState.Reconnecting)
             {
@@ -434,7 +434,7 @@ public sealed partial class GameClientService(ILoggerFactory loggerFactory, ICli
             // 房间意外断开：尝试自动重连；无缓存房间则按大厅状态复位
             if (!_cachedRoomId.IsDefault)
             {
-                _logger.LogInformation("房间连接意外断开，尝试自动重连...");
+                ClientLog.WirePersistentEvents_Message(_logger);
                 AttemptReconnectToRoom();
             }
             else

@@ -355,8 +355,7 @@ public sealed partial class BattleScene(
                     continue;
                 var applied = holder.RuntimeState.Hates.ApplyEffect(effect);
                 if (applied.IsError && _logger.IsEnabled(LogLevel.Error))
-                    _logger.LogError("仇恨效果未落账：持有者 {HolderUnitId}，操作 {Op}，{Reason}",
-                        effect.HolderUnitId, effect.Op, applied.FirstError.Description);
+                    BattleLogicLog.Tick_HolderUnitIdOpReason(_logger, effect.HolderUnitId, effect.Op, applied.FirstError.Description);
             }
 
             CleanupDeaths();
@@ -499,8 +498,7 @@ public sealed partial class BattleScene(
         {
             var tick = BuffTickProcessor.Tick(buff, snapshot, deltaTime, tickSeconds);
             if (tick.EffectError is { } error && _logger.IsEnabled(LogLevel.Error))
-                _logger.LogError("Buff 效果结算失败：单位 {UnitId}，Buff {BuffTypeId}，{Reason}",
-                    target.UnitId, buff.Instance.BuffTypeId, error.Description);
+                BattleLogicLog.TickBuffs_Buff(_logger, target.UnitId, buff.Instance.BuffTypeId, error.Description);
 
             foreach (var e in tick.Events)
             {
@@ -532,8 +530,7 @@ public sealed partial class BattleScene(
         if (resolution.IsError)
         {
             if (_logger.IsEnabled(LogLevel.Error))
-                _logger.LogError("技能结算失败：施法者 {CasterUnitId}，技能 {SkillId}，{Reason}",
-                    caster.UnitId, skill.SkillId, resolution.FirstError.Description);
+                BattleLogicLog.ResolveCast_CasterUnitIdSkillIdReason(_logger, caster.UnitId, skill.SkillId, resolution.FirstError.Description);
         }
         else
         {

@@ -1,5 +1,3 @@
-using System.Collections.Generic;
-using System.Linq;
 using Godot;
 using Microsoft.Extensions.Logging;
 using DungeonChessBattle.Battle.Client;
@@ -65,14 +63,14 @@ public partial class GameLobby : BaseGamePanel
         InterRefs = GetNode<GameLobbyInterRefs>("GameLobbyInterRefs");
         if (InterRefs is null)
         {
-            _logger.LogError("GameLobbyInterRefs node not found.");
+            GamePanelsLog.Ready_GameLobbyInterRefsNodeFound(_logger);
             return;
         }
 
         if (_roomPreparation == null)
-            _logger.LogError("RoomPreparation reference is not assigned. Room preparation will be unavailable.");
+            GamePanelsLog.Ready_RoomPreparationReferenceAssignedRoom(_logger);
         if (_replayPanel == null)
-            _logger.LogError("ReplayPanel reference is not assigned. Replay list will be unavailable.");
+            GamePanelsLog.Ready_ReplayPanelReferenceAssignedReplay(_logger);
 
         // 连接按钮信号
         InterRefs?.CreateButton?.Pressed += OnCreateRoom;
@@ -95,7 +93,7 @@ public partial class GameLobby : BaseGamePanel
 
         PopulateDungeonSelect();
 
-        _logger.LogInformation("GameLobby ready");
+        GamePanelsLog.Ready_GameLobbyReady(_logger);
     }
 
     /// <summary>
@@ -131,7 +129,7 @@ public partial class GameLobby : BaseGamePanel
         if (metadata is Variant variant && variant.VariantType == Variant.Type.String)
             _selectedDungeonKey = variant.AsString();
         if (_logger.IsEnabled(LogLevel.Debug))
-            _logger.LogDebug("Selected dungeon: {DungeonKey}", _selectedDungeonKey);
+            GamePanelsLog.OnDungeonSelected_SelectedDungeon(_logger, _selectedDungeonKey);
     }
 
     /// <summary>
@@ -141,7 +139,7 @@ public partial class GameLobby : BaseGamePanel
     protected override void OnPanelOpened()
     {
         if (_logger.IsEnabled(LogLevel.Information))
-            _logger.LogInformation("GameLobby opened, connected={IsConnected}", ServiceLocator.ClientService.IsConnected);
+            GamePanelsLog.OnPanelOpened_GameLobbyOpenedConnected(_logger, ServiceLocator.ClientService.IsConnected);
         CallDeferred(nameof(OnRefreshRooms));
     }
 
@@ -156,14 +154,14 @@ public partial class GameLobby : BaseGamePanel
         var dungeon = ServiceLocator.ContentRegistry.GetDungeon(_selectedDungeonKey);
         if (dungeon is null)
         {
-            _logger.LogWarning("创建房间失败: 未选中有效副本 {DungeonKey}", _selectedDungeonKey);
+            GamePanelsLog.OnCreateRoom_DungeonKey(_logger, _selectedDungeonKey);
             if (InterRefs?.DetailLabel != null)
                 InterRefs.DetailLabel.Text = "没有可选的副本，无法创建房间";
             return;
         }
 
         if (_logger.IsEnabled(LogLevel.Information))
-            _logger.LogInformation("请求创建房间(网络): dungeon={DungeonKey}", _selectedDungeonKey);
+            GamePanelsLog.OnCreateRoom_Dungeon(_logger, _selectedDungeonKey);
         var config = new RoomConfigDto(
             DungeonKey: dungeon.DungeonKey,
             Description: ServiceLocator.ModAssets?.Registry.GetDungeon(dungeon.DungeonKey)?.Description ?? string.Empty,
@@ -179,12 +177,12 @@ public partial class GameLobby : BaseGamePanel
         // 列表房间标识来自服务端，先过值对象判定再进请求
         if (RoomId.TryCreate(_selectedRoomId) is not { } roomId)
         {
-            _logger.LogWarning("加入房间失败: 未选中房间");
+            GamePanelsLog.OnJoinRoom_Message(_logger);
             return;
         }
 
         if (_logger.IsEnabled(LogLevel.Information))
-            _logger.LogInformation("请求加入房间(网络): {RoomId}", roomId);
+            GamePanelsLog.OnJoinRoom_RoomId(_logger, roomId);
         ServiceLocator.ClientService.RequestJoinRoom(roomId);
     }
 
@@ -203,7 +201,7 @@ public partial class GameLobby : BaseGamePanel
     private void OnRoomCreatedHandler(RoomId createdRoomId)
     {
         if (_logger.IsEnabled(LogLevel.Information))
-            _logger.LogInformation("房间创建成功: {RoomId}", createdRoomId);
+            GamePanelsLog.OnRoomCreatedHandler_RoomId(_logger, createdRoomId);
         OnCreatedDeferred(createdRoomId);
     }
 
@@ -227,7 +225,7 @@ public partial class GameLobby : BaseGamePanel
     private void OnRoomJoinedHandler(RoomId joinedRoomId)
     {
         if (_logger.IsEnabled(LogLevel.Information))
-            _logger.LogInformation("成功加入房间: {RoomId}", joinedRoomId);
+            GamePanelsLog.OnRoomJoinedHandler_RoomId(_logger, joinedRoomId);
         OnJoinedDeferred(joinedRoomId);
     }
 
@@ -241,7 +239,7 @@ public partial class GameLobby : BaseGamePanel
         {
             _roomPreparation.EnterRoom(joinedRoomId, _selectedRoomConfig, isHost: false);
             if (_logger.IsEnabled(LogLevel.Information))
-                _logger.LogInformation("进入房间准备: {RoomId}", joinedRoomId);
+                GamePanelsLog.OnJoinedDeferred_RoomId(_logger, joinedRoomId);
             NavigateTo(_roomPreparation);
         }
     }
@@ -253,7 +251,7 @@ public partial class GameLobby : BaseGamePanel
     private void OnBattleContentMismatch(BattleContentMismatch mismatch)
     {
         if (_logger.IsEnabled(LogLevel.Information))
-            _logger.LogInformation("内容不一致，战斗已中止并退回大厅：{RoomId}（{Reason}）", mismatch.RoomId, mismatch.Reason);
+            GamePanelsLog.OnBattleContentMismatch_RoomIdReason(_logger, mismatch.RoomId, mismatch.Reason);
         if (InterRefs?.DetailLabel != null)
             InterRefs.DetailLabel.Text = "内容不一致：缺少 mod 或版本不符，战斗已中止";
     }
@@ -291,7 +289,7 @@ public partial class GameLobby : BaseGamePanel
         // 直接以传输 DTO RoomListing 作为 UI 数据源
         RefreshRoomList([.. listings]);
         if (_logger.IsEnabled(LogLevel.Debug))
-            _logger.LogDebug("招募板列表刷新: {Count} 个房间", listings.Count);
+            GamePanelsLog.OnRoomListingsReceived_Count(_logger, listings.Count);
     }
 
     #endregion

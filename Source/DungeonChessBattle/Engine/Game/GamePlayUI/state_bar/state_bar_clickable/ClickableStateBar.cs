@@ -67,7 +67,7 @@ public partial class ClickableStateBar : Control
             && bindingUnit != null)
         {
             if (SessionRef == null)
-                _logger.LogWarning("SessionRef is not assigned!");
+                GamePlayUiLog.OnGuiInput_SessionRefAssigned(_logger);
             else
                 SessionRef.SetLocalFocusTarget(bindingUnit.UnitId);
             AcceptEvent();

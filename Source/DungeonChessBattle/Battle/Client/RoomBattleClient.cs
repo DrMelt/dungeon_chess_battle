@@ -274,7 +274,7 @@ public partial class RoomBattleClient(ILogger<RoomBattleClient> logger,
         if (_contentMismatchReported)
             return;
         _contentMismatchReported = true;
-        logger.LogError("本地内容与服务端不一致，不再构建本地战斗世界：{Reason}", reason);
+        BattleClientLog.ReportContentMismatch_Reason(logger, reason);
         var roomId = _currentRoomId;
         if (!roomId.IsDefault)
             ContentMismatchDetected?.Invoke(new BattleContentMismatch(roomId, reason));
@@ -317,7 +317,7 @@ public partial class RoomBattleClient(ILogger<RoomBattleClient> logger,
         }
         catch (Exception ex) when (IsMalformedFrame(ex))
         {
-            Logger.LogWarning(ex, "Discard malformed entity sync frame: {Reason}", ex.Message);
+            BattleClientLog.OnNetworkReceiveInternal_DiscardMalformedEntitySync(Logger, ex, ex.Message);
         }
     }
 
@@ -340,7 +340,7 @@ public partial class RoomBattleClient(ILogger<RoomBattleClient> logger,
         }
         catch (Exception ex) when (IsMalformedFrame(ex))
         {
-            Logger.LogWarning(ex, "Discard malformed reliable battle event log: {Reason}", ex.Message);
+            BattleClientLog.HandleReliableServerMessage_DiscardMalformedReliableBattle(Logger, ex, ex.Message);
             return;
         }
         if (log.Events is not { Length: > 0 })
@@ -389,7 +389,7 @@ public partial class RoomBattleClient(ILogger<RoomBattleClient> logger,
         _entityManager.AddLocalSingleton(new ClientBattleLoop(this));
 
         if (Logger.IsEnabled(LogLevel.Information))
-            Logger.LogInformation("LES EntityManager created for peer {PeerId}", peer.Id);
+            BattleClientLog.OnPeerConnectedInternal_LESEntityManagerCreatedPeer(Logger, peer.Id);
     }
 
     /// <summary>对端断开时清理房间会话状态。</summary>
@@ -432,8 +432,7 @@ public partial class RoomBattleClient(ILogger<RoomBattleClient> logger,
         controller.SendCastSkillRequest(req, onResult =>
         {
             if (!onResult && Logger.IsEnabled(LogLevel.Information))
-                Logger.LogInformation("CastSkill rejected by server: skill={SkillId}, target={TargetId}",
-                    skillId, targetNetId);
+                BattleClientLog.CastSkill_CastSkillRejectedServerSkill(Logger, skillId, targetNetId);
         });
     }
 
@@ -451,11 +450,11 @@ public partial class RoomBattleClient(ILogger<RoomBattleClient> logger,
         controller.SendSetFocusTargetRequest(new SetFocusTargetRequest { TargetNetId = targetNetId }, onResult =>
         {
             if (!onResult && Logger.IsEnabled(LogLevel.Debug))
-                Logger.LogDebug("SetFocusTarget rejected by server: target={TargetId}", targetNetId);
+                BattleClientLog.SetFocusTarget_SetFocusTargetRejectedServerTarget(Logger, targetNetId);
         });
 
         if (Logger.IsEnabled(LogLevel.Debug))
-            Logger.LogDebug("SetFocusTarget: unit={UnitId} -> target={TargetId}", _localNetId, targetNetId);
+            BattleClientLog.SetFocusTarget_SetFocusTargetUnitTarget(Logger, _localNetId, targetNetId);
     }
 
     /// <summary>Godot UI 层调用，提交当前帧的移动输入到 LES 框架。
@@ -467,11 +466,11 @@ public partial class RoomBattleClient(ILogger<RoomBattleClient> logger,
         {
             _localController.SubmitInput(moveDir);
             if (Logger.IsEnabled(LogLevel.Trace))
-                Logger.LogTrace("Input submitted: dir={MoveDir}", moveDir);
+                BattleClientLog.SubmitPlayerInput_InputSubmittedDir(Logger, moveDir);
         }
         else if (Logger.IsEnabled(LogLevel.Warning) && moveDir != System.Numerics.Vector2.Zero)
         {
-            Logger.LogWarning("Local controller not ready, input dropped: dir={MoveDir}", moveDir);
+            BattleClientLog.SubmitPlayerInput_LocalControllerReadyInput(Logger, moveDir);
         }
     }
 

@@ -96,28 +96,28 @@ public partial class RoomPreparationInterRefs : Node
     public override void _Ready()
     {
         if (HostLabel == null)
-            _logger.LogError("HostLabel is not assigned!");
+            GamePanelsLog.Ready_HostLabelAssigned_Error(_logger);
         if (DungeonNameLabel == null)
-            _logger.LogError("DungeonNameLabel is not assigned!");
+            GamePanelsLog.Ready_DungeonNameLabelAssigned(_logger);
         if (PlayersLabel == null)
-            _logger.LogError("PlayersLabel is not assigned!");
+            GamePanelsLog.Ready_PlayersLabelAssigned_Error(_logger);
         if (StatusLabel == null)
-            _logger.LogError("StatusLabel is not assigned!");
+            GamePanelsLog.Ready_StatusLabelAssigned_Error_3(_logger);
         if (InfoLabel == null)
-            _logger.LogError("InfoLabel is not assigned!");
+            GamePanelsLog.Ready_InfoLabelAssigned(_logger);
         if (SelectUnitButton == null)
-            _logger.LogError("SelectUnitButton is not assigned!");
+            GamePanelsLog.Ready_SelectUnitButtonAssigned(_logger);
         if (RemoveUnitButton == null)
-            _logger.LogError("RemoveUnitButton is not assigned!");
+            GamePanelsLog.Ready_RemoveUnitButtonAssigned(_logger);
         if (StartBattleButton == null)
-            _logger.LogError("StartBattleButton is not assigned!");
+            GamePanelsLog.Ready_StartBattleButtonAssigned(_logger);
         if (BackButton == null)
-            _logger.LogError("BackButton is not assigned!");
+            GamePanelsLog.Ready_BackButtonAssigned_Error(_logger);
         if (UnitCardGrid == null)
-            _logger.LogError("UnitCardGrid is not assigned!");
+            GamePanelsLog.Ready_UnitCardGridAssigned(_logger);
         if (UnitSelectPanel == null)
-            _logger.LogError("UnitSelectPanel is not assigned!");
+            GamePanelsLog.Ready_UnitSelectPanelAssigned(_logger);
         if (UnitCardScene == null)
-            _logger.LogError("UnitCardScene is not assigned!");
+            GamePanelsLog.Ready_UnitCardSceneAssigned(_logger);
     }
 }

@@ -31,8 +31,8 @@ public partial class SkillsListInterRefs : Node
     public override void _Ready()
     {
         if (SkillButtonPackedScene == null)
-            _logger.LogError("SkillButtonPackedScene is not assigned!");
+            GamePlayUiLog.Ready_SkillButtonPackedSceneAssigned(_logger);
         if (HBoxContainerRef == null)
-            _logger.LogError("HBoxContainerRef is not assigned!");
+            GamePlayUiLog.Ready_HBoxContainerRefAssigned(_logger);
     }
 }

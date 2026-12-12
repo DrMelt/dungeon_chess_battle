@@ -1,5 +1,3 @@
-using System;
-using System.Collections.Generic;
 using DungeonChessBattle.Battle.Contracts.Combat;
 using DungeonChessBattle.Battle.Contracts.Events;
 using DungeonChessBattle.Battle.Contracts.ValueObjects;
@@ -56,9 +54,9 @@ public partial class UnitStateChangeInfo : Node
     {
         InterRefs = GetNode<UnitStateChangeInfoInterRefs>("UnitStateChangeInfoInterRefs");
         if (InterRefs == null)
-            _logger.LogError("StateChangeInfoInterRefs node not found.");
+            GamePlayUiLog.Ready_StateChangeInfoInterRefsNodeFound(_logger);
         if (_sessionRef == null)
-            _logger.LogError("_sessionRef is not assigned!");
+            GamePlayUiLog.Ready_SessionRefAssigned_Error_4(_logger);
         _effects_root = new Node { Name = "EffectsRoot" };
         AddChild(_effects_root);
     }

@@ -80,8 +80,7 @@ public sealed class ModCatalog
     {
         Refresh();
         if (_logger.IsEnabled(LogLevel.Information))
-            _logger.LogInformation("重扫 mod 目录：启用 {Enabled} 个，停用 {Disabled} 个，拒载 {Rejected} 个",
-                _load.Mods.Count, _load.Disabled.Count, _load.Unloaded.Count);
+            GameModdingLog.Rescan_Mod(_logger, _load.Mods.Count, _load.Disabled.Count, _load.Unloaded.Count);
     }
 
     /// <summary>追加数据面装配期错误：扫描与排序看不到代码 mod 装载失败。</summary>
@@ -101,7 +100,7 @@ public sealed class ModCatalog
         if (!_entries.Any(p => p.Id == modId))
         {
             if (_logger.IsEnabled(LogLevel.Warning))
-                _logger.LogWarning("{ModId} 不在当前扫描结果内，启停未落盘", modId);
+                GameModdingLog.SetEnabled_ModId(_logger, modId);
             return ModCatalogErrors.NotInScan(modId);
         }
 
@@ -109,7 +108,7 @@ public sealed class ModCatalog
         if (persisted.IsError)
         {
             if (_logger.IsEnabled(LogLevel.Error))
-                _logger.LogError("启用集不可读，启停未落盘：{Reason}", persisted.FirstError.Description);
+                GameModdingLog.SetEnabled_Reason(_logger, persisted.FirstError.Description);
             return persisted.FirstError;
         }
 
@@ -123,14 +122,13 @@ public sealed class ModCatalog
         if (saved.IsError)
         {
             if (_logger.IsEnabled(LogLevel.Error))
-                _logger.LogError("启用集写入失败，启停未落盘：{Reason}", saved.FirstError.Description);
+                GameModdingLog.SetEnabled_Reason_Error(_logger, saved.FirstError.Description);
             return saved.FirstError;
         }
 
         Rescan();
         if (_logger.IsEnabled(LogLevel.Information))
-            _logger.LogInformation("mod {ModId} 已{Action}，装配是一次性的，重启进程后生效",
-                modId, enabled ? "启用" : "停用");
+            GameModdingLog.SetEnabled_Mod(_logger, modId, enabled ? "启用" : "停用");
         return Result.Success;
     }
 

@@ -61,18 +61,18 @@ public partial class RoomInfoInterRefs : Node
     public override void _Ready()
     {
         if (DungeonLabel == null)
-            _logger.LogError("DungeonLabel is not assigned!");
+            GamePanelsLog.Ready_DungeonLabelAssigned(_logger);
         if (PasswordLabel == null)
-            _logger.LogError("PasswordLabel is not assigned!");
+            GamePanelsLog.Ready_PasswordLabelAssigned(_logger);
         if (StatusLabel == null)
-            _logger.LogError("StatusLabel is not assigned!");
+            GamePanelsLog.Ready_StatusLabelAssigned_Error_2(_logger);
         if (HostLabel == null)
-            _logger.LogError("HostLabel is not assigned!");
+            GamePanelsLog.Ready_HostLabelAssigned(_logger);
         if (PlayersLabel == null)
-            _logger.LogError("PlayersLabel is not assigned!");
+            GamePanelsLog.Ready_PlayersLabelAssigned(_logger);
         if (DescriptionLabel == null)
-            _logger.LogError("DescriptionLabel is not assigned!");
+            GamePanelsLog.Ready_DescriptionLabelAssigned(_logger);
         if (BgPanel == null)
-            _logger.LogError("BgPanel is not assigned!");
+            GamePanelsLog.Ready_BgPanelAssigned(_logger);
     }
 }

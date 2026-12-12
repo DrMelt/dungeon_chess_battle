@@ -63,8 +63,7 @@ public sealed class ModAssets(DisplayRegistry registry, ModCatalog catalog, stri
         // 声明不可用的 mod 已在扫描期排除
         var displays = catalog.EnabledDisplays;
         if (logger.IsEnabled(LogLevel.Information))
-            logger.LogInformation("展示装配开始：启用 {Count} 个 mod，展示声明不可用 {Blocked} 个",
-                catalog.EnabledMods.Count, catalog.EnabledMods.Count - displays.Count);
+            GameModdingLog.Assemble_Mod(logger, catalog.EnabledMods.Count, catalog.EnabledMods.Count - displays.Count);
 
         // 装载不执行入口，ALC 由 loaded 持有至入口统一执行
         var sources = displays
@@ -93,6 +92,6 @@ public sealed class ModAssets(DisplayRegistry registry, ModCatalog catalog, stri
     private static void LogDisplayFailed(ILogger logger, ModError error)
     {
         if (logger.IsEnabled(LogLevel.Error))
-            logger.LogError("展示装配失败：{ModId}：{Reason}", error.ModId, error.Message);
+            GameModdingLog.LogDisplayFailed_ModIdReason(logger, error.ModId, error.Message);
     }
 }

@@ -1,4 +1,3 @@
-using System.Linq;
 using DungeonChessBattle.Game.Modding.Manager;
 using DungeonChessBattle.Game.Services;
 using Godot;
@@ -32,7 +31,7 @@ public partial class ModItem : Control
         _refs = GetNode<ModItemInterRefs>("ModItemInterRefs");
         if (_refs is null)
         {
-            _logger.LogError("ModItemInterRefs node not found.");
+            GamePanelsLog.Ready_ModItemInterRefsNodeFound(_logger);
             return;
         }
 

@@ -93,8 +93,7 @@ public sealed class InMemoryGameStateStore(ILoggerFactory loggerFactory) : IGame
             _roomPlayerIds[roomId] = [];
 
             if (_logger.IsEnabled(LogLevel.Information))
-                _logger.LogInformation("Room '{RoomId}' registered (prepare), HasPassword={HasPwd}",
-                    roomId, password != null);
+                DataStoreLog.TryRegisterRoom_RoomRegisteredPrepareHasPassword(_logger, roomId, password != null);
             return true;
         }
     }
@@ -118,8 +117,7 @@ public sealed class InMemoryGameStateStore(ILoggerFactory loggerFactory) : IGame
                 RegisterRoomPlayerId(roomId, hostName, hostPlayerId);
 
             if (_logger.IsEnabled(LogLevel.Information))
-                _logger.LogInformation("Room '{RoomId}' registered with host '{Host}' (atomic)",
-                    roomId, hostName);
+                DataStoreLog.TryRegisterRoomWithHost_RoomRegisteredHostAtomic(_logger, roomId, hostName);
             return true;
         }
     }
@@ -536,8 +534,7 @@ public sealed class InMemoryGameStateStore(ILoggerFactory loggerFactory) : IGame
                         _roomHosts[roomId] = newHost;
                         config.HostName = newHost;
                         if (_logger.IsEnabled(LogLevel.Information))
-                            _logger.LogInformation("Host of room '{RoomId}' transferred to '{NewHost}' (old host '{OldHost}' left).",
-                                roomId, newHost, leavingName);
+                            DataStoreLog.RemovePlayerByConnection_HostRoomTransferredOld(_logger, roomId, newHost, leavingName);
                     }
                     else
                     {
@@ -550,15 +547,13 @@ public sealed class InMemoryGameStateStore(ILoggerFactory loggerFactory) : IGame
                 {
                     RemoveRoomState(roomId);
                     if (_logger.IsEnabled(LogLevel.Information))
-                        _logger.LogInformation("Room '{RoomId}' removed (last player '{Player}' left).",
-                            roomId, leavingName);
+                        DataStoreLog.RemovePlayerByConnection_RoomRemovedLastPlayer(_logger, roomId, leavingName);
                     return RoomId.None; // 房间已删除，调用方无需广播
                 }
             }
 
             if (_logger.IsEnabled(LogLevel.Information))
-                _logger.LogInformation("Player '{Player}' removed from room '{RoomId}' (disconnected)",
-                    leavingName, roomId);
+                DataStoreLog.RemovePlayerByConnection_PlayerRemovedRoomDisconnected(_logger, leavingName, roomId);
             return roomId;
         }
     }

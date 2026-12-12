@@ -1,5 +1,3 @@
-using System;
-using System.Collections.Generic;
 using DungeonChessBattle.Battle.Contracts.Combat;
 using DungeonChessBattle.Battle.Contracts.ValueObjects;
 using DungeonChessBattle.Battle.Client;
@@ -58,7 +56,7 @@ public partial class BattleEventLogPanel : Control
     {
         InterRefs = GetNode<BattleEventLogPanelInterRefs>("BattleEventLogPanelInterRefs");
         if (_sessionRef == null)
-            _logger.LogError("_sessionRef is not assigned!");
+            GamePlayUiLog.Ready_SessionRefAssigned_Error(_logger);
     }
 
     /// <summary>每帧同步事件日志：进出战斗切换绑定，追加新增条目并重建文本。</summary>

@@ -49,14 +49,14 @@ public partial class ReplayPanelInterRefs : Node
     public override void _Ready()
     {
         if (ReplayListContainer == null)
-            _logger.LogError("ReplayListContainer is not assigned!");
+            GameReplayLog.Ready_ReplayListContainerAssigned(_logger);
         if (ReplayItemScene == null)
-            _logger.LogError("ReplayItemScene is not assigned!");
+            GameReplayLog.Ready_ReplayItemSceneAssigned(_logger);
         if (RefreshButton == null)
-            _logger.LogError("RefreshButton is not assigned!");
+            GameReplayLog.Ready_RefreshButtonAssigned(_logger);
         if (CloseButton == null)
-            _logger.LogError("CloseButton is not assigned!");
+            GameReplayLog.Ready_CloseButtonAssigned(_logger);
         if (StatusLabel == null)
-            _logger.LogError("StatusLabel is not assigned!");
+            GameReplayLog.Ready_StatusLabelAssigned(_logger);
     }
 }

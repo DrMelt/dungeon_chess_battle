@@ -129,7 +129,10 @@ public static class ModEntryLoader
         foreach (var (entry, modId, dll) in loaded.Items)
         {
             if (logger.IsEnabled(LogLevel.Debug))
-                logger.LogDebug("执行入口 {Dll}：mod {ModId}", Path.GetFileName(dll), modId);
+            {
+                string dllName = Path.GetFileName(dll);
+                BattleModdingLog.Initialize_Mod(logger, dllName, modId);
+            }
             try
             {
                 initialize(entry, modId);
@@ -140,7 +143,7 @@ public static class ModEntryLoader
                     modId, $"{failureText} {Path.GetFileName(dll)}: {ex.Message}");
                 errors.Add(error);
                 if (logger.IsEnabled(LogLevel.Error))
-                    logger.LogError(ex, "入口执行失败：{Reason}", error.Message);
+                    BattleModdingLog.Initialize_Reason(logger, ex, error.Message);
             }
         }
         return errors;
@@ -151,14 +154,16 @@ public static class ModEntryLoader
     private static void LogEntryLoading(ILogger logger, string modId, string dll, string alcName)
     {
         if (logger.IsEnabled(LogLevel.Debug))
-            logger.LogDebug("装载入口程序集 {Dll}：mod {ModId}，ALC {AlcName}",
-                Path.GetFileName(dll), modId, alcName);
+        {
+            string dllName = Path.GetFileName(dll);
+            BattleModdingLog.LogEntryLoading_ModALC(logger, dllName, modId, alcName);
+        }
     }
 
     private static void LogEntryLoadFailed(ILogger logger, ModError error, Exception? exception = null)
     {
         if (logger.IsEnabled(LogLevel.Error))
-            logger.LogError(exception, "入口装载失败：{Reason}", error.Message);
+            BattleModdingLog.LogEntryLoadFailed_Reason(logger, exception, error.Message);
     }
 
     #endregion

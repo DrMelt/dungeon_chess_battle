@@ -33,11 +33,11 @@ public partial class ContainerBuffsInterRefs : Node
     {
         if (BuffIconPackedScene == null)
         {
-            _logger.LogError("BuffIconPackedScene is not assigned!");
+            GamePlayUiLog.Ready_BuffIconPackedSceneAssigned(_logger);
         }
         if (BuffContainer == null)
         {
-            _logger.LogError("BuffContainer is not assigned!");
+            GamePlayUiLog.Ready_BuffContainerAssigned(_logger);
         }
     }
 }

@@ -1,5 +1,3 @@
-using System.Collections.Generic;
-using System.Linq;
 using DungeonChessBattle.Battle.Contracts.Combat;
 using DungeonChessBattle.Game.GameAssets;
 using DungeonChessBattle.Game.Services;
@@ -37,7 +35,7 @@ public partial class UnitShowManager : Node
     public override void _Ready()
     {
         if (_sessionRef == null)
-            _logger.LogError("_sessionRef is not assigned!");
+            GameBattleSceneLog.Ready_SessionRefAssigned_Error_2(_logger);
     }
 
     /// <summary>
@@ -93,7 +91,7 @@ public partial class UnitShowManager : Node
         _unitShows[unit.UnitId] = unitShow;
 
         if (_logger.IsEnabled(LogLevel.Information))
-            _logger.LogInformation("Spawned unit '{UnitName}' at {Position}", unitName, unit.Position);
+            GameBattleSceneLog.SpawnUnit_SpawnedUnit(_logger, unitName, unit.Position);
     }
 
     private void ClearUnits()

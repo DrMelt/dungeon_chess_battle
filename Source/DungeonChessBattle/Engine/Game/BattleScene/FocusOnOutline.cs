@@ -27,9 +27,9 @@ public partial class FocusOnOutline : Node
     public override void _Ready()
     {
         if (playerInterfaceRes == null)
-            _logger.LogError("playerInterfaceRes is not assigned!");
+            GameBattleSceneLog.Ready_PlayerInterfaceResAssigned(_logger);
         if (outLineMeshInstance == null)
-            _logger.LogError("outLineMeshInstance is not assigned!");
+            GameBattleSceneLog.Ready_OutLineMeshInstanceAssigned(_logger);
     }
 
     /// <summary>

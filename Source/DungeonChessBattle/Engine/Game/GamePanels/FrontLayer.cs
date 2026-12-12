@@ -11,7 +11,7 @@ namespace DungeonChessBattle.Game.GamePanels;
 public sealed class FrontLayer(Control? frontUI)
 {
     /// <summary>前厅 UI 容器（FrontUI），进入战斗/回放时整体隐藏。</summary>
-    private readonly Control _frontUI = frontUI ?? throw new System.ArgumentNullException(nameof(frontUI));
+    private readonly Control _frontUI = frontUI ?? throw new ArgumentNullException(nameof(frontUI));
 
     /// <summary>进入战斗：隐藏整个 FrontUI（含全屏背景 Panel 与所有前厅面板）。</summary>
     public void EnterBattle() => _frontUI.Visible = false;

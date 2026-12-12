@@ -54,7 +54,7 @@ public sealed class ModAssemblyLoader : IDisposable
                     .Select(e => e is null ? "<null>" : e.Message)
                     .Distinct()
                     .Take(5));
-            _logger.LogError(ex, "程序集类型加载失败：{Reason}", reason);
+            BattleModdingLog.LoadEntry_Reason(_logger, ex, reason);
             return ModLoaderErrors.AssemblyTypesUnreadable(Path.GetFileName(dllAbsolutePath), reason);
         }
 
@@ -80,7 +80,7 @@ public sealed class ModAssemblyLoader : IDisposable
         if (fromLoaded is not null)
         {
             if (_logger.IsEnabled(LogLevel.Debug))
-                _logger.LogDebug("程序集 {Assembly} 由进程内已加载副本解析", name.Name);
+                BattleModdingLog.ResolveFallback_Assembly(_logger, name.Name);
             return fromLoaded;
         }
 
@@ -97,7 +97,7 @@ public sealed class ModAssemblyLoader : IDisposable
             if (!File.Exists(candidate))
                 continue;
             if (_logger.IsEnabled(LogLevel.Debug))
-                _logger.LogDebug("程序集 {Assembly} 由 mod 目录解析：{Path}", name.Name, candidate);
+                BattleModdingLog.ResolveFromDirectory_Mod(_logger, name.Name, candidate);
             return context.LoadFromAssemblyPath(candidate);
         }
         return null;

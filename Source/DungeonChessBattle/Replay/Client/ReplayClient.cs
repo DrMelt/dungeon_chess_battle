@@ -20,7 +20,7 @@ public sealed class ReplayClient(Func<Uri> serverBase, Func<string?> sessionToke
     {
         var (status, replays) = await _transport.TryListAsync(cancellationToken);
         if (status != ReplayTransportStatus.Success && logger.IsEnabled(LogLevel.Debug))
-            logger.LogDebug("回放列表服务端侧不可用，仅呈现本地条目: {Status}", status);
+            ReplayClientLog.GetServerListAsync_Status(logger, status);
         return status == ReplayTransportStatus.Success ? replays : [];
     }
 

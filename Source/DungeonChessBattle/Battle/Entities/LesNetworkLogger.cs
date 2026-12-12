@@ -25,20 +25,20 @@ public sealed class LesNetworkLogger(ILogger logger) : LiteEntitySystem.ILogger
     public void Log(string log)
     {
         if (_logger.IsEnabled(LogLevel.Information))
-            _logger.LogInformation("{Message}", log);
+            BattleEntitiesLog.Information(_logger, log);
     }
 
     /// <summary>LES 框架警告日志，转发为 Warning 等级。</summary>
     public void LogWarning(string log)
     {
         if (_logger.IsEnabled(LogLevel.Warning))
-            _logger.LogWarning("{Message}", log);
+            BattleEntitiesLog.Warning(_logger, log);
     }
 
     /// <summary>LES 框架错误日志，转发为 Error 等级。</summary>
     public void LogError(string log)
     {
         if (_logger.IsEnabled(LogLevel.Error))
-            _logger.LogError("{Message}", log);
+            BattleEntitiesLog.Error(_logger, log);
     }
 }

@@ -72,7 +72,7 @@ public partial class UserCamera3D : Camera3D
     public override void _Ready()
     {
         if (_sessionRef == null)
-            _logger.LogError("_sessionRef is not assigned!");
+            GamePresentationLog.Ready_SessionRefAssigned_Error(_logger);
     }
 
     /// <summary>

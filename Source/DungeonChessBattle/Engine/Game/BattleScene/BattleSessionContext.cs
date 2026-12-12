@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using DungeonChessBattle.Battle.Client;
 using DungeonChessBattle.Battle.Contracts.Combat;
@@ -133,8 +132,7 @@ public partial class BattleSessionContext : Node
     {
         if (_source != null && !_source.TryGetCampRelations(out _))
         {
-            _logger.LogError(
-                "[BattleSessionContext] 战斗 Running 阶段阵营关系仍未装配（DungeonKey 未同步），技能目标选择与聚焦切换将被拒绝。");
+            GameBattleSceneLog.OnBattleRunning_BattleSessionContextRunningDungeonKey(_logger);
         }
     }
 }

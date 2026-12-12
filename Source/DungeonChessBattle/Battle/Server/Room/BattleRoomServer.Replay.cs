@@ -76,10 +76,10 @@ public partial class BattleRoomServer
         if (accepted)
         {
             if (_logger.IsEnabled(LogLevel.Debug))
-                _logger.LogDebug("[RoomId: {RoomId}] Player command taken: {Command}.", RoomId, cmd);
+                BattleServerLog.SubmitAndRecord_RoomIdPlayerCommandTaken(_logger, RoomId, cmd);
         }
         else if (_logger.IsEnabled(LogLevel.Warning))
-            _logger.LogWarning("[RoomId: {RoomId}] Player command rejected: {Command}.", RoomId, cmd);
+            BattleServerLog.SubmitAndRecord_RoomIdPlayerCommandRejected(_logger, RoomId, cmd);
         return accepted;
     }
 }

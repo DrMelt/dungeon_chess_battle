@@ -43,12 +43,12 @@ public partial class UnitSelectPanelInterRefs : Node
     public override void _Ready()
     {
         if (TitleLabel == null)
-            _logger.LogError("TitleLabel is not assigned!");
+            GamePanelsLog.Ready_TitleLabelAssigned(_logger);
         if (UnitCardGrid == null)
-            _logger.LogError("UnitCardGrid is not assigned!");
+            GamePanelsLog.Ready_UnitCardGridAssigned_Error(_logger);
         if (BackButton == null)
-            _logger.LogError("BackButton is not assigned!");
+            GamePanelsLog.Ready_BackButtonAssigned_Error_2(_logger);
         if (UnitCardScene == null)
-            _logger.LogError("UnitCardScene is not assigned!");
+            GamePanelsLog.Ready_UnitCardSceneAssigned_Error(_logger);
     }
 }

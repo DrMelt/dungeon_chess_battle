@@ -65,7 +65,7 @@ public partial class ReplayCoordinator : Node
         var created = ReplayEngine.Create(recording, ServiceLocator.ContentRegistry);
         if (created.IsError)
         {
-            _logger.LogError("回放引擎构建失败：{Reason}", created.FirstError.Description);
+            GameReplayLog.LoadReplay_Reason(_logger, created.FirstError.Description);
             return created.FirstError;
         }
 
@@ -77,7 +77,7 @@ public partial class ReplayCoordinator : Node
         _replayUI?.Visible = true;
         EmitSignal(SignalName.ReplayStarted);
         if (_logger.IsEnabled(LogLevel.Information))
-            _logger.LogInformation("回放加载完成：{RoomId}，单位 {UnitCount}", recording.Meta.RoomId, engine.Units.Count);
+            GameReplayLog.LoadReplay_RoomIdUnitCount(_logger, recording.Meta.RoomId, engine.Units.Count);
         return Result.Success;
     }
 

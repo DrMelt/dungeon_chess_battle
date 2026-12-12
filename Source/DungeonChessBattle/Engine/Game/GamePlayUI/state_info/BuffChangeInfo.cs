@@ -28,9 +28,9 @@ public partial class BuffChangeInfo : FadeInfo
     {
         base._Ready();
         if (label_ChangeRef == null)
-            _logger.LogError("label_ChangeRef is not assigned!");
+            GamePlayUiLog.Ready_LabelChangeRefAssigned(_logger);
         if (textureRectRef == null)
-            _logger.LogError("textureRectRef is not assigned!");
+            GamePlayUiLog.Ready_TextureRectRefAssigned(_logger);
     }
 
     /// <summary>

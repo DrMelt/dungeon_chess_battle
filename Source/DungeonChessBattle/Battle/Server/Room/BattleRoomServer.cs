@@ -191,8 +191,7 @@ public partial class BattleRoomServer : INetEventListener
         _loopThread.Start();
 
         if (_logger.IsEnabled(LogLevel.Information))
-            _logger.LogInformation("Room '{RoomId}' started on port {Port} (thread: {ThreadName})",
-                RoomId, Port, _loopThread.Name);
+            BattleServerLog.Start_RoomStartedPortThread(_logger, RoomId, Port, _loopThread.Name);
     }
 
     /// <summary>
@@ -220,9 +219,7 @@ public partial class BattleRoomServer : INetEventListener
         if (!stopped)
         {
             if (_logger.IsEnabled(LogLevel.Warning))
-                _logger.LogWarning(
-                    "Room '{RoomId}' thread not stopped in {Timeout}s, shared state left to it",
-                    RoomId, StopTimeout.TotalSeconds);
+                BattleServerLog.Stop_RoomThreadStoppedS(_logger, RoomId, StopTimeout.TotalSeconds);
             return false;
         }
 
@@ -241,7 +238,7 @@ public partial class BattleRoomServer : INetEventListener
         _initialized.Dispose();
 
         if (_logger.IsEnabled(LogLevel.Information))
-            _logger.LogInformation("Room '{RoomId}' stopped on port {Port}", RoomId, Port);
+            BattleServerLog.Stop_RoomStoppedPort(_logger, RoomId, Port);
         return true;
     }
 
@@ -261,7 +258,7 @@ public partial class BattleRoomServer : INetEventListener
         catch (Exception ex)
         {
             // LES 与 CLR 交界抛出的异常：本边界收成一条错误，原因随日志连栈
-            _logger.LogError(ex, "[RoomId: {RoomId}] Initialization interrupted.", RoomId);
+            BattleServerLog.RunLoop_RoomIdInitializationInterrupted(_logger, ex, RoomId);
             initialized = BattleRoomErrors.InitializeInterrupted(ex.Message);
         }
 
@@ -271,8 +268,7 @@ public partial class BattleRoomServer : INetEventListener
 
         if (initialized.IsError)
         {
-            _logger.LogError("[RoomId: {RoomId}] Initialization failed: {Reason}",
-                RoomId, initialized.FirstError.Description);
+            BattleServerLog.RunLoop_RoomIdInitializationFailed(_logger, RoomId, initialized.FirstError.Description);
             // 初始化失败不投递 RoomEmpty，由 StartRoomBattle 检查结果后同步清理
             return;
         }
@@ -287,7 +283,7 @@ public partial class BattleRoomServer : INetEventListener
         }
         catch (Exception ex)
         {
-            _logger.LogError(ex, "[RoomId: {RoomId}] StartBattle failed.", RoomId);
+            BattleServerLog.RunLoop_RoomIdStartBattleFailed(_logger, ex, RoomId);
         }
 
         int consecutiveFailures = 0;
@@ -306,11 +302,11 @@ public partial class BattleRoomServer : INetEventListener
             catch (Exception ex)
             {
                 consecutiveFailures++;
-                _logger.LogError(ex, "[RoomId: {RoomId}] Unhandled exception in room tick.", RoomId);
+                BattleServerLog.RunLoop_RoomIdUnhandledExceptionRoom(_logger, ex, RoomId);
                 if (consecutiveFailures >= MaxConsecutiveTickFailures)
                 {
                     if (_logger.IsEnabled(LogLevel.Critical))
-                        _logger.LogCritical("[RoomId: {RoomId}] Too many consecutive tick failures, stopping room.", RoomId);
+                        BattleServerLog.RunLoop_RoomIdTooManyConsecutive(_logger, RoomId);
                     break;
                 }
             }

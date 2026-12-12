@@ -43,9 +43,9 @@ public partial class TextureRectBuffIcon : TextureRect
     public override void _Ready()
     {
         if (superpositionsLabelRef == null)
-            _logger.LogError("superpositionsLabelRef is not assigned!");
+            GamePlayUiLog.Ready_SuperpositionsLabelRefAssigned(_logger);
         if (durationLabelRef == null)
-            _logger.LogError("durationLabelRef is not assigned!");
+            GamePlayUiLog.Ready_DurationLabelRefAssigned(_logger);
     }
 
     /// <summary>当前绑定的焦点单位身份视图，用于判断 Buff 来源颜色。</summary>

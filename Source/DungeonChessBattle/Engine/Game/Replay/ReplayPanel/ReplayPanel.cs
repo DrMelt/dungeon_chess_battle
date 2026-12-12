@@ -1,6 +1,3 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
 using DungeonChessBattle.Game.GamePanels;
 using DungeonChessBattle.Game.Services;
 using Godot;
@@ -39,11 +36,11 @@ public partial class ReplayPanel : BaseGamePanel
         InterRefs = GetNode<ReplayPanelInterRefs>("ReplayPanelInterRefs");
         if (InterRefs is null)
         {
-            _logger.LogError("ReplayPanelInterRefs node not found.");
+            GameReplayLog.Ready_ReplayPanelInterRefsNodeFound(_logger);
             return;
         }
         if (_assembler == null)
-            _logger.LogError("回放装配根未注入，播放不可用。");
+            GameReplayLog.Ready_Message(_logger);
         InterRefs.RefreshButton?.Pressed += OnRefreshPressed;
         InterRefs.CloseButton?.Pressed += GoBack;
     }
@@ -82,7 +79,7 @@ public partial class ReplayPanel : BaseGamePanel
         if (!result.IsReady || result.Recording is null)
         {
             if (IsInstanceValid(this))
-                _logger.LogWarning("回放本地副本无法读取或版本不兼容，无法启动: {RoomId}（{Status}）", roomId, result.Status);
+                GameReplayLog.OnPlayPressed_RoomIdStatus(_logger, roomId, result.Status);
             SetStatusLabelText($"回放无法启动：{result.Reason ?? "本地副本不可用，请重新下载"}");
             return;
         }

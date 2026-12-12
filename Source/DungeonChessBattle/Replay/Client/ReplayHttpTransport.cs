@@ -39,7 +39,7 @@ internal sealed class ReplayHttpTransport(Func<Uri> serverBase, Func<string?> se
         }
         catch (JsonException ex)
         {
-            logger.LogWarning(ex, "回放列表响应解析失败");
+            ReplayClientLog.TryListAsync_Message(logger, ex);
             return (ReplayTransportStatus.NetworkError, []);
         }
     }
@@ -89,12 +89,12 @@ internal sealed class ReplayHttpTransport(Func<Uri> serverBase, Func<string?> se
         catch (OperationCanceledException ex) when (!cancellationToken.IsCancellationRequested)
         {
             // HttpClient 超时走此分支；用户取消时令牌已置位，继续上抛
-            logger.LogWarning(ex, "回放请求超时: {Url}", url);
+            ReplayClientLog.GetAsync_Url(logger, ex, url);
             return (ReplayTransportStatus.NetworkError, null);
         }
         catch (HttpRequestException ex)
         {
-            logger.LogWarning(ex, "回放请求失败: {Url}", url);
+            ReplayClientLog.GetAsync_Url_Warning(logger, ex, url);
             return (ReplayTransportStatus.NetworkError, null);
         }
     }

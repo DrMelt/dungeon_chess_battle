@@ -1,5 +1,3 @@
-using System.Collections.Generic;
-using System.Linq;
 using Godot;
 using Microsoft.Extensions.Logging;
 using DungeonChessBattle.Lobby.Protocol.Dtos;
@@ -44,7 +42,7 @@ public partial class RoomPreparation : BaseGamePanel
         InterRefs = GetNode<RoomPreparationInterRefs>("RoomPreparationInterRefs");
         if (InterRefs is null)
         {
-            _logger.LogError("RoomPreparationInterRefs node not found.");
+            GamePanelsLog.Ready_RoomPreparationInterRefsNodeFound(_logger);
             return;
         }
 
@@ -76,7 +74,7 @@ public partial class RoomPreparation : BaseGamePanel
         // 战斗退出（LeaveRoom）后，房间已解散，返回来源面板（大厅）
         Client.OnRoomLeft += OnRoomLeft;
 
-        _logger.LogInformation("RoomPreparation ready");
+        GamePanelsLog.Ready_RoomPreparationReady(_logger);
     }
 
     /// <summary>
@@ -101,15 +99,13 @@ public partial class RoomPreparation : BaseGamePanel
     public void EnterRoom(RoomId roomId, RoomListing? config = null, bool isHost = false)
     {
         if (_logger.IsEnabled(LogLevel.Information))
-            _logger.LogInformation("进入房间: {RoomId}, isHost={IsHost}", roomId, isHost);
+            GamePanelsLog.EnterRoom_IsHost(_logger, roomId, isHost);
 
         // 内容一致性：房间指纹与服务端指纹不一致即缺 mod 或版本不符，拒绝进入准备
         if (config is not null && !string.IsNullOrEmpty(config.ContentFingerprint)
             && config.ContentFingerprint != ServiceLocator.ContentRegistry.DataRevision)
         {
-            _logger.LogError(
-                "内容不一致：房间 {RoomId} 指纹 {RoomFp}，本地 {LocalFp}。缺少 mod 或版本不符。",
-                roomId, config.ContentFingerprint, ServiceLocator.ContentRegistry.DataRevision);
+            GamePanelsLog.EnterRoom_Mod(_logger, roomId, config.ContentFingerprint, ServiceLocator.ContentRegistry.DataRevision);
             InterRefs?.StatusLabel?.Text = "内容不一致：缺少 mod 或版本不符，无法加入该房间";
             return;
         }
@@ -165,7 +161,7 @@ public partial class RoomPreparation : BaseGamePanel
         else
         {
             // 副本未配置玩家阵营选项，无法解析实际阵营，服务端必然拒绝，提前终止
-            _logger.LogWarning("副本 {DungeonKey} 未配置玩家阵营选项，无法添加单位 {UnitKey}", dungeonKey, configKey);
+            GamePanelsLog.AddUnit_DungeonKeyUnitKey(_logger, dungeonKey, configKey);
             InterRefs?.StatusLabel?.Text = "副本阵营配置缺失，无法选择角色";
             return;
         }
@@ -202,9 +198,7 @@ public partial class RoomPreparation : BaseGamePanel
         if (!string.IsNullOrEmpty(snapshot.ContentFingerprint)
             && snapshot.ContentFingerprint != ServiceLocator.ContentRegistry.DataRevision)
         {
-            _logger.LogError(
-                "快照内容不一致：房间 {RoomId} 指纹 {RoomFp}，本地 {LocalFp}。",
-                snapshot.RoomId, snapshot.ContentFingerprint, ServiceLocator.ContentRegistry.DataRevision);
+            GamePanelsLog.OnRoomSnapshotUpdated_RoomIdRoomFpLocalFp(_logger, snapshot.RoomId, snapshot.ContentFingerprint, ServiceLocator.ContentRegistry.DataRevision);
             InterRefs?.StatusLabel?.Text = "内容不一致：缺少 mod 或版本不符，无法继续";
             return;
         }
@@ -410,8 +404,7 @@ public partial class RoomPreparation : BaseGamePanel
         }
 
         if (_logger.IsEnabled(LogLevel.Information))
-            _logger.LogInformation("请求开始战斗: {RoomId}, units={UnitCount}",
-                Client.CurrentRoomId, Client.CurrentRoomSnapshot?.Units.Count ?? 0);
+            GamePanelsLog.OnStartBattleAsHost_Units(_logger, Client.CurrentRoomId, Client.CurrentRoomSnapshot?.Units.Count ?? 0);
 
         // prepare_start_battle 走大厅链路，房间由服务端从连接归属反查。
         Client.RequestPrepareStartBattle();

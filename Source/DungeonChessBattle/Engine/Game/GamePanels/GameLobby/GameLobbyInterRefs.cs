@@ -73,22 +73,22 @@ public partial class GameLobbyInterRefs : Node
     public override void _Ready()
     {
         if (DungeonSelect == null)
-            _logger.LogError("DungeonSelect is not assigned!");
+            GamePanelsLog.Ready_DungeonSelectAssigned(_logger);
         if (CreateButton == null)
-            _logger.LogError("CreateButton is not assigned!");
+            GamePanelsLog.Ready_CreateButtonAssigned(_logger);
         if (RefreshButton == null)
-            _logger.LogError("RefreshButton is not assigned!");
+            GamePanelsLog.Ready_RefreshButtonAssigned(_logger);
         if (JoinButton == null)
-            _logger.LogError("JoinButton is not assigned!");
+            GamePanelsLog.Ready_JoinButtonAssigned(_logger);
         if (DetailLabel == null)
-            _logger.LogError("DetailLabel is not assigned!");
+            GamePanelsLog.Ready_DetailLabelAssigned(_logger);
         if (RoomListContainer == null)
-            _logger.LogError("RoomListContainer is not assigned!");
+            GamePanelsLog.Ready_RoomListContainerAssigned(_logger);
         if (RoomInfoScene == null)
-            _logger.LogError("RoomInfoScene is not assigned!");
+            GamePanelsLog.Ready_RoomInfoSceneAssigned(_logger);
         if (BackButton == null)
-            _logger.LogError("BackButton is not assigned!");
+            GamePanelsLog.Ready_BackButtonAssigned(_logger);
         if (PlaybackListButton == null)
-            _logger.LogError("PlaybackListButton is not assigned!");
+            GamePanelsLog.Ready_PlaybackListButtonAssigned(_logger);
     }
 }

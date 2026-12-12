@@ -55,16 +55,16 @@ public partial class ModItemInterRefs : Node
     public override void _Ready()
     {
         if (EnableToggle == null)
-            _logger.LogError("EnableToggle is not assigned!");
+            GamePanelsLog.Ready_EnableToggleAssigned(_logger);
         if (RowButton == null)
-            _logger.LogError("RowButton is not assigned!");
+            GamePanelsLog.Ready_RowButtonAssigned(_logger);
         if (IdLabel == null)
-            _logger.LogError("IdLabel is not assigned!");
+            GamePanelsLog.Ready_IdLabelAssigned(_logger);
         if (CompositionLabel == null)
-            _logger.LogError("CompositionLabel is not assigned!");
+            GamePanelsLog.Ready_CompositionLabelAssigned(_logger);
         if (DependencyLabel == null)
-            _logger.LogError("DependencyLabel is not assigned!");
+            GamePanelsLog.Ready_DependencyLabelAssigned(_logger);
         if (ErrorLabel == null)
-            _logger.LogError("ErrorLabel is not assigned!");
+            GamePanelsLog.Ready_ErrorLabelAssigned(_logger);
     }
 }

@@ -22,19 +22,19 @@ public static class ModLoader
         if (string.IsNullOrEmpty(rootPath))
         {
             if (logger.IsEnabled(LogLevel.Warning))
-                logger.LogWarning("未提供 mod 目录，本次不装载任何 mod");
+                BattleModdingLog.LoadDirectory_Mod(logger);
             return EmptyRoot("未提供 mod 目录");
         }
 
         if (!Directory.Exists(rootPath))
         {
             if (logger.IsEnabled(LogLevel.Warning))
-                logger.LogWarning("mods 目录不存在，本次不装载任何 mod：{Root}", rootPath);
+                BattleModdingLog.LoadDirectory_ModsMod(logger, rootPath);
             return EmptyRoot($"mods 目录不存在：{rootPath}");
         }
 
         if (logger.IsEnabled(LogLevel.Information))
-            logger.LogInformation("扫描 mod 目录：{Root}", rootPath);
+            BattleModdingLog.LoadDirectory_Mod_Information(logger, rootPath);
 
         string[] directories;
         try
@@ -46,7 +46,7 @@ public static class ModLoader
             // 目录枚举失败属根级问题：记根级原因并不装载任何 mod，不中止装配；
             // 原因另以异常连栈落一条日志，根级问题文案本身不含异常对象
             if (logger.IsEnabled(LogLevel.Warning))
-                logger.LogWarning(ex, "mods 目录枚举失败，本次不装载任何 mod：{Root}", rootPath);
+                BattleModdingLog.LoadDirectory_ModsMod_Warning(logger, ex, rootPath);
             return EmptyRoot($"mods 目录枚举失败：{ex.Message}");
         }
 
@@ -56,7 +56,7 @@ public static class ModLoader
             // 启用集读取失败即不装载任何 mod：不静默、也不阻断进程启动，两端按同一裁决得到同一内容
             string problem = enablement.FirstError.Description;
             if (logger.IsEnabled(LogLevel.Error))
-                logger.LogError("启用集不可读，本次不装载任何 mod：{Reason}", problem);
+                BattleModdingLog.LoadDirectory_Mod_Error(logger, problem);
             return new ModLoadResult
             {
                 Mods = [],
@@ -92,7 +92,7 @@ public static class ModLoader
             {
                 disabled.Add(mod);
                 if (logger.IsEnabled(LogLevel.Debug))
-                    logger.LogDebug("跳过已停用的 mod {ModId}", mod.Manifest.Id);
+                    BattleModdingLog.LoadDirectory_Mod_Debug(logger, mod.Manifest.Id);
             }
             else
             {
@@ -106,8 +106,7 @@ public static class ModLoader
         foreach (var error in errors)
             LogLoadFailed(logger, error);
         if (logger.IsEnabled(LogLevel.Information))
-            logger.LogInformation("mod 扫描完成：启用 {Enabled} 个，停用 {Disabled} 个，拒载 {Rejected} 个",
-                ordered.Count, disabled.Count, unloaded.Count);
+            BattleModdingLog.LoadDirectory_Mod_Information_2(logger, ordered.Count, disabled.Count, unloaded.Count);
         return new ModLoadResult
         {
             Mods = ordered,
@@ -338,7 +337,7 @@ public static class ModLoader
                     errors.Add(new ModError(id, reason));
                 else if (logger.IsEnabled(LogLevel.Warning))
                     // 连带原因已在上游报出，日志仍留目录行便于追溯
-                    logger.LogWarning("mod 未装载：{ModId}：{Reason}", id, reason);
+                    BattleModdingLog.OrderByDependency_Mod(logger, id, reason);
                 unloaded.Add(new UnloadedMod
                 {
                     DirectoryPath = rejectedMod.DirectoryPath,
@@ -357,16 +356,15 @@ public static class ModLoader
     {
         if (!logger.IsEnabled(LogLevel.Debug))
             return;
-        logger.LogDebug(
-            "解析 mod {ModId} v{Version} rev{Revision} 依赖 [{Dependencies}] 数据入口 {CodeCount} 个 codeHash {CodeHash}",
-            mod.Manifest.Id, mod.Manifest.Version, mod.Manifest.Revision,
-            string.Join(", ", mod.Manifest.Dependencies), mod.CodeEntries.Count, HashPrefix(mod.CodeHash));
+        string dependencies = string.Join(", ", mod.Manifest.Dependencies);
+        string codeHashPrefix = HashPrefix(mod.CodeHash);
+        BattleModdingLog.LogLoaded_ModVRevCodeHash(logger, mod.Manifest.Id, mod.Manifest.Version, mod.Manifest.Revision, dependencies, mod.CodeEntries.Count, codeHashPrefix);
     }
 
     private static void LogLoadFailed(ILogger logger, ModError error)
     {
         if (logger.IsEnabled(LogLevel.Error))
-            logger.LogError("mod 装载失败：{ModId}：{Reason}", error.ModId, error.Message);
+            BattleModdingLog.LogLoadFailed_Mod(logger, error.ModId, error.Message);
     }
 
     /// <summary>摘要前 8 位；无代码即无摘要，以「-」占位以免误读为截断。</summary>

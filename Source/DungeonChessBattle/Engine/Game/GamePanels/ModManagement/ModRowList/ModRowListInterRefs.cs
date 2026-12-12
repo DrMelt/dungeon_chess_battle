@@ -37,10 +37,10 @@ public partial class ModRowListInterRefs : Node
     public override void _Ready()
     {
         if (ModRows == null)
-            _logger.LogError("ModRows is not assigned!");
+            GamePanelsLog.Ready_ModRowsAssigned(_logger);
         if (EmptyHint == null)
-            _logger.LogError("EmptyHint is not assigned!");
+            GamePanelsLog.Ready_EmptyHintAssigned(_logger);
         if (ItemScene == null)
-            _logger.LogError("ItemScene is not assigned!");
+            GamePanelsLog.Ready_ItemSceneAssigned(_logger);
     }
 }

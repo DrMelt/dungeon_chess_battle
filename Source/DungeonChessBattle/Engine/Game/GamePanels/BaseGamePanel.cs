@@ -75,11 +75,11 @@ public partial class BaseGamePanel : Control
         var logger = ServiceLocator.CreateLogger(GetType().Name);
         if (target == null)
         {
-            logger.LogError("NavigateTo failed: target panel is not assigned.");
+            GamePanelsLog.NavigateTo_NavigateToFailedTargetPanel(logger);
             return;
         }
         if (logger.IsEnabled(LogLevel.Information))
-            logger.LogInformation("Navigate: {From} -> {To}", GetType().Name, target.GetType().Name);
+            GamePanelsLog.NavigateTo_Navigate(logger, GetType().Name, target.GetType().Name);
         target.OpenPanelFrom(this);
     }
 }

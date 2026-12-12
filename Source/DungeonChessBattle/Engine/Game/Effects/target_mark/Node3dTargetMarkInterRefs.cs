@@ -46,10 +46,10 @@ public partial class Node3dTargetMarkInterRefs : Node
     public override void _Ready()
     {
         if (PlayerInterfaceRes == null)
-            _logger.LogError("PlayerInterfaceRes is not assigned!");
+            GamePresentationLog.Ready_PlayerInterfaceResAssigned(_logger);
         if (TargetDecalRef == null)
-            _logger.LogError("TargetDecalRef is not assigned!");
+            GamePresentationLog.Ready_TargetDecalRefAssigned(_logger);
         if (PlayerUISettingsRes == null)
-            _logger.LogError("PlayerUISettingsRes is not assigned!");
+            GamePresentationLog.Ready_PlayerUISettingsResAssigned(_logger);
     }
 }

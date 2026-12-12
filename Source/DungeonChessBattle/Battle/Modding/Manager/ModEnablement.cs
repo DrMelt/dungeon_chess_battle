@@ -24,7 +24,7 @@ public static class ModEnablement
         if (!File.Exists(path))
         {
             if (logger is not null && logger.IsEnabled(LogLevel.Debug))
-                logger.LogDebug("无启用集文件，全部 mod 启用：{Path}", path);
+                BattleModdingLog.Load_Mod_Debug(logger, path);
             return new HashSet<string>(StringComparer.Ordinal);
         }
 
@@ -41,7 +41,7 @@ public static class ModEnablement
         if (data is null)
             return ModLoaderErrors.EnablementUnreadable(path);
         if (logger is not null && logger.IsEnabled(LogLevel.Debug))
-            logger.LogDebug("读取启用集：{Path}，停用 {Count} 个", path, data.Disabled.Count);
+            BattleModdingLog.Load_PathCount(logger, path, data.Disabled.Count);
         return data.Disabled.ToHashSet(StringComparer.Ordinal);
     }
 
@@ -65,7 +65,7 @@ public static class ModEnablement
         }
 
         if (logger is not null && logger.IsEnabled(LogLevel.Debug))
-            logger.LogDebug("写入启用集：{Path}，停用 {Count} 个", path, data.Disabled.Count);
+            BattleModdingLog.Save_PathCount(logger, path, data.Disabled.Count);
         return Result.Success;
     }
 }

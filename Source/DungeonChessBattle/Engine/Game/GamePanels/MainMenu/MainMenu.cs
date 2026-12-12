@@ -49,7 +49,7 @@ public partial class MainMenu : BaseGamePanel
         InterRefs = GetNode<MainMenuInterRefs>("MainMenuInterRefs");
         if (InterRefs is null)
         {
-            _logger.LogError("MainMenuInterRefs node not found.");
+            GamePanelsLog.Ready_MainMenuInterRefsNodeFound(_logger);
             return;
         }
 
@@ -61,7 +61,7 @@ public partial class MainMenu : BaseGamePanel
         InterRefs?.ServerManageButton?.Pressed += OnServerManagePressed;
         InterRefs?.ModManageButton?.Pressed += OnModManagePressed;
 
-        _logger.LogInformation("MainMenu ready");
+        GamePanelsLog.Ready_MainMenuReady(_logger);
 
         // 订阅客户端服务连接状态事件
         ServiceLocator.ClientService.ConnectionChanged += OnConnectionChanged;
@@ -125,7 +125,7 @@ public partial class MainMenu : BaseGamePanel
         ServiceLocator.ClientService.Configure(playerName, password);
 
         if (_logger.IsEnabled(LogLevel.Information))
-            _logger.LogInformation("连接请求: {Host}:{Port}, player={PlayerName}", host, port, playerName);
+            GamePanelsLog.OnConnectPressed_Player(_logger, host, port, playerName);
         UpdateStatus($"正在连接 {host}:{port}...");
         InterRefs?.ConnectButton?.Disabled = true;
 
@@ -173,14 +173,14 @@ public partial class MainMenu : BaseGamePanel
         if (connected)
         {
             if (_logger.IsEnabled(LogLevel.Information))
-                _logger.LogInformation("连接成功: {Host}:{Port}", host, port);
+                GamePanelsLog.DeferredConnectionChanged_HostPort(_logger, host, port);
             UpdateStatus($"已连接到 {host}:{port}");
             // 切换界面：隐藏主菜单，显示大厅
             NavigateTo(_gameLobby);
         }
         else
         {
-            _logger.LogWarning("连接断开: {Host}:{Port}", host, port);
+            GamePanelsLog.DeferredConnectionChanged_HostPort_Warning(_logger, host, port);
             UpdateStatus("连接已断开");
             if (InterRefs?.ConnectButton != null)
                 InterRefs.ConnectButton.Disabled = false;
@@ -199,15 +199,15 @@ public partial class MainMenu : BaseGamePanel
     {
         if (_gameLobby == null)
         {
-            _logger.LogError("_gameLobby is not assigned!");
+            GamePanelsLog.ValidateExports_GameLobbyAssigned(_logger);
         }
         if (_serverMgmtPanel == null)
         {
-            _logger.LogError("_serverMgmtPanel is not assigned!");
+            GamePanelsLog.ValidateExports_ServerMgmtPanelAssigned(_logger);
         }
         if (_modPanel == null)
         {
-            _logger.LogError("_modPanel is not assigned!");
+            GamePanelsLog.ValidateExports_ModPanelAssigned(_logger);
         }
     }
 

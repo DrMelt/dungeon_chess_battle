@@ -1,4 +1,3 @@
-using System;
 using System.Globalization;
 using DungeonChessBattle.Battle.Config.Contracts.Combat;
 using DungeonChessBattle.Battle.Contracts.Combat;
@@ -105,9 +104,9 @@ public partial class ButtonSkillBase : Button
     private void ValidateExports()
     {
         if (_playerInterfaceRes == null)
-            _logger.LogError("_playerInterfaceRes is not assigned!");
+            GamePlayUiLog.ValidateExports_PlayerInterfaceResAssigned(_logger);
         if (_labelCooldownTimeRef == null)
-            _logger.LogError("_labelCooldownTimeRef is not assigned!");
+            GamePlayUiLog.ValidateExports_LabelCooldownTimeRefAssigned(_logger);
     }
 
     /// <summary>点击按钮时委托给技能列表面板的全局状态机处理释放逻辑。</summary>

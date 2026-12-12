@@ -43,12 +43,12 @@ public partial class ReplayInputPanelInterRefs : Node
     public override void _Ready()
     {
         if (ListLabel == null)
-            _logger.LogError("ListLabel is not assigned!");
+            GameReplayLog.Ready_ListLabelAssigned(_logger);
         if (CounterLabel == null)
-            _logger.LogError("CounterLabel is not assigned!");
+            GameReplayLog.Ready_CounterLabelAssigned(_logger);
         if (PrevButton == null)
-            _logger.LogError("PrevButton is not assigned!");
+            GameReplayLog.Ready_PrevButtonAssigned(_logger);
         if (NextButton == null)
-            _logger.LogError("NextButton is not assigned!");
+            GameReplayLog.Ready_NextButtonAssigned(_logger);
     }
 }

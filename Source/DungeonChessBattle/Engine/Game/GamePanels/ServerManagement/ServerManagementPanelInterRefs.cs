@@ -55,16 +55,16 @@ public partial class ServerManagementPanelInterRefs : Node
     public override void _Ready()
     {
         if (PortInput == null)
-            _logger.LogError("PortInput is not assigned!");
+            GamePanelsLog.Ready_PortInputAssigned_Error(_logger);
         if (StartButton == null)
-            _logger.LogError("StartButton is not assigned!");
+            GamePanelsLog.Ready_StartButtonAssigned(_logger);
         if (StopButton == null)
-            _logger.LogError("StopButton is not assigned!");
+            GamePanelsLog.Ready_StopButtonAssigned(_logger);
         if (CloseButton == null)
-            _logger.LogError("CloseButton is not assigned!");
+            GamePanelsLog.Ready_CloseButtonAssigned_Error(_logger);
         if (StatusLabel == null)
-            _logger.LogError("StatusLabel is not assigned!");
+            GamePanelsLog.Ready_StatusLabelAssigned_Error_4(_logger);
         if (PasswordInput == null)
-            _logger.LogError("PasswordInput is not assigned!");
+            GamePanelsLog.Ready_PasswordInputAssigned_Error(_logger);
     }
 }

@@ -1,11 +1,7 @@
-using System;
 using System.Diagnostics;
 using System.Globalization;
-using System.IO;
 using System.Net;
 using System.Net.Sockets;
-using System.Threading;
-using System.Threading.Tasks;
 using DungeonChessBattle.Battle.Entities;
 using Godot;
 using Microsoft.Extensions.Logging;
@@ -105,7 +101,7 @@ public sealed class ServerProcessHost : IServerHost
         {
             if (_process is not null)
             {
-                _logger.LogWarning("服务器已在运行中");
+                GameServicesLog.Start_Message(_logger);
                 cts.Dispose();
                 return;
             }
@@ -114,7 +110,7 @@ public sealed class ServerProcessHost : IServerHost
             if (string.IsNullOrEmpty(exe) || !File.Exists(exe))
             {
                 error = $"服务器可执行文件不存在: {exe}。请先构建 DungeonChessBattle.Server 工程。";
-                _logger.LogError("{Error}", error);
+                GameServicesLog.Start_Error(_logger, error);
             }
             else
             {
@@ -162,7 +158,7 @@ public sealed class ServerProcessHost : IServerHost
                     if (!process.Start())
                     {
                         error = "服务器进程启动失败（Start 返回 false）";
-                        _logger.LogError("{Error}", error);
+                        GameServicesLog.Start_Error_Error(_logger, error);
                         process.Dispose();
                         process = null;
                     }
@@ -179,7 +175,7 @@ public sealed class ServerProcessHost : IServerHost
                 catch (Exception ex)
                 {
                     error = $"服务器进程启动异常: {ex.Message}";
-                    _logger.LogError(ex, "服务器进程启动异常");
+                    GameServicesLog.Start_Message_Error(_logger, ex);
                     process?.Dispose();
                     process = null;
                 }
@@ -198,7 +194,7 @@ public sealed class ServerProcessHost : IServerHost
         process.BeginOutputReadLine();
         process.BeginErrorReadLine();
         if (_logger.IsEnabled(LogLevel.Information))
-            _logger.LogInformation("服务器进程已启动: {Exe} port={Port}", process.StartInfo.FileName, port);
+            GameServicesLog.Start_Port(_logger, process.StartInfo.FileName, port);
         _ = WaitForReadyAsync(process, port, cts.Token);
     }
 
@@ -210,7 +206,7 @@ public sealed class ServerProcessHost : IServerHost
             var process = _process;
             if (process is null)
             {
-                _logger.LogWarning("服务器未在运行");
+                GameServicesLog.StopServer_Message(_logger);
                 return;
             }
             _stopRequested = true;
@@ -218,7 +214,7 @@ public sealed class ServerProcessHost : IServerHost
             KillProcess(process);
             ClearProcessLocked();
             SetStatusLocked(ServerHostStatus.Stopped);
-            _logger.LogInformation("服务器已停止");
+            GameServicesLog.StopServer_Message_Information(_logger);
         }
     }
 
@@ -236,7 +232,7 @@ public sealed class ServerProcessHost : IServerHost
             if (!_stopRequested && _status != ServerHostStatus.Stopped)
             {
                 int exitCode = (sender as Process)?.ExitCode ?? -1;
-                _logger.LogWarning("服务器进程意外退出，退出码 {ExitCode}", exitCode);
+                GameServicesLog.OnProcessExited_ExitCode(_logger, exitCode);
                 SetStatusLocked(ServerHostStatus.Stopped, "服务器进程异常退出");
             }
             ClearProcessLocked();
@@ -262,7 +258,7 @@ public sealed class ServerProcessHost : IServerHost
                         {
                             SetStatusLocked(ServerHostStatus.Running);
                             if (_logger.IsEnabled(LogLevel.Information))
-                                _logger.LogInformation("服务器就绪，监听端口 {Port}", port);
+                                GameServicesLog.WaitForReadyAsync_Port(_logger, port);
                         }
                     }
                     return;
@@ -276,7 +272,7 @@ public sealed class ServerProcessHost : IServerHost
                 {
                     if (ReferenceEquals(process, _process))
                     {
-                        _logger.LogError("服务器就绪超时（{Timeout}s），正在终止进程", _config.ReadyTimeout.TotalSeconds);
+                        GameServicesLog.WaitForReadyAsync_S(_logger, _config.ReadyTimeout.TotalSeconds);
                         KillProcess(process);
                         SetStatusLocked(ServerHostStatus.Stopped, $"服务器就绪超时（{_config.ReadyTimeout.TotalSeconds}s）");
                         ClearProcessLocked();
@@ -311,9 +307,9 @@ public sealed class ServerProcessHost : IServerHost
         if (string.IsNullOrWhiteSpace(line))
             return;
         if (isError)
-            _logger.LogError("{Line}", line);
+            GameServicesLog.ForwardLog_Line(_logger, line);
         else if (_logger.IsEnabled(LogLevel.Information))
-            _logger.LogInformation("{Line}", line);
+            GameServicesLog.ForwardLog_Line_Information(_logger, line);
     }
 
     /// <summary>终止子进程并等待其退出。</summary>
@@ -327,7 +323,7 @@ public sealed class ServerProcessHost : IServerHost
         }
         catch (Exception ex)
         {
-            _logger.LogDebug(ex, "终止服务器进程异常");
+            GameServicesLog.KillProcess_Message(_logger, ex);
         }
     }
 
@@ -355,7 +351,7 @@ public sealed class ServerProcessHost : IServerHost
             return;
 
         if (_logger.IsEnabled(LogLevel.Information))
-            _logger.LogInformation("服务器状态 {From} -> {To}", _status, next);
+            GameServicesLog.SetStatusLocked_FromTo(_logger, _status, next);
         _status = next;
         if (next == ServerHostStatus.Running)
             _port = _startPort;

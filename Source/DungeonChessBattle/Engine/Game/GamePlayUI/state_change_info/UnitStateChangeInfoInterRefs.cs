@@ -37,10 +37,10 @@ public partial class UnitStateChangeInfoInterRefs : Node
     public override void _Ready()
     {
         if (PlayerUISettingsRes == null)
-            _logger.LogError("PlayerUISettingsRes is not assigned!");
+            GamePlayUiLog.Ready_PlayerUISettingsResAssigned(_logger);
         if (TookDamageInfoPackedScene == null)
-            _logger.LogError("TookDamageInfoPackedScene is not assigned!");
+            GamePlayUiLog.Ready_TookDamageInfoPackedSceneAssigned(_logger);
         if (BuffChangeInfoPackedScene == null)
-            _logger.LogError("BuffChangeInfoPackedScene is not assigned!");
+            GamePlayUiLog.Ready_BuffChangeInfoPackedSceneAssigned(_logger);
     }
 }

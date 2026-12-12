@@ -1,7 +1,3 @@
-using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Linq;
 using DungeonChessBattle.Battle.Config.Registry;
 using DungeonChessBattle.Battle.Modding.Manager;
 using DungeonChessBattle.Game.Display.Registry;
@@ -119,12 +115,10 @@ public static class ModManager
             .ToList();
 
         if (Logger.IsEnabled(LogLevel.Information))
-            Logger.LogInformation("展示装配完成：内容技能 {Skills}/Buff {Buffs}/单位 {Units}/副本 {Dungeons}，无展示 {Missing}",
-                registry.Skills.Count, registry.Buffs.Count, registry.Units.Count, registry.Dungeons.Count,
-                missing.Count);
+            GameServicesLog.LogDisplayCoverage_Buff(Logger, registry.Skills.Count, registry.Buffs.Count, registry.Units.Count, registry.Dungeons.Count, missing.Count);
 
         if (missing.Count > 0 && Logger.IsEnabled(LogLevel.Warning))
-            Logger.LogWarning("以下条目无展示数据，按内容键降级展示：{Entries}", string.Join("、", missing));
+            GameServicesLog.LogDisplayCoverage_Entries(Logger, string.Join("、", missing));
     }
 
     /// <summary>逐 mod 挂载它声明的展示资源包，并把该 mod 展示程序集里的脚本类注册进 Godot 脚本系统。
@@ -140,11 +134,11 @@ public static class ModManager
                 if (ProjectSettings.LoadResourcePack(Path.GetFullPath(pck)))
                 {
                     if (Logger.IsEnabled(LogLevel.Information))
-                        Logger.LogInformation("已挂载展示资源包：{Pck}", pck);
+                        GameServicesLog.MountAssetPacks_Pck(Logger, pck);
                 }
                 else
                 {
-                    Logger.LogError("展示资源包挂载失败：{Pck}", pck);
+                    GameServicesLog.MountAssetPacks_Pck_Error(Logger, pck);
                 }
             }
 
@@ -166,8 +160,7 @@ public static class ModManager
                 .FirstOrDefault(a => string.Equals(a.GetName().Name, assemblyName, StringComparison.Ordinal));
             if (assembly is null)
             {
-                Logger.LogError("展示程序集未在进程中加载，包内脚本类不会注册：{ModId} {Dll}",
-                    display.ModId, dll);
+                GameServicesLog.RegisterDisplayScripts_ModIdDll(Logger, display.ModId, dll);
                 continue;
             }
 

@@ -50,7 +50,7 @@ public partial class UnitCard : Control
         _refs = GetNode<UnitCardInterRefs>("UnitCardInterRefs");
         if (_refs is null)
         {
-            _logger.LogError("UnitCardInterRefs node not found.");
+            GamePanelsLog.Ready_UnitCardInterRefsNodeFound(_logger);
             return;
         }
 

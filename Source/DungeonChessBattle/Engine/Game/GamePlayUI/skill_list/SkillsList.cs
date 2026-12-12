@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using DungeonChessBattle.Battle.Config.Contracts.Combat;
 using DungeonChessBattle.Battle.Config.Contracts.Range;
 using DungeonChessBattle.Battle.Contracts.Combat;
@@ -79,16 +78,16 @@ public partial class SkillsList : Control
         InterRefs = GetNode<SkillsListInterRefs>("SkillsListInterRefs");
         if (InterRefs == null)
         {
-            _logger.LogError("SkillsListInterRefs node not found.");
+            GamePlayUiLog.Ready_SkillsListInterRefsNodeFound(_logger);
             return;
         }
         if (_sessionRef == null)
         {
-            _logger.LogError("_sessionRef is not assigned!");
+            GamePlayUiLog.Ready_SessionRefAssigned_Error_2(_logger);
             return;
         }
         if (_effectHints == null)
-            _logger.LogError("_effectHints is not assigned!");
+            GamePlayUiLog.Ready_EffectHintsAssigned(_logger);
     }
 
     /// <summary>

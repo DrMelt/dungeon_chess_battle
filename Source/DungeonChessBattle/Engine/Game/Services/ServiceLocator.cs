@@ -1,4 +1,3 @@
-using System;
 using DungeonChessBattle.Client;
 using DungeonChessBattle.Battle.Entities;
 using DungeonChessBattle.Battle.Config.Registry;

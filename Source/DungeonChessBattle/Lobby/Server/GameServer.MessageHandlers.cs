@@ -30,28 +30,28 @@ public partial class GameServer
 
         if (!_stateStore.RoomExists(roomId))
         {
-            _logger.LogWarning("start_battle: room '{RoomId}' not found.", roomId);
+            LobbyServerLog.HandleStartBattleAsync_StartBattleRoomFound(_logger, roomId);
             return new LobbyResult(roomId, false, "Room not found.");
         }
 
         // 校验发起者必须是房主，基于连接归属表，不信任客户端提交
         if (!_stateStore.IsConnectionRoomHost(connectionId, roomId))
         {
-            _logger.LogWarning("start_battle: connection of room '{RoomId}' is not the host, rejected.", roomId);
+            LobbyServerLog.HandleStartBattleAsync_StartBattleConnectionRoom(_logger, roomId);
             return new LobbyResult(roomId, false, "Only room host can start battle.");
         }
 
         // 校验除房主外所有玩家已准备
         if (!_stateStore.IsAllOthersReady(roomId))
         {
-            _logger.LogWarning("start_battle: room '{RoomId}' has not-ready players, rejected.", roomId);
+            LobbyServerLog.HandleStartBattleAsync_StartBattleRoomReady(_logger, roomId);
             return new LobbyResult(roomId, false, "Not all players ready.");
         }
 
         // 校验所有玩家（含房主）都已选择角色
         if (!_stateStore.AreAllPlayersUnitSelected(roomId))
         {
-            _logger.LogWarning("start_battle: room '{RoomId}' has players without unit selection, rejected.", roomId);
+            LobbyServerLog.HandleStartBattleAsync_StartBattleRoomPlayers(_logger, roomId);
             return new LobbyResult(roomId, false, "Not all players selected a unit.");
         }
 
@@ -60,8 +60,7 @@ public partial class GameServer
         var started = _battleRoomManager.StartRoomBattle(roomId);
         if (started.IsError)
         {
-            _logger.LogError("start_battle: room '{RoomId}' 战斗房间未启动：{Reason}",
-                roomId, started.FirstError.Description);
+            LobbyServerLog.HandleStartBattleAsync_StartBattleRoom(_logger, roomId, started.FirstError.Description);
             return new LobbyResult(roomId, false, "Failed to start battle room.");
         }
 
@@ -75,7 +74,7 @@ public partial class GameServer
             new RoomRedirect(roomId, port));
 
         if (_logger.IsEnabled(LogLevel.Information))
-            _logger.LogInformation("Room '{RoomId}' battle started on port {Port}.", roomId, port);
+            LobbyServerLog.HandleStartBattleAsync_RoomBattleStartedPort(_logger, roomId, port);
 
         return new LobbyResult(roomId, true);
     }
@@ -106,8 +105,7 @@ public partial class GameServer
             return new LobbyResult(roomId, false, "Reconnect rejected: session mismatch.");
 
         if (_logger.IsEnabled(LogLevel.Information))
-            _logger.LogInformation("Player '{PlayerName}' ({PlayerId}) reconnected to room '{RoomId}' on port {Port}.",
-                loginName, req.PlayerId, roomId, port);
+            LobbyServerLog.HandleReconnectRoomAsync_PlayerReconnectedRoomPort(_logger, loginName, req.PlayerId, roomId, port);
 
         return new LobbyResult(roomId, true, Port: port);
     }

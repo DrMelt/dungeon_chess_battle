@@ -1,4 +1,3 @@
-using System;
 using DungeonChessBattle.Battle.Contracts.Camp;
 using Godot;
 

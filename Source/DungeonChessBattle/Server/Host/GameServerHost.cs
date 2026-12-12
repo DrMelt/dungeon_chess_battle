@@ -35,7 +35,7 @@ public sealed class GameServerHost(ILoggerFactory loggerFactory, ServerConfig co
         {
             if (_running)
             {
-                _logger.LogWarning("服务器已在运行中");
+                ServerHostLog.Start_Message(_logger);
                 return true;
             }
 
@@ -73,7 +73,7 @@ public sealed class GameServerHost(ILoggerFactory loggerFactory, ServerConfig co
                 _running = true;
 
                 if (_logger.IsEnabled(LogLevel.Information))
-                    _logger.LogInformation("服务器已启动，监听端口 {Port}", _config.LobbyPort);
+                    ServerHostLog.Start_Port(_logger, _config.LobbyPort);
                 return true;
             }
             catch (Exception ex)
@@ -86,7 +86,7 @@ public sealed class GameServerHost(ILoggerFactory loggerFactory, ServerConfig co
                 _app = null;
                 _lifetime = null;
                 _running = false;
-                _logger.LogError(ex, "服务器启动失败");
+                ServerHostLog.Start_Message_Error(_logger, ex);
                 return false;
             }
         }
@@ -124,11 +124,11 @@ public sealed class GameServerHost(ILoggerFactory loggerFactory, ServerConfig co
                 _cleanupLoop?.Stop(TimeSpan.FromSeconds(3));
                 _battleRoomManager?.StopAll();
                 if (_logger.IsEnabled(LogLevel.Information))
-                    _logger.LogInformation("服务器已停止");
+                    ServerHostLog.OnApplicationStopping_Message(_logger);
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "服务器停止失败");
+                ServerHostLog.OnApplicationStopping_Message_Error(_logger, ex);
             }
             finally
             {

@@ -28,7 +28,7 @@ public partial class BattleRoomServer
         else
         {
             if (_logger.IsEnabled(LogLevel.Warning))
-                _logger.LogWarning("[RoomId: {RoomId}] Connection rejected: invalid key '{Key}' from {RemoteEP}", RoomId, incomingKey, request.RemoteEndPoint);
+                BattleServerLog.OnConnectionRequest_RoomIdConnectionRejectedInvalid(_logger, RoomId, incomingKey, request.RemoteEndPoint);
             request.Reject();
         }
     }
@@ -46,8 +46,7 @@ public partial class BattleRoomServer
             {
                 // 替换：清理旧 peer，用新 peer 重连
                 if (_logger.IsEnabled(LogLevel.Information))
-                    _logger.LogInformation("[RoomId: {RoomId}] Duplicate connection for playerId '{PlayerId}', replacing old peer.",
-                    RoomId, connectionKey);
+                    BattleServerLog.OnPeerConnected_RoomIdDuplicateConnectionPlayerId(_logger, RoomId, connectionKey);
                 ReplaceExistingConnection(connectionKey);
             }
             // 执行重连流程，断开恢复或替换后重新绑定
@@ -73,8 +72,7 @@ public partial class BattleRoomServer
             session.NetPlayer = null;
             session.Controller = null;
             if (_logger.IsEnabled(LogLevel.Information))
-                _logger.LogInformation("[RoomId: {RoomId}] Player '{PlayerId}' disconnected (session retained).",
-                    RoomId, playerId);
+                BattleServerLog.OnPeerDisconnected_RoomIdPlayerDisconnectedSession(_logger, RoomId, playerId);
         }
 
         // 无会话映射的连接（握手未完成等）同样要摘掉 LES 侧玩家
@@ -82,8 +80,7 @@ public partial class BattleRoomServer
             EntityManager.RemovePlayer(lesPeer);
 
         if (_logger.IsEnabled(LogLevel.Information))
-            _logger.LogInformation("[RoomId: {RoomId}] Peer disconnected: {PeerId}, playerId={PlayerId}, Reason={Reason}",
-                RoomId, peer.Id, playerId, disconnectInfo.Reason);
+            BattleServerLog.OnPeerDisconnected_RoomIdPeerDisconnectedPlayerId(_logger, RoomId, peer.Id, playerId, disconnectInfo.Reason);
 
         // 无任何活跃连接且已完成首帧初始化 → 通知大厅销毁房间
         // 断线玩家实体保留：房间仍在、玩家可凭 Store 成员身份重连；
@@ -94,7 +91,7 @@ public partial class BattleRoomServer
 
     void INetEventListener.OnNetworkError(IPEndPoint endPoint, SocketError socketError)
     {
-        _logger.LogError("[RoomId: {RoomId}] Error: {SocketError} from {EndPoint}", RoomId, socketError, endPoint);
+        BattleServerLog.OnNetworkError_RoomIdError(_logger, RoomId, socketError, endPoint);
     }
 
     void INetEventListener.OnNetworkReceive(NetPeer peer, NetPacketReader reader, byte channelNumber, DeliveryMethod deliveryMethod)

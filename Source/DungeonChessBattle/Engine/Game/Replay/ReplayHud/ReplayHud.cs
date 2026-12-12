@@ -1,4 +1,3 @@
-using System;
 using System.Globalization;
 using System.Text;
 using DungeonChessBattle.Game.Services;
@@ -40,7 +39,7 @@ public partial class ReplayHud : Control
         _refs = GetNode<ReplayHudInterRefs>("ReplayHudInterRefs");
         if (_refs is null)
         {
-            _logger.LogError("ReplayHudInterRefs node not found.");
+            GameReplayLog.Ready_ReplayHudInterRefsNodeFound(_logger);
             return;
         }
 

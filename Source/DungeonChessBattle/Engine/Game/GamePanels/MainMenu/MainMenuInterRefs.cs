@@ -67,20 +67,20 @@ public partial class MainMenuInterRefs : Node
     public override void _Ready()
     {
         if (HostInput == null)
-            _logger.LogError("HostInput is not assigned!");
+            GamePanelsLog.Ready_HostInputAssigned(_logger);
         if (PortInput == null)
-            _logger.LogError("PortInput is not assigned!");
+            GamePanelsLog.Ready_PortInputAssigned(_logger);
         if (ConnectButton == null)
-            _logger.LogError("ConnectButton is not assigned!");
+            GamePanelsLog.Ready_ConnectButtonAssigned(_logger);
         if (ServerManageButton == null)
-            _logger.LogError("ServerManageButton is not assigned!");
+            GamePanelsLog.Ready_ServerManageButtonAssigned(_logger);
         if (ModManageButton == null)
-            _logger.LogError("ModManageButton is not assigned!");
+            GamePanelsLog.Ready_ModManageButtonAssigned(_logger);
         if (StatusLabel == null)
-            _logger.LogError("StatusLabel is not assigned!");
+            GamePanelsLog.Ready_StatusLabelAssigned(_logger);
         if (UserNameInput == null)
-            _logger.LogError("UserNameInput is not assigned!");
+            GamePanelsLog.Ready_UserNameInputAssigned(_logger);
         if (PasswordInput == null)
-            _logger.LogError("PasswordInput is not assigned!");
+            GamePanelsLog.Ready_PasswordInputAssigned(_logger);
     }
 }

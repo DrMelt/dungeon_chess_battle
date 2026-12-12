@@ -27,7 +27,7 @@ public partial class FadeInfo : Control
     public override void _Ready()
     {
         if (fadeCurve == null)
-            _logger.LogError("fadeCurve is not assigned!");
+            GamePlayUiLog.Ready_FadeCurveAssigned(_logger);
     }
 
     /// <summary>

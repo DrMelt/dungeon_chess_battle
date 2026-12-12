@@ -31,8 +31,8 @@ public partial class UnitGameShowInterRefs : Node
     public override void _Ready()
     {
         if (UnitMeshInstanceRef == null)
-            _logger.LogError("UnitMeshInstanceRef is not assigned!");
+            GamePresentationLog.Ready_UnitMeshInstanceRefAssigned(_logger);
         if (UnitShowAreaRef == null)
-            _logger.LogError("UnitShowAreaRef is not assigned!");
+            GamePresentationLog.Ready_UnitShowAreaRefAssigned(_logger);
     }
 }

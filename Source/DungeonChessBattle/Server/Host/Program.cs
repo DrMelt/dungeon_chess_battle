@@ -11,7 +11,7 @@ ServerConfig config = ServerConfig.Load(args);
 // 无效父 PID 环境变量按独立运行处理，保留告警避免静默
 if (Environment.GetEnvironmentVariable(ServerProcessEnv.ParentPid) is { Length: > 0 } rawPid
     && (!int.TryParse(rawPid, out int parsedPid) || parsedPid <= 0))
-    logger.LogWarning("父 PID 环境变量无效: {Value}，按独立运行模式启动。", rawPid);
+    ServerHostLog.Host_PID(logger, rawPid);
 
 // 让 LES 网络框架日志进入统一日志体系 Console，并早于任何 EntityManager 创建
 LesNetworkLogger.Install(loggerFactory.CreateLogger(nameof(LiteEntitySystem)));
@@ -24,7 +24,7 @@ var boot = ContentBootstrapper.Load(scan, loggerFactory);
 // 配置了父进程但已不存在：客户端已死，服务器不应继续启动
 if (ParentProcessWatcher.IsParentGone(config))
 {
-    logger.LogWarning("父进程 {Pid} 已不存在，服务器退出。", config.ParentPid);
+    ServerHostLog.Host_Pid(logger, config.ParentPid);
     return 0;
 }
 

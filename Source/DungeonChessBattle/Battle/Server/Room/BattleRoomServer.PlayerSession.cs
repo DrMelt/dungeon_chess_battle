@@ -26,8 +26,7 @@ public partial class BattleRoomServer
             return true;
 
         if (_logger.IsEnabled(LogLevel.Warning))
-            _logger.LogWarning("[RoomId: {RoomId}] Reconnect rejected: session for '{PlayerId}' missing or name mismatch (session='{Existing}', requested='{Requested}').",
-                RoomId, playerId, session?.PlayerName, playerName);
+            BattleServerLog.RegisterPlayer_RoomIdReconnectRejectedSession(_logger, RoomId, playerId, session?.PlayerName, playerName);
         return false;
     }
 
@@ -38,8 +37,7 @@ public partial class BattleRoomServer
     private void HandleNewPlayerConnect(NetPeer peer, string? connectionKey)
     {
         if (_logger.IsEnabled(LogLevel.Information))
-            _logger.LogInformation("[RoomId: {RoomId}] New player connect: peer={PeerId}, connectionKey={Key}",
-                RoomId, peer.Id, connectionKey ?? "(null)");
+            BattleServerLog.HandleNewPlayerConnect_RoomIdNewPlayerConnect(_logger, RoomId, peer.Id, connectionKey ?? "(null)");
 
         var lesPeer = new LiteNetLibNetPeer(peer, assignToTag: true);
         var netPlayer = EntityManager.AddPlayer(lesPeer);
@@ -61,8 +59,7 @@ public partial class BattleRoomServer
         TryBindPlayerController(session, netPlayer);
 
         if (_logger.IsEnabled(LogLevel.Information))
-            _logger.LogInformation("[RoomId: {RoomId}] Player session established: '{PlayerName}', peer={PeerId}",
-                RoomId, session.PlayerName, peer.Id);
+            BattleServerLog.HandleNewPlayerConnect_RoomIdPlayerSessionEstablished(_logger, RoomId, session.PlayerName, peer.Id);
     }
 
     /// <summary>
@@ -72,7 +69,7 @@ public partial class BattleRoomServer
     {
         if (!_sessions.TryGetValue(playerId, out var session))
         {
-            _logger.LogWarning("[RoomId: {RoomId}] Reconnect: session not found for playerId '{PlayerId}', treating as new.", RoomId, playerId);
+            BattleServerLog.HandlePlayerReconnect_RoomIdReconnectSessionFound(_logger, RoomId, playerId);
             HandleNewPlayerConnect(peer, playerId);
             return;
         }
@@ -88,8 +85,7 @@ public partial class BattleRoomServer
         TryBindPlayerController(session, netPlayer);
 
         if (_logger.IsEnabled(LogLevel.Information))
-            _logger.LogInformation("[RoomId: {RoomId}] Player '{PlayerName}' ({PlayerId}) reconnected (peer={PeerId}).",
-                RoomId, session.PlayerName, playerId, peer.Id);
+            BattleServerLog.HandlePlayerReconnect_RoomIdPlayerReconnectedPeer(_logger, RoomId, session.PlayerName, playerId, peer.Id);
     }
 
     /// <summary>
@@ -105,8 +101,7 @@ public partial class BattleRoomServer
         if (selection == null)
         {
             if (_logger.IsEnabled(LogLevel.Debug))
-                _logger.LogDebug("[RoomId: {RoomId}] Player '{PlayerName}' has no prepare unit, controller skipped.",
-                    RoomId, session.PlayerName);
+                BattleServerLog.TryBindPlayerController_RoomIdPlayerPrepareUnit(_logger, RoomId, session.PlayerName);
             return;
         }
 
@@ -116,16 +111,14 @@ public partial class BattleRoomServer
         // 2. 取该玩家专属 Pawn，重名单位不串绑
         if (!_pawnByPlayerId.TryGetValue(session.PlayerId, out var pawn))
         {
-            _logger.LogWarning("[RoomId: {RoomId}] Player '{PlayerName}' prepare unit '{UnitName}' pawn not found.",
-                RoomId, session.PlayerName, selection.UnitConfigKey);
+            BattleServerLog.TryBindPlayerController_RoomIdPlayerPrepareUnit_Warning(_logger, RoomId, session.PlayerName, selection.UnitConfigKey);
             return;
         }
 
         // 载体已销毁时绑定不报错，只会静默失去输入通道（PawnLogic.Update 跳过已销毁实体），响亮拒绝
         if (pawn.IsDestroyed)
         {
-            _logger.LogError("[RoomId: {RoomId}] Bind skipped: pawn {Unit} (netId={NetId}) of player '{PlayerName}' is destroyed.",
-                RoomId, pawn.UnitKeyName.Value, pawn.Id, session.PlayerName);
+            BattleServerLog.TryBindPlayerController_RoomIdBindSkippedPawn(_logger, RoomId, pawn.UnitKeyName.Value, pawn.Id, session.PlayerName);
             return;
         }
 
@@ -141,8 +134,7 @@ public partial class BattleRoomServer
         });
 
         if (_logger.IsEnabled(LogLevel.Information))
-            _logger.LogInformation("[RoomId: {RoomId}] Bound controller: player '{PlayerName}' -> unit '{UnitName}' (campOption={CampOptionKey}).",
-                RoomId, session.PlayerName, selection.UnitConfigKey, selection.CampOptionKey);
+            BattleServerLog.TryBindPlayerController_RoomIdBoundControllerPlayer(_logger, RoomId, session.PlayerName, selection.UnitConfigKey, selection.CampOptionKey);
     }
 
     /// <summary>
@@ -169,8 +161,7 @@ public partial class BattleRoomServer
         session.Controller = null;
 
         if (_logger.IsEnabled(LogLevel.Debug))
-            _logger.LogDebug("[RoomId: {RoomId}] Old peer {OldPeerId} disconnected for playerId '{PlayerId}' (replaced by new).",
-                RoomId, oldPeerId, playerId);
+            BattleServerLog.ReplaceExistingConnection_RoomIdOldPeerDisconnected(_logger, RoomId, oldPeerId, playerId);
     }
 
     /// <summary>

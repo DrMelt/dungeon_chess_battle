@@ -1,4 +1,3 @@
-using System;
 using System.Globalization;
 using DungeonChessBattle.Game.Services;
 using Godot;
@@ -39,7 +38,7 @@ public partial class ReplayItem : Control
         _refs = GetNode<ReplayItemInterRefs>("ReplayItemInterRefs");
         if (_refs is null)
         {
-            _logger.LogError("ReplayItemInterRefs node not found.");
+            GameReplayLog.Ready_ReplayItemInterRefsNodeFound(_logger);
             return;
         }
 

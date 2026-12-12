@@ -50,7 +50,7 @@ public sealed partial class GameClientService
         if (_state != next)
         {
             if (_logger.IsEnabled(LogLevel.Debug))
-                _logger.LogDebug("连接状态 {From} -> {To}", _state, next);
+                ClientLog.SetState_FromTo(_logger, _state, next);
             _state = next;
         }
         _stateStartTimestamp = System.Diagnostics.Stopwatch.GetTimestamp();
@@ -66,12 +66,12 @@ public sealed partial class GameClientService
     {
         if (RoomId.TryCreate(redirect.RoomId) is not { } roomId)
         {
-            _logger.LogWarning("忽略房间标识非法的重定向：{RoomId}", redirect.RoomId);
+            ClientLog.ApplyBattleRedirect_RoomId(_logger, redirect.RoomId);
             return;
         }
 
         if (_logger.IsEnabled(LogLevel.Information))
-            _logger.LogInformation("收到战斗重定向: {RoomId} → {Host}:{Port}", roomId, Host, redirect.Port);
+            ClientLog.ApplyBattleRedirect_RoomIdHostPort(_logger, roomId, Host, redirect.Port);
         ReconnectToRoom(Host, redirect.Port, roomId, isBattleStart: true);
     }
 
@@ -87,7 +87,7 @@ public sealed partial class GameClientService
     private void ReconnectToRoom(string host, int roomPort, RoomId roomId, bool isBattleStart = false)
     {
         if (_logger.IsEnabled(LogLevel.Information))
-            _logger.LogInformation("重连至房间端口: {Host}:{Port}, RoomId={RoomId}", host, roomPort, roomId);
+            ClientLog.ReconnectToRoom_RoomId(_logger, host, roomPort, roomId);
 
         Host = host;
         Port = roomPort;
@@ -114,7 +114,7 @@ public sealed partial class GameClientService
         catch (Exception ex)
         {
             SetState(ClientConnectionState.Idle);
-            _logger.LogError(ex, "重连至房间端口失败");
+            ClientLog.ReconnectToRoom_Message(_logger, ex);
             ConnectionChanged?.Invoke(new ConnectionStatus(host, roomPort, false));
         }
     }
@@ -131,13 +131,13 @@ public sealed partial class GameClientService
     {
         if (_cachedRoomId.IsDefault)
         {
-            _logger.LogWarning("无法自动重连：缺少缓存的房间 ID");
+            ClientLog.AttemptReconnectToRoom_ID(_logger);
             ResetToNonRoomState();
             return;
         }
 
         if (_logger.IsEnabled(LogLevel.Information))
-            _logger.LogInformation("尝试重连到房间 '{RoomId}' (playerId={PlayerId})...", _cachedRoomId, PlayerId);
+            ClientLog.AttemptReconnectToRoom_PlayerId(_logger, _cachedRoomId, PlayerId);
 
         SetState(ClientConnectionState.Reconnecting);
 
@@ -167,7 +167,7 @@ public sealed partial class GameClientService
     private void OnConnectionEstablished()
     {
         if (_logger.IsEnabled(LogLevel.Information))
-            _logger.LogInformation("已连接到 {Host}:{Port}", Host, Port);
+            ClientLog.OnConnectionEstablished_HostPort(_logger, Host, Port);
         ConnectionChanged?.Invoke(new ConnectionStatus(Host, Port, true));
     }
 
@@ -200,7 +200,7 @@ public sealed partial class GameClientService
             return;
 
         ResetToNonRoomState();
-        _logger.LogInformation("连接已断开");
+        ClientLog.OnConnectionLost_Message(_logger);
         ConnectionChanged?.Invoke(new ConnectionStatus(Host, Port, false));
     }
 
@@ -221,7 +221,7 @@ public sealed partial class GameClientService
         if (elapsed <= ConnectTimeoutSeconds)
             return;
 
-        _logger.LogWarning("连接超时 ({State}，{Elapsed}s)", _state, (int)elapsed);
+        ClientLog.HandleConnectTimeout_S(_logger, _state, (int)elapsed);
         try
         {
             if (_state == ClientConnectionState.ConnectingRoom)
@@ -236,7 +236,7 @@ public sealed partial class GameClientService
         }
         catch (Exception ex)
         {
-            _logger.LogDebug(ex, "断开连接异常");
+            ClientLog.HandleConnectTimeout_Message(_logger, ex);
         }
         ResetToNonRoomState();
         ConnectionChanged?.Invoke(new ConnectionStatus(Host, Port, false));
@@ -260,7 +260,7 @@ public sealed partial class GameClientService
             }
             catch (Exception ex)
             {
-                _logger.LogWarning(ex, "主线程动作执行异常");
+                ClientLog.Update_Message(_logger, ex);
             }
         }
 
@@ -270,7 +270,7 @@ public sealed partial class GameClientService
         }
         catch (Exception ex)
         {
-            _logger.LogWarning(ex, "房间客户端更新异常");
+            ClientLog.Update_Message_Warning(_logger, ex);
         }
 
         HandleConnectTimeout();

@@ -53,7 +53,7 @@ public sealed class RoomCleanupLoop(IBattleRoomManager roomManager, ILogger<Room
             // _cts.Token 此刻已取消，等待无需取消
             if (loop != null && !loop.Wait(timeout, CancellationToken.None)
                 && logger.IsEnabled(LogLevel.Warning))
-                logger.LogWarning("空房间清理循环未在超时内停止");
+                ServerHostLog.Stop_Message(logger);
         }
         catch (AggregateException)
         {
@@ -76,7 +76,7 @@ public sealed class RoomCleanupLoop(IBattleRoomManager roomManager, ILogger<Room
                 catch (Exception ex)
                 {
                     if (logger.IsEnabled(LogLevel.Error))
-                        logger.LogError(ex, "空房间清理失败，循环继续");
+                        ServerHostLog.LoopAsync_Message(logger, ex);
                 }
             }
         }

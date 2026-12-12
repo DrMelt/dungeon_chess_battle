@@ -1,4 +1,3 @@
-using System;
 using System.Globalization;
 using System.Text;
 using DungeonChessBattle.Game.Services;
@@ -55,7 +54,7 @@ public partial class ReplayInputPanel : Control
         _refs = GetNode<ReplayInputPanelInterRefs>("ReplayInputPanelInterRefs");
         if (_refs is null)
         {
-            _logger.LogError("ReplayInputPanelInterRefs node not found.");
+            GameReplayLog.Ready_ReplayInputPanelInterRefsNodeFound(_logger);
             return;
         }
 

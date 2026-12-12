@@ -1,9 +1,4 @@
-using System;
 using System.Collections.Concurrent;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading;
-using System.Threading.Tasks;
 using DungeonChessBattle.Battle.Config.Contracts;
 using DungeonChessBattle.Battle.Runtime.Combat;
 using DungeonChessBattle.Replay.Client;
@@ -65,7 +60,7 @@ public sealed class ReplayService(ReplayClient client, ReplayCache cache,
         }
         catch (Exception ex)
         {
-            logger.LogError(ex, "回放列表刷新失败");
+            GameServicesLog.RefreshListAsync_Message(logger, ex);
         }
     }
 
@@ -111,7 +106,7 @@ public sealed class ReplayService(ReplayClient client, ReplayCache cache,
         {
             cache.Invalidate(roomId);
             if (logger.IsEnabled(LogLevel.Warning))
-                logger.LogWarning("本地回放副本损坏，已移除，可重新下载: {RoomId}", roomId);
+                GameServicesLog.TryGetPlayable_RoomId(logger, roomId);
         }
         return result;
     }
@@ -163,8 +158,7 @@ public sealed class ReplayService(ReplayClient client, ReplayCache cache,
         {
             ReplayPlayableResult result = await ResolveAsync(roomId, cts.Token);
             if (!result.IsReady && logger.IsEnabled(LogLevel.Warning))
-                logger.LogWarning("回放获取失败: {RoomId}，{Status} {Reason}",
-                    roomId, result.Status, result.Reason ?? "unknown");
+                GameServicesLog.FetchAsync_RoomIdStatusReason(logger, roomId, result.Status, result.Reason ?? "unknown");
         }
         catch (OperationCanceledException)
         {
@@ -172,7 +166,7 @@ public sealed class ReplayService(ReplayClient client, ReplayCache cache,
         }
         catch (Exception ex)
         {
-            logger.LogError(ex, "回放获取异常: {RoomId}", roomId);
+            GameServicesLog.FetchAsync_RoomId(logger, ex, roomId);
         }
         finally
         {
@@ -200,7 +194,7 @@ public sealed class ReplayService(ReplayClient client, ReplayCache cache,
                 return cachedResult;
             cache.Invalidate(roomId);
             if (logger.IsEnabled(LogLevel.Information))
-                logger.LogInformation("本地回放副本损坏，重新下载: {RoomId}", roomId);
+                GameServicesLog.ResolveAsync_RoomId(logger, roomId);
         }
 
         var progress = new Progress<ReplayDownloadProgress>(p => _progress[roomId] = (p.BytesReceived, p.TotalBytes));
@@ -226,7 +220,7 @@ public sealed class ReplayService(ReplayClient client, ReplayCache cache,
         if (decoded.Status != ReplayArchiveStatus.Ok || decoded.Recording is not { } recording)
         {
             if (logger.IsEnabled(LogLevel.Warning))
-                logger.LogWarning("回放数据解码失败: {RoomId}，{Reason}", roomId, decoded.Reason ?? "unknown");
+                GameServicesLog.DecodeGate_RoomIdReason(logger, roomId, decoded.Reason ?? "unknown");
             return new ReplayPlayableResult(ReplayGateStatus.Corrupted, Reason: "回放数据无法解码。");
         }
 
@@ -242,7 +236,7 @@ public sealed class ReplayService(ReplayClient client, ReplayCache cache,
     {
         int removed = cache.TrimTo(MaxCachedReplays);
         if (removed > 0 && logger.IsEnabled(LogLevel.Information))
-            logger.LogInformation("本地回放缓存超出 {Max} 场，淘汰最旧副本 {Removed} 个", MaxCachedReplays, removed);
+            GameServicesLog.TrimCache_MaxRemoved(logger, MaxCachedReplays, removed);
     }
 
     /// <summary>摘要条目 → 列表条目：唯一的来源无关出口，玩家名之外的字段一律直传。</summary>

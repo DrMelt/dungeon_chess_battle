@@ -49,14 +49,14 @@ public partial class UnitCardInterRefs : Node
     public override void _Ready()
     {
         if (NameLabel == null)
-            _logger.LogError("NameLabel is not assigned!");
+            GamePanelsLog.Ready_NameLabelAssigned(_logger);
         if (UserNameLabel == null)
-            _logger.LogError("UserNameLabel is not assigned!");
+            GamePanelsLog.Ready_UserNameLabelAssigned(_logger);
         if (HpLabel == null)
-            _logger.LogError("HpLabel is not assigned!");
+            GamePanelsLog.Ready_HpLabelAssigned(_logger);
         if (HpValueLabel == null)
-            _logger.LogError("HpValueLabel is not assigned!");
+            GamePanelsLog.Ready_HpValueLabelAssigned(_logger);
         if (BgPanel == null)
-            _logger.LogError("BgPanel is not assigned!");
+            GamePanelsLog.Ready_BgPanelAssigned_Error(_logger);
     }
 }

@@ -46,12 +46,12 @@ public partial class ClickableStateBarInterRefs : Node
     public override void _Ready()
     {
         if (ContainerBuffsRef == null)
-            _logger.LogError("ContainerBuffsRef is not assigned!");
+            GamePlayUiLog.Ready_ContainerBuffsRefAssigned(_logger);
         if (OutlineRef == null)
-            _logger.LogError("OutlineRef is not assigned!");
+            GamePlayUiLog.Ready_OutlineRefAssigned(_logger);
         if (HpStateBarRef == null)
-            _logger.LogError("HpStateBarRef is not assigned!");
+            GamePlayUiLog.Ready_HpStateBarRefAssigned(_logger);
         if (SkillProgressBarRef == null)
-            _logger.LogError("SkillProgressBarRef is not assigned!");
+            GamePlayUiLog.Ready_SkillProgressBarRefAssigned(_logger);
     }
 }

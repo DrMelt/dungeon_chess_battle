@@ -33,11 +33,11 @@ public partial class SkillInfoPanel : Control
     public override void _Ready()
     {
         if (playerInterfaceRes == null)
-            _logger.LogError("playerInterfaceRes is not assigned!");
+            GamePlayUiLog.Ready_PlayerInterfaceResAssigned(_logger);
         if (skillNameLabel == null)
-            _logger.LogError("skillNameLabel is not assigned!");
+            GamePlayUiLog.Ready_SkillNameLabelAssigned(_logger);
         if (skillDescriptionLabel == null)
-            _logger.LogError("skillDescriptionLabel is not assigned!");
+            GamePlayUiLog.Ready_SkillDescriptionLabelAssigned(_logger);
 
         UpdateInfo(null);
     }

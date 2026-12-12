@@ -34,7 +34,7 @@ public partial class ServerManagementPanel : BaseGamePanel
         InterRefs = GetNode<ServerManagementPanelInterRefs>("ServerManagementPanelInterRefs");
         if (InterRefs is null)
         {
-            _logger.LogError("ServerManagementPanelInterRefs node not found.");
+            GamePanelsLog.Ready_ServerManagementPanelInterRefsNodeFound(_logger);
             return;
         }
 
@@ -49,7 +49,7 @@ public partial class ServerManagementPanel : BaseGamePanel
         InterRefs?.CloseButton?.Pressed += OnClosePressed;
 
         UpdateStatus("服务器未启动");
-        _logger.LogInformation("ServerManagementPanel ready");
+        GamePanelsLog.Ready_ServerManagementPanelReady(_logger);
     }
 
     /// <summary>
@@ -87,7 +87,7 @@ public partial class ServerManagementPanel : BaseGamePanel
         string password = InterRefs?.PasswordInput?.Text?.Trim() ?? "";
 
         if (_logger.IsEnabled(LogLevel.Information))
-            _logger.LogInformation("启动服务器: port={Port}", port);
+            GamePanelsLog.OnStartPressed_Port(_logger, port);
         ServiceLocator.ServerService.Start(port, password);
     }
 
@@ -101,7 +101,7 @@ public partial class ServerManagementPanel : BaseGamePanel
             return;
         }
 
-        _logger.LogInformation("停止服务器");
+        GamePanelsLog.OnStopPressed_Message(_logger);
         ServiceLocator.ServerService.StopServer();
     }
 

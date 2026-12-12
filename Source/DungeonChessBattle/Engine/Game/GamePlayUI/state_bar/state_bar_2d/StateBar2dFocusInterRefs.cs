@@ -46,12 +46,12 @@ public partial class StateBar2dFocusInterRefs : Node
     public override void _Ready()
     {
         if (PlayerUISettingsRef == null)
-            _logger.LogError("PlayerUISettingsRef is not assigned!");
+            GamePlayUiLog.Ready_PlayerUISettingsRefAssigned_Error(_logger);
         if (HboxContainerBuffsRef == null)
-            _logger.LogError("HboxContainerBuffsRef is not assigned!");
+            GamePlayUiLog.Ready_HboxContainerBuffsRefAssigned(_logger);
         if (PanelFocusStateRef == null)
-            _logger.LogError("PanelFocusStateRef is not assigned!");
+            GamePlayUiLog.Ready_PanelFocusStateRefAssigned(_logger);
         if (PanelSkillProgressBarRef == null)
-            _logger.LogError("PanelSkillProgressBarRef is not assigned!");
+            GamePlayUiLog.Ready_PanelSkillProgressBarRefAssigned(_logger);
     }
 }

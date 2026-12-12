@@ -94,7 +94,7 @@ public sealed class BattleRoomManager(ILoggerFactory loggerFactory, IGameStateSt
         _pendingEmptyRooms.Enqueue(roomId);
 
         if (_logger.IsEnabled(LogLevel.Information))
-            _logger.LogInformation("Room '{RoomId}' queued for removal (no active connections).", roomId);
+            BattleServerLog.OnRoomEmptied_RoomQueuedRemovalActive(_logger, roomId);
     }
 
     // ─── 战斗房间生命周期 ───
@@ -140,8 +140,7 @@ public sealed class BattleRoomManager(ILoggerFactory loggerFactory, IGameStateSt
         _roomServers[roomId] = server;
 
         if (_logger.IsEnabled(LogLevel.Information))
-            _logger.LogInformation("Room '{RoomId}' battle started on port {Port}",
-                roomId, port);
+            BattleServerLog.StartRoomBattle_RoomBattleStartedPort(_logger, roomId, port);
 
         return port;
     }
@@ -156,7 +155,7 @@ public sealed class BattleRoomManager(ILoggerFactory loggerFactory, IGameStateSt
         if (!server.Stop())
         {
             if (_logger.IsEnabled(LogLevel.Warning))
-                _logger.LogWarning("Room '{RoomId}' 线程未在期限内停止，端口 {Port} 不回收", server.RoomId, port);
+                BattleServerLog.DiscardRoom_Room(_logger, server.RoomId, port);
             return;
         }
 
@@ -202,7 +201,7 @@ public sealed class BattleRoomManager(ILoggerFactory loggerFactory, IGameStateSt
         if (!server.Stop())
         {
             if (_logger.IsEnabled(LogLevel.Warning))
-                _logger.LogWarning("Room '{RoomId}' 线程未在期限内停止，端口与回放归档跳过", server.RoomId);
+                BattleServerLog.StopAndArchive_Room(_logger, server.RoomId);
             return;
         }
 
@@ -224,7 +223,7 @@ public sealed class BattleRoomManager(ILoggerFactory loggerFactory, IGameStateSt
             StopAndArchive(server);
             removed = true;
             if (_logger.IsEnabled(LogLevel.Information))
-                _logger.LogInformation("Room '{RoomId}' removed on port {Port}", roomId, server.Port);
+                BattleServerLog.RemoveRoom_RoomRemovedPort(_logger, roomId, server.Port);
         }
         else
         {
@@ -264,8 +263,7 @@ public sealed class BattleRoomManager(ILoggerFactory loggerFactory, IGameStateSt
         {
             bool isBattle = _roomServers.ContainsKey(room.RoomId);
             if (_logger.IsEnabled(LogLevel.Information))
-                _logger.LogInformation("  {RoomId}: Phase={Phase}, HasPassword={HasPwd}",
-                    room.RoomId, isBattle ? "Battle" : "Prepare", room.HasPassword);
+                BattleServerLog.ListRooms_PhaseHasPassword(_logger, room.RoomId, isBattle ? "Battle" : "Prepare", room.HasPassword);
         }
     }
 }

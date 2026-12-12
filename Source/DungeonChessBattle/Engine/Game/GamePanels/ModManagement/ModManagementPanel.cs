@@ -1,6 +1,3 @@
-using System;
-using System.IO;
-using System.Linq;
 using DungeonChessBattle.Game.GamePanels.ModManagement.ModRowList;
 using DungeonChessBattle.Game.Modding.Manager;
 using DungeonChessBattle.Game.Services;
@@ -36,7 +33,7 @@ public partial class ModManagementPanel : BaseGamePanel
         _refs = GetNode<ModManagementPanelInterRefs>("ModManagementPanelInterRefs");
         if (_refs is null)
         {
-            _logger.LogError("ModManagementPanelInterRefs node not found.");
+            GamePanelsLog.Ready_ModManagementPanelInterRefsNodeFound(_logger);
             return;
         }
 
@@ -66,7 +63,7 @@ public partial class ModManagementPanel : BaseGamePanel
 
         ModAssets? assets = ServiceLocator.ModAssets;
         if (assets is null)
-            _logger.LogWarning("ModAssets is null.");
+            GamePanelsLog.Refresh_ModAssetsNull(_logger);
 
         rows.Rebuild(assets?.Catalog.Entries);
         status.Text = SummaryFor(assets);
@@ -163,12 +160,12 @@ public partial class ModManagementPanel : BaseGamePanel
         catch (Exception ex)
         {
             // 建目录失败不阻断打开：目录已存在即无碍，其余结果由 ShellOpen 提示用户
-            _logger.LogWarning(ex, "创建 mods 目录失败：{Path}", ModManager.ModsRootPath);
+            GamePanelsLog.OnOpenFolderPressed_Mods(_logger, ex, ModManager.ModsRootPath);
         }
 
         if (OS.ShellOpen($"file://{ModManager.ModsRootPath}") != Error.Ok)
         {
-            _logger.LogWarning("打开 mods 目录被系统拒绝");
+            GamePanelsLog.OnOpenFolderPressed_Mods_Warning(_logger);
             _notice = "系统未受理打开请求，请手动进入上方 mods 目录路径";
         }
 

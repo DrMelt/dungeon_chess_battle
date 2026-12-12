@@ -28,7 +28,7 @@ public partial class UnitSelectPanel : BaseGamePanel
         _refs = GetNode<UnitSelectPanelInterRefs>("UnitSelectPanelInterRefs");
         if (_refs is null)
         {
-            _logger.LogError("UnitSelectPanelInterRefs node not found.");
+            GamePanelsLog.Ready_UnitSelectPanelInterRefsNodeFound(_logger);
             return;
         }
 

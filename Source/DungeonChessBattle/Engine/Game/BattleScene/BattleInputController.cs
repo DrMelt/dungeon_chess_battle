@@ -48,11 +48,11 @@ public partial class BattleInputController : Node
     public override void _Ready()
     {
         if (playerInterfaceResRef == null)
-            _logger.LogError("playerInterfaceResRef is not assigned!");
+            GameBattleSceneLog.Ready_PlayerInterfaceResRefAssigned(_logger);
         if (sessionRef == null)
-            _logger.LogError("sessionRef is not assigned!");
+            GameBattleSceneLog.Ready_SessionRefAssigned(_logger);
         if (cameraRef == null)
-            _logger.LogError("cameraRef is not assigned!");
+            GameBattleSceneLog.Ready_CameraRefAssigned(_logger);
     }
 
     /// <summary>当前活动相机引用。</summary>
@@ -92,14 +92,14 @@ public partial class BattleInputController : Node
             return;
         if (sessionRef == null)
         {
-            _logger.LogWarning("sessionRef is not assigned!");
+            GameBattleSceneLog.UnhandledInput_SessionRefAssigned(_logger);
             return;
         }
 
         var hit = RaycastUnitFromCamera();
         var targetUnitId = hit?.UnitShowRef.Unit.UnitId ?? UnitId.None;
         if (_logger.IsEnabled(LogLevel.Debug))
-            _logger.LogDebug("Clicked: target={TargetId}, raycastHit={Hit}", targetUnitId, hit != null);
+            GameBattleSceneLog.UnhandledInput_ClickedTargetRaycastHit(_logger, targetUnitId, hit != null);
         sessionRef.SetLocalFocusTarget(targetUnitId);
     }
 
@@ -110,7 +110,7 @@ public partial class BattleInputController : Node
     {
         if (sessionRef == null)
         {
-            _logger.LogWarning("sessionRef is not assigned!");
+            GameBattleSceneLog.SwitchToNextEnemy_SessionRefAssigned(_logger);
             return;
         }
         if (playerInterfaceResRef?.IsWaitingSkillTarget == true)
@@ -121,7 +121,7 @@ public partial class BattleInputController : Node
         if (localUnit == null)
         {
             if (_logger.IsEnabled(LogLevel.Debug))
-                _logger.LogDebug("SwitchToNextEnemy: no local unit.");
+                GameBattleSceneLog.SwitchToNextEnemy_SwitchToNextEnemyLocalUnit(_logger);
             return;
         }
 
@@ -133,12 +133,12 @@ public partial class BattleInputController : Node
         if (next == 0)
         {
             if (_logger.IsEnabled(LogLevel.Debug))
-                _logger.LogDebug("SwitchToNextEnemy: no living enemy targets.");
+                GameBattleSceneLog.SwitchToNextEnemy_SwitchToNextEnemyLivingEnemyTargets(_logger);
             return;
         }
 
         if (_logger.IsEnabled(LogLevel.Debug))
-            _logger.LogDebug("SwitchToNextEnemy: -> target={TargetId}", next);
+            GameBattleSceneLog.SwitchToNextEnemy_SwitchToNextEnemyTarget(_logger, next);
         session.SetLocalFocusTarget(next);
     }
 

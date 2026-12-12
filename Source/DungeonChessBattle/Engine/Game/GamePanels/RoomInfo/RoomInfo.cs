@@ -54,7 +54,7 @@ public partial class RoomInfo : Container
         _refs = GetNode<RoomInfoInterRefs>("RoomInfoInterRefs");
         if (_refs is null)
         {
-            _logger.LogError("RoomInfoInterRefs node not found.");
+            GamePanelsLog.Ready_RoomInfoInterRefsNodeFound(_logger);
             return;
         }
 

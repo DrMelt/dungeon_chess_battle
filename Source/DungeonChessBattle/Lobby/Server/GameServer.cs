@@ -82,7 +82,7 @@ public partial class GameServer(ILoggerFactory loggerFactory, SignalRBroadcaster
         await _lobby.BroadcastRoomSnapshotAsync(removedRoomId);
 
         if (_logger.IsEnabled(LogLevel.Information))
-            _logger.LogInformation("Player left room '{RoomId}'.", removedRoomId);
+            LobbyServerLog.HandleLeaveRoomAsync_PlayerLeftRoom(_logger, removedRoomId);
 
         return new LobbyResult(roomId, true);
     }

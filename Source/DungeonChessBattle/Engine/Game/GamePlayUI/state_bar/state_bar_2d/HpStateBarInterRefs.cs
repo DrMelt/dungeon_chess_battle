@@ -53,14 +53,14 @@ public partial class HpStateBarInterRefs : Node
     public override void _Ready()
     {
         if (PlayerUISettingsRef == null)
-            _logger.LogError("PlayerUISettingsRef is not assigned!");
+            GamePlayUiLog.Ready_PlayerUISettingsRefAssigned(_logger);
         if (ProgressBarRef == null)
-            _logger.LogError("ProgressBarRef is not assigned!");
+            GamePlayUiLog.Ready_ProgressBarRefAssigned_Error(_logger);
         if (LabelPercentRef == null)
-            _logger.LogError("LabelPercentRef is not assigned!");
+            GamePlayUiLog.Ready_LabelPercentRefAssigned(_logger);
         if (LabelCurrentValueRef == null)
-            _logger.LogError("LabelCurrentValueRef is not assigned!");
+            GamePlayUiLog.Ready_LabelCurrentValueRefAssigned(_logger);
         if (LabelObjectNameRef == null)
-            _logger.LogError("LabelObjectNameRef is not assigned!");
+            GamePlayUiLog.Ready_LabelObjectNameRefAssigned(_logger);
     }
 }

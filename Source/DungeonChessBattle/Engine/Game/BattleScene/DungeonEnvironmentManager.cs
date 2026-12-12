@@ -34,7 +34,7 @@ public partial class DungeonEnvironmentManager : Node3D
     public override void _Ready()
     {
         if (_sessionRef == null)
-            _logger.LogError("_sessionRef is not assigned!");
+            GameBattleSceneLog.Ready_SessionRefAssigned_Error(_logger);
     }
 
     /// <summary>
@@ -71,7 +71,7 @@ public partial class DungeonEnvironmentManager : Node3D
 
         if (ServiceLocator.ModAssets?.Registry.GetDungeon(key)?.EnvScene?.Instantiate<Node3D>() is not { } env)
         {
-            _logger.LogWarning("副本 '{DungeonKey}' 无环境场景资源，战场缺少地面与光照。", key);
+            GameBattleSceneLog.RebuildEnvironment_DungeonKey(_logger, key);
             return;
         }
 

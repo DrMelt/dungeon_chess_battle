@@ -32,8 +32,8 @@ public partial class StateBarListInterRefs : Node
     public override void _Ready()
     {
         if (VBoxContainerRef == null)
-            _logger.LogError("VBoxContainerRef is not assigned!");
+            GamePlayUiLog.Ready_VBoxContainerRefAssigned(_logger);
         if (ClickableStateBarPKS == null)
-            _logger.LogError("ClickableStateBarPKS is not assigned!");
+            GamePlayUiLog.Ready_ClickableStateBarPKSAssigned(_logger);
     }
 }

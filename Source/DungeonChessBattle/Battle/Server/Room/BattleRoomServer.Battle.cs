@@ -93,8 +93,7 @@ public partial class BattleRoomServer
             }, HandleBattleFrameEvents));
 
         if (_logger.IsEnabled(LogLevel.Information))
-            _logger.LogInformation("[RoomId: {RoomId}] Initialized from store: {UnitCount} units migrated.",
-                RoomId, units.Count);
+            BattleServerLog.InitializeFromStore_RoomIdInitializedStoreUnits(_logger, RoomId, units.Count);
 
         return Result.Success;
     }
@@ -185,7 +184,7 @@ public partial class BattleRoomServer
         _battleScene.CurrentPhase = BattlePhase.Running;
         _replayRecorder?.SetStartTick(EntityManager.Tick);
         if (_logger.IsEnabled(LogLevel.Information))
-            _logger.LogInformation("[RoomId: {RoomId}] Battle started, phase={Phase}", RoomId, _battleScene.CurrentPhase);
+            BattleServerLog.StartBattle_RoomIdBattleStartedPhase(_logger, RoomId, _battleScene.CurrentPhase);
     }
 
     /// <summary>处理经 UnitPawn 实例事件到达的玩家移动输入：转成玩家命令交输入门面，位移由领域 <c>BattleScene.Tick</c> 结算。</summary>
@@ -194,8 +193,7 @@ public partial class BattleRoomServer
         SubmitAndRecord(PlayerCommand.Move(pawn.Id, input.MoveX, input.MoveY));
 
         if (_logger.IsEnabled(LogLevel.Trace))
-            _logger.LogTrace("[RoomId: {RoomId}] PawnInput: {Unit} dir={Dir}, dt={Dt}",
-                RoomId, pawn.UnitKeyName.Value, input.MoveDirection, deltaTime);
+            BattleServerLog.OnPawnInput_RoomIdPawnInputDirDt(_logger, RoomId, pawn.UnitKeyName.Value, input.MoveDirection, deltaTime);
     }
 
     /// <summary>
@@ -215,7 +213,7 @@ public partial class BattleRoomServer
             if (encoded.IsError)
             {
                 if (_logger.IsEnabled(LogLevel.Error))
-                    _logger.LogError("[RoomId: {RoomId}] 事件编码失败：{Reason}", RoomId, encoded.FirstError.Description);
+                    BattleServerLog.HandleBattleFrameEvents_RoomId(_logger, RoomId, encoded.FirstError.Description);
                 continue;
             }
             data[count++] = encoded.Value;

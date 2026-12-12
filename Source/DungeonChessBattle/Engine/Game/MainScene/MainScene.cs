@@ -74,17 +74,17 @@ public partial class MainScene : Node
 
         _frontLayer = new FrontLayer(_frontUI);
 
-        _logger.LogInformation("_Ready Initialized.");
+        MainSceneLog.Ready_ReadyInitialized(_logger);
     }
 
     private void ValidateExports()
     {
         if (_frontUI == null)
-            _logger.LogError("_frontUI is not assigned!");
+            MainSceneLog.ValidateExports_FrontUIAssigned(_logger);
         if (_battleAssembleScene == null)
-            _logger.LogError("_battleAssembleScene is not assigned!");
+            MainSceneLog.ValidateExports_BattleAssembleSceneAssigned(_logger);
         if (_replayAssembleScene == null)
-            _logger.LogError("_replayAssembleScene is not assigned!");
+            MainSceneLog.ValidateExports_ReplayAssembleSceneAssigned(_logger);
     }
 
     // =============================================================
@@ -95,7 +95,7 @@ public partial class MainScene : Node
     private void OnBattleStarted(RoomId roomId)
     {
         if (_logger.IsEnabled(LogLevel.Information))
-            _logger.LogInformation("Battle started for room: {RoomId}", roomId);
+            MainSceneLog.OnBattleStarted_BattleStartedRoom(_logger, roomId);
 
         bool wasInBattle = _battleCoordinator?.IsInBattle ?? false;
         var coordinator = EnsureBattleAssembly();
@@ -107,7 +107,7 @@ public partial class MainScene : Node
         if (!wasInBattle)
             _frontLayer?.EnterBattle();
 
-        _logger.LogInformation("Entered battle.");
+        MainSceneLog.OnBattleStarted_EnteredBattle(_logger);
     }
 
     /// <summary>战斗组装场景在场则复用，缺席即实例化并挂到本节点下。</summary>
@@ -143,7 +143,7 @@ public partial class MainScene : Node
         // 恢复前厅 UI（FrontUI 容器 + 大厅面板）
         _frontLayer?.ExitBattle();
 
-        _logger.LogInformation("Exited battle.");
+        MainSceneLog.ExitBattle_ExitedBattle(_logger);
     }
 
     /// <summary>战斗会话终结：重连失败或完全断开时退出战斗，避免被困在无响应的战斗画面。</summary>
@@ -151,7 +151,7 @@ public partial class MainScene : Node
     {
         if (_battleCoordinator == null || !_battleCoordinator.IsInBattle)
             return;
-        _logger.LogInformation("战斗会话终结，退出战斗。");
+        MainSceneLog.OnBattleSessionLost_Message(_logger);
         ExitBattle();
     }
 
@@ -167,7 +167,7 @@ public partial class MainScene : Node
     {
         if (_replayCoordinator != null)
         {
-            _logger.LogWarning("回放已在进行中，忽略重复启动。");
+            MainSceneLog.StartReplay_Message(_logger);
             return MainSceneErrors.AssemblyBusy("回放");
         }
         if (_replayAssembleScene == null)

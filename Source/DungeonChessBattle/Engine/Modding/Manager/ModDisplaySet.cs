@@ -37,7 +37,7 @@ internal sealed class ModDisplaySet(
 
         if (logger.IsEnabled(LogLevel.Error))
             foreach (var error in errors)
-                logger.LogError("展示声明读取失败：{ModId}：{Reason}", error.ModId, error.Message);
+                GameModdingLog.Read_ModIdReason(logger, error.ModId, error.Message);
 
         // 声明不可用的 mod 不进启用序，原因已在 DeclarationErrors
         var enabled = new List<ModDisplayDeclaration>();

@@ -24,7 +24,7 @@ public partial class DungeonTimeLabel : Label
     public override void _Ready()
     {
         if (_sessionRef == null)
-            _logger.LogError("_sessionRef is not assigned!");
+            GamePlayUiLog.Ready_SessionRefAssigned(_logger);
     }
 
     /// <summary>

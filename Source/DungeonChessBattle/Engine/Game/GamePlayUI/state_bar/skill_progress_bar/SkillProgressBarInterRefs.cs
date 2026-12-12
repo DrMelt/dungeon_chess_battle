@@ -39,10 +39,10 @@ public partial class SkillProgressBarInterRefs : Node
     public override void _Ready()
     {
         if (ProgressBarRef == null)
-            _logger.LogError("ProgressBarRef is not assigned!");
+            GamePlayUiLog.Ready_ProgressBarRefAssigned(_logger);
         if (LabelSkillNameRef == null)
-            _logger.LogError("LabelSkillNameRef is not assigned!");
+            GamePlayUiLog.Ready_LabelSkillNameRefAssigned(_logger);
         if (LabelRemainingTimeRef == null)
-            _logger.LogError("LabelRemainingTimeRef is not assigned!");
+            GamePlayUiLog.Ready_LabelRemainingTimeRefAssigned(_logger);
     }
 }

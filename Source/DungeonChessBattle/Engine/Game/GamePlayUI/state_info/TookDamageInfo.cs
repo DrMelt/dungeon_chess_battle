@@ -27,7 +27,7 @@ public partial class TookDamageInfo : FadeInfo
     {
         base._Ready();
         if (damageLabel == null)
-            _logger.LogError("damageLabel is not assigned!");
+            GamePlayUiLog.Ready_DamageLabelAssigned(_logger);
     }
 
     /// <summary>

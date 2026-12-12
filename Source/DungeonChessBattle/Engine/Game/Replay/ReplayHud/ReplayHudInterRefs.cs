@@ -49,14 +49,14 @@ public partial class ReplayHudInterRefs : Node
     public override void _Ready()
     {
         if (PlayButton == null)
-            _logger.LogError("PlayButton is not assigned!");
+            GameReplayLog.Ready_PlayButtonAssigned(_logger);
         if (SpeedButton == null)
-            _logger.LogError("SpeedButton is not assigned!");
+            GameReplayLog.Ready_SpeedButtonAssigned(_logger);
         if (ExitButton == null)
-            _logger.LogError("ExitButton is not assigned!");
+            GameReplayLog.Ready_ExitButtonAssigned(_logger);
         if (ProgressSlider == null)
-            _logger.LogError("ProgressSlider is not assigned!");
+            GameReplayLog.Ready_ProgressSliderAssigned(_logger);
         if (TimeLabel == null)
-            _logger.LogError("TimeLabel is not assigned!");
+            GameReplayLog.Ready_TimeLabelAssigned(_logger);
     }
 }

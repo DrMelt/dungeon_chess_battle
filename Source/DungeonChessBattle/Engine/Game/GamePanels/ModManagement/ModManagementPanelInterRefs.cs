@@ -49,14 +49,14 @@ public partial class ModManagementPanelInterRefs : Node
     public override void _Ready()
     {
         if (ModRowList == null)
-            _logger.LogError("ModRowList is not assigned!");
+            GamePanelsLog.Ready_ModRowListAssigned(_logger);
         if (StatusLabel == null)
-            _logger.LogError("StatusLabel is not assigned!");
+            GamePanelsLog.Ready_StatusLabelAssigned_Error(_logger);
         if (RescanButton == null)
-            _logger.LogError("RescanButton is not assigned!");
+            GamePanelsLog.Ready_RescanButtonAssigned(_logger);
         if (OpenFolderButton == null)
-            _logger.LogError("OpenFolderButton is not assigned!");
+            GamePanelsLog.Ready_OpenFolderButtonAssigned(_logger);
         if (CloseButton == null)
-            _logger.LogError("CloseButton is not assigned!");
+            GamePanelsLog.Ready_CloseButtonAssigned(_logger);
     }
 }
