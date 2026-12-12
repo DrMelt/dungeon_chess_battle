@@ -3,7 +3,7 @@
 ## 环境要求
 
 - .NET SDK 10.0。
-- Godot 4.7.2 mono 编辑器。编辑器路径由本地工作区决定，`.vscode/launch.json` 指向工作区外的 `Editor/godot-4.7.2-stable`。
+- Godot 4.8 mono 编辑器。编辑器路径由本地工作区决定，`.vscode/launch.json` 指向工作区外的 `Editors/Godot_v4.8-stable_mono_win64`。
 
 ## 构建
 
