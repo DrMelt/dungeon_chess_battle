@@ -3,7 +3,7 @@ using DungeonChessBattle.Game.Services;
 using Godot;
 using Microsoft.Extensions.Logging;
 
-namespace DungeonChessBattle.Game.GameAssets;
+namespace DungeonChessBattle.Game.GameAssets.Scene;
 
 /// <summary>
 /// 技能效果提示协调器：按调用方交入的范围提示场景创建、挂载与销毁选目标预览。

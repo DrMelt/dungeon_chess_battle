@@ -1,7 +1,7 @@
 using DungeonChessBattle.Battle.Client;
 using DungeonChessBattle.Battle.Contracts.Combat;
-using DungeonChessBattle.Game.GamePlayUI;
 
+using DungeonChessBattle.Game.GamePlayUI.SkillList;
 namespace DungeonChessBattle.Game.BattleScene;
 
 /// <summary>

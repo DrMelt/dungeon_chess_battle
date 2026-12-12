@@ -4,7 +4,7 @@ using DungeonChessBattle.Game.Services;
 using Godot;
 using Microsoft.Extensions.Logging;
 
-namespace DungeonChessBattle.Game.GamePanels;
+namespace DungeonChessBattle.Game.GamePanels.ModManagement;
 
 /// <summary>
 /// mod 管理面板：列出 mods 目录下的 mod、切换启用集、呈现装载错误与内容修订号。

@@ -1,9 +1,9 @@
 using DungeonChessBattle.Battle.Contracts.Combat;
-using DungeonChessBattle.Game.GameAssets;
 using DungeonChessBattle.Game.Services;
 using Godot;
 using Microsoft.Extensions.Logging;
 
+using DungeonChessBattle.Game.GameAssets.Unit;
 namespace DungeonChessBattle.Game.BattleScene;
 
 /// <summary>

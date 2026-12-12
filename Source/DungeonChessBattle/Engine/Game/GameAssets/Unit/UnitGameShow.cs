@@ -2,7 +2,7 @@ using Godot;
 using DungeonChessBattle.Battle.Contracts.Combat;
 using DungeonChessBattle.Game.Contracts.Display;
 
-namespace DungeonChessBattle.Game.GameAssets;
+namespace DungeonChessBattle.Game.GameAssets.Unit;
 
 /// <summary>
 /// 单位 3D 展示组件。

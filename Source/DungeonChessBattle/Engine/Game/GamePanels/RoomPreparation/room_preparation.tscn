@@ -62,6 +62,7 @@ script = ExtResource("1_vmdyc")
 
 [node name="RoomPreparationInterRefs" type="Node" parent="." unique_id=243983146 node_paths=PackedStringArray("HostLabel", "DungeonNameLabel", "PlayersLabel", "StatusLabel", "InfoLabel", "SelectUnitButton", "RemoveUnitButton", "StartBattleButton", "BackButton", "UnitCardGrid", "UnitSelectPanel")]
 script = ExtResource("4_irfs")
+UnitCardScene = ExtResource("5_n634y")
 HostLabel = NodePath("../Panel/Panel/MarginContainer/VBoxContainer/VBoxContainer/RoomInfoVBox/RoomInfoHBox/HostLabel")
 DungeonNameLabel = NodePath("../Panel/Panel/MarginContainer/VBoxContainer/VBoxContainer/RoomInfoVBox/RoomInfoHBox/DungeonNameLabel")
 PlayersLabel = NodePath("../Panel/Panel/MarginContainer/VBoxContainer/VBoxContainer/RoomInfoVBox/RoomInfoHBox/PlayersLabel")
@@ -73,7 +74,6 @@ StartBattleButton = NodePath("../Panel/Panel/MarginContainer/VBoxContainer/Start
 BackButton = NodePath("../Panel/Panel/MarginContainer/BackButton")
 UnitCardGrid = NodePath("../Panel/Panel/MarginContainer/VBoxContainer/VBoxContainer/VBoxContainer/UnitGrid")
 UnitSelectPanel = NodePath("../Panel/UnitSelectPanel")
-UnitCardScene = ExtResource("5_n634y")
 
 [node name="Panel" type="Control" parent="." unique_id=573565416]
 layout_mode = 1

@@ -1,10 +1,10 @@
-using DungeonChessBattle.Game.GamePanels.ModManagement.ModRowList;
 using DungeonChessBattle.Game.Modding.Manager;
 using DungeonChessBattle.Game.Services;
 using Godot;
 using Microsoft.Extensions.Logging;
+using ModItemControl = DungeonChessBattle.Game.GamePanels.ModManagement.ModItem.ModItem;
 
-namespace DungeonChessBattle.Game.GamePanels;
+namespace DungeonChessBattle.Game.GamePanels.ModManagement.ModRowList;
 
 /// <summary>
 /// mod 行列表组件：内部承载行卡片与空态占位，按行数自动切换二者显隐，
@@ -54,7 +54,7 @@ public partial class ModRowList : Control
         }
 
         // 先入树再写数据：卡片的节点引用在 _Ready 才取到
-        ModItem row = scene.Instantiate<ModItem>();
+        ModItemControl row = scene.Instantiate<ModItemControl>();
         row.ToggleRequested += OnToggleRequested;
         rows.AddChild(row);
         row.Setup(mod);

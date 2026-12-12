@@ -1,8 +1,8 @@
-using DungeonChessBattle.Game.GamePlayUI;
 using DungeonChessBattle.Game.Services;
 using Godot;
 using Microsoft.Extensions.Logging;
 
+using DungeonChessBattle.Game.GamePlayUI.UserInterface;
 namespace DungeonChessBattle.Game.BattleScene;
 
 /// <summary>

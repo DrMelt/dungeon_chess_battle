@@ -3,7 +3,7 @@ using DungeonChessBattle.Game.Services;
 using Godot;
 using Microsoft.Extensions.Logging;
 
-namespace DungeonChessBattle.Game.GamePanels;
+namespace DungeonChessBattle.Game.GamePanels.ModManagement.ModItem;
 
 /// <summary>
 /// mod 管理面板的单行卡片：整行按钮与 ID、构成、依赖、错误列，启停由独立 CheckBox 只读展示。

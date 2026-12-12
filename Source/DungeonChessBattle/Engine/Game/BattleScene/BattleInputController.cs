@@ -1,12 +1,12 @@
 using DungeonChessBattle.Battle.Client;
 using DungeonChessBattle.Battle.Contracts.Combat;
-using DungeonChessBattle.Game.GameAssets;
-using DungeonChessBattle.Game.GamePlayUI;
 using DungeonChessBattle.Game.Services;
 using Godot;
 using Godot.Collections;
 using Microsoft.Extensions.Logging;
 
+using DungeonChessBattle.Game.GameAssets.Unit;
+using DungeonChessBattle.Game.GamePlayUI.UserInterface;
 namespace DungeonChessBattle.Game.BattleScene;
 
 /// <summary>

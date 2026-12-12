@@ -6,7 +6,10 @@ using DungeonChessBattle.Client;
 using DungeonChessBattle.Game.Services;
 using DungeonChessBattle.Lobby.Protocol;
 
-namespace DungeonChessBattle.Game.GamePanels;
+using DungeonChessBattle.Game.GamePanels.ModManagement;
+using DungeonChessBattle.Game.GamePanels.ServerManagement;
+using GameLobbyPanel = DungeonChessBattle.Game.GamePanels.GameLobby.GameLobby;
+namespace DungeonChessBattle.Game.GamePanels.MainMenu;
 
 /// <summary>
 /// 主界面脚本，提供连接服务器功能。
@@ -23,7 +26,7 @@ public partial class MainMenu : BaseGamePanel
 
     /// <summary>游戏大厅界面引用，连接成功后切换显示。</summary>
     [Export]
-    private GameLobby? _gameLobby;
+    private GameLobbyPanel? _gameLobby;
 
     /// <summary>服务器管理面板引用。</summary>
     [Export]

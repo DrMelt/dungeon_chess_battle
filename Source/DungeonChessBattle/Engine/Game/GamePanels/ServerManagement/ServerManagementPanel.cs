@@ -4,7 +4,7 @@ using Microsoft.Extensions.Logging;
 using DungeonChessBattle.Game.Services;
 using DungeonChessBattle.Lobby.Protocol;
 
-namespace DungeonChessBattle.Game.GamePanels;
+namespace DungeonChessBattle.Game.GamePanels.ServerManagement;
 
 /// <summary>
 /// 服务器状态管理面板，提供启动/停止游戏服务器的功能。

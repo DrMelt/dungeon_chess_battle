@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://b12ds1vg5bxh4"]
+
+[ext_resource type="Texture2D" uid="uid://dfmwbamrpr2o0" path="res://Images/skills_buffs/buff_placeholder.png" id="1_otcmx"]
+[ext_resource type="Script" uid="uid://e46mpgrwp1p8" path="res://GamePlayUI/StateBar/StateBar2d/TextureRectBuffIcon.cs" id="2_1t7jj"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_otcmx"]
+font_size = 20
+outline_size = 6
+outline_color = Color(0.133196, 0.133196, 0.133196, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_vqvhd"]
+font_size = 14
+outline_size = 4
+outline_color = Color(0.133196, 0.133196, 0.133196, 1)
+
+[node name="TextureRect_Buff_Icon" type="TextureRect" unique_id=532369660 node_paths=PackedStringArray("superpositionsLabelRef", "durationLabelRef")]
+offset_right = 24.0
+offset_bottom = 32.0
+texture = ExtResource("1_otcmx")
+stretch_mode = 5
+script = ExtResource("2_1t7jj")
+superpositionsLabelRef = NodePath("Label_Superposition")
+durationLabelRef = NodePath("Label_Duration")
+
+[node name="Label_Superposition" type="Label" parent="." unique_id=417925175]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -16.0
+offset_top = -6.0
+offset_right = -4.0
+offset_bottom = 21.0
+grow_horizontal = 0
+text = "1"
+label_settings = SubResource("LabelSettings_otcmx")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label_Duration" type="Label" parent="." unique_id=740792934]
+layout_mode = 1
+offset_top = 47.0
+offset_right = 48.0
+offset_bottom = 69.0
+text = "0"
+label_settings = SubResource("LabelSettings_vqvhd")
+horizontal_alignment = 1
+vertical_alignment = 1

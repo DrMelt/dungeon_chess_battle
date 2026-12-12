@@ -2,7 +2,8 @@ using DungeonChessBattle.Game.Services;
 using Godot;
 using Microsoft.Extensions.Logging;
 
-namespace DungeonChessBattle.Game.GamePanels;
+using ModRowListControl = DungeonChessBattle.Game.GamePanels.ModManagement.ModRowList.ModRowList;
+namespace DungeonChessBattle.Game.GamePanels.ModManagement;
 
 /// <summary>
 /// ModManagementPanel 的导出引用集合。
@@ -14,7 +15,7 @@ public partial class ModManagementPanelInterRefs : Node
 
     /// <summary>mod 行列表，封装行卡片挂载与空态提示的自动显隐。</summary>
     [Export]
-    public ModRowList? ModRowList
+    public ModRowListControl? ModRowList
     {
         get; private set;
     }

@@ -2,7 +2,7 @@ using DungeonChessBattle.Game.Services;
 using Godot;
 using Microsoft.Extensions.Logging;
 
-namespace DungeonChessBattle.Game.GamePanels;
+namespace DungeonChessBattle.Game.GamePanels.ServerManagement;
 
 /// <summary>
 /// ServerManagementPanel 的导出引用集合。

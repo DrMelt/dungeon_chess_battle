@@ -2,7 +2,7 @@ using DungeonChessBattle.Game.Services;
 using Godot;
 using Microsoft.Extensions.Logging;
 
-namespace DungeonChessBattle.Game.GameAssets;
+namespace DungeonChessBattle.Game.GameAssets.Unit;
 
 /// <summary>
 /// 单位交互区域组件，用于捕获鼠标点击/悬停事件并关联所属单位。

@@ -1,0 +1,39 @@
+<Project Sdk="Godot.NET.Sdk/4.8.0">
+  <PropertyGroup>
+    <EnableDynamicLoading>true</EnableDynamicLoading>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\Lobby\Contracts\DungeonChessBattle.Lobby.Contracts.csproj" />
+    <ProjectReference Include="..\..\Lobby\Protocol\DungeonChessBattle.Lobby.Protocol.csproj" />
+    <ProjectReference Include="..\..\Session\Contracts\DungeonChessBattle.Session.Contracts.csproj" />
+    <ProjectReference Include="..\..\Client\Client\DungeonChessBattle.Client.csproj" />
+    <ProjectReference Include="..\..\Battle\Config\Registry\DungeonChessBattle.Battle.Config.Registry.csproj" />
+    <ProjectReference Include="..\..\Battle\Modding\Manager\DungeonChessBattle.Battle.Modding.Manager.csproj" />
+    <ProjectReference Include="..\Modding\Manager\DungeonChessBattle.Game.Modding.Manager.csproj" />
+    <ProjectReference Include="..\Modding\Contracts\DungeonChessBattle.Game.Modding.Contracts.csproj" />
+    <ProjectReference Include="..\Contracts\DungeonChessBattle.Game.Contracts.csproj" />
+    <ProjectReference Include="..\Display\Registry\DungeonChessBattle.Game.Display.Registry.csproj" />
+    <ProjectReference Include="..\..\Battle\Client\DungeonChessBattle.Battle.Client.csproj" />
+    <ProjectReference Include="..\..\Battle\Contracts\DungeonChessBattle.Battle.Contracts.csproj" />
+    <ProjectReference Include="..\..\Battle\Config\Contracts\DungeonChessBattle.Battle.Config.Contracts.csproj" />
+    <ProjectReference Include="..\..\Battle\Runtime\DungeonChessBattle.Battle.Runtime.csproj" />
+    <ProjectReference Include="..\..\Battle\Entities\DungeonChessBattle.Battle.Entities.csproj" />
+    <ProjectReference Include="..\..\Battle\Logic\DungeonChessBattle.Battle.Logic.csproj" />
+    <ProjectReference Include="..\..\Replay\Replay\DungeonChessBattle.Replay.csproj" />
+    <ProjectReference Include="..\..\Replay\Format\DungeonChessBattle.Replay.Format.csproj" />
+    <ProjectReference Include="..\..\Replay\Protocol\DungeonChessBattle.Replay.Protocol.csproj" />
+    <ProjectReference Include="..\..\Replay\Client\DungeonChessBattle.Replay.Client.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="ErrorOr" />
+    <PackageReference Include="Microsoft.Extensions.Logging" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" />
+  </ItemGroup>
+<!-- 游戏服务器以独立子进程方式运行，不经 Godot 工程的项目引用。
+       Debug 构建前自动构建 Server 工程，保证子进程可执行文件存在且最新。 -->
+  <Target Name="BuildGameServer" BeforeTargets="Build" Condition="'$(Configuration)' == 'Debug'">
+    <Message Importance="high" Text="构建游戏服务器 (DungeonChessBattle.Server)..." />
+    <Exec Command="dotnet build &quot;$(MSBuildThisFileDirectory)..\..\Server\Host\DungeonChessBattle.Server.Host.csproj&quot; -c Debug" />
+  </Target>
+</Project>

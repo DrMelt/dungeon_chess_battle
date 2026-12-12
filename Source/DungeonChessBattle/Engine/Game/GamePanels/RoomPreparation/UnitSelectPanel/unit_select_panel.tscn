@@ -15,10 +15,10 @@ script = ExtResource("1_panel_cs")
 
 [node name="UnitSelectPanelInterRefs" type="Node" parent="." unique_id=1518603764 node_paths=PackedStringArray("TitleLabel", "UnitCardGrid", "BackButton")]
 script = ExtResource("2_irfs_cs")
+UnitCardScene = ExtResource("3_card_scene")
 TitleLabel = NodePath("../MarginContainer/VBoxContainer/TitleLabel")
 UnitCardGrid = NodePath("../MarginContainer/VBoxContainer/ScrollContainer/GridContainer")
 BackButton = NodePath("../MarginContainer/VBoxContainer/BackButton")
-UnitCardScene = ExtResource("3_card_scene")
 
 [node name="Panel" type="Panel" parent="." unique_id=1158299603]
 layout_mode = 1

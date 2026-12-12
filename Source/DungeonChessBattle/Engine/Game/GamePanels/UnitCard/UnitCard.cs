@@ -3,7 +3,7 @@ using DungeonChessBattle.Game.Services;
 using Godot;
 using Microsoft.Extensions.Logging;
 
-namespace DungeonChessBattle.Game.GamePanels;
+namespace DungeonChessBattle.Game.GamePanels.UnitCard;
 
 /// <summary>
 /// 单位卡片组件。在房间准备界面中展示可选单位，支持点击选择。

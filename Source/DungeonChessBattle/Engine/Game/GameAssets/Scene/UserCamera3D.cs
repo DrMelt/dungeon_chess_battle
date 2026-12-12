@@ -4,7 +4,7 @@ using DungeonChessBattle.Game.Services;
 using Godot;
 using Microsoft.Extensions.Logging;
 
-namespace DungeonChessBattle.Game.GameAssets;
+namespace DungeonChessBattle.Game.GameAssets.Scene;
 
 /// <summary>
 /// 用户控制的 3D 相机，支持旋转、平移、缩放、聚焦单位与俯视操作。

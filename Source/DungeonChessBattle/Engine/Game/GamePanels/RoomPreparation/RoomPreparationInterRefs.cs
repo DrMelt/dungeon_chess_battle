@@ -2,7 +2,8 @@ using DungeonChessBattle.Game.Services;
 using Godot;
 using Microsoft.Extensions.Logging;
 
-namespace DungeonChessBattle.Game.GamePanels;
+using UnitSelectPanelControl = DungeonChessBattle.Game.GamePanels.RoomPreparation.UnitSelectPanel.UnitSelectPanel;
+namespace DungeonChessBattle.Game.GamePanels.RoomPreparation;
 
 /// <summary>
 /// RoomPreparation 的导出引用集合，将 [Export] 字段从主脚本分离到独立节点。
@@ -78,7 +79,7 @@ public partial class RoomPreparationInterRefs : Node
     /// <summary>单位选择面板引用。</summary>
     [ExportGroup("Panels")]
     [Export]
-    public UnitSelectPanel? UnitSelectPanel
+    public UnitSelectPanelControl? UnitSelectPanel
     {
         get; private set;
     }

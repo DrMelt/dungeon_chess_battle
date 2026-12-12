@@ -4,7 +4,7 @@ using DungeonChessBattle.Game.Services;
 using Godot;
 using Microsoft.Extensions.Logging;
 
-namespace DungeonChessBattle.Game.GamePanels;
+namespace DungeonChessBattle.Game.GamePanels.RoomInfo;
 
 /// <summary>
 /// 房间信息卡片 UI 组件。显示副本名、房主、人数、状态与密码标记，支持点击选中。

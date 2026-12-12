@@ -8,18 +8,18 @@
 [ext_resource type="PackedScene" uid="uid://blik1l1wwmd5u" path="res://GamePanels/GameLobby/game_lobby.tscn" id="29_7jnwl"]
 [ext_resource type="PackedScene" uid="uid://c2kcy1t1hqkxp" path="res://GamePanels/RoomPreparation/room_preparation.tscn" id="30_1hpbe"]
 [ext_resource type="Script" uid="uid://b021hxukg64h0" path="res://Debug/NetworkDebugOverlay.cs" id="33_ovly"]
-[ext_resource type="PackedScene" uid="uid://ck5ahdfwjheaw" path="res://Replay/ReplayPanel/replay_panel.tscn" id="42_replay"]
+[ext_resource type="PackedScene" uid="uid://ck5ahdfwjheaw" path="res://ReplayUI/ReplayPanel/replay_panel.tscn" id="42_replay"]
 [ext_resource type="PackedScene" uid="uid://dyerv0mdh12tu" path="res://BattleScene/battle_assemble.tscn" id="45_battle_assemble"]
-[ext_resource type="PackedScene" uid="uid://d0xwy2djp8quy" path="res://Replay/replay_assemble.tscn" id="46_replay_assemble"]
+[ext_resource type="PackedScene" uid="uid://d0xwy2djp8quy" path="res://ReplayUI/replay_assemble.tscn" id="46_replay_assemble"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_42c4a"]
 bg_color = Color(0, 0, 0, 1)
 
 [node name="MainScene" type="Node" unique_id=46433431 node_paths=PackedStringArray("_frontUI")]
 script = ExtResource("1_2n8vo")
-_frontUI = NodePath("FrontUI")
 _battleAssembleScene = ExtResource("45_battle_assemble")
 _replayAssembleScene = ExtResource("46_replay_assemble")
+_frontUI = NodePath("FrontUI")
 
 [node name="GameClientDriver" type="Node" parent="." unique_id=64894980]
 script = ExtResource("3_m78bw")

@@ -11,9 +11,9 @@ script = ExtResource("1_rows")
 
 [node name="ModRowListInterRefs" type="Node" parent="." unique_id=988177029 node_paths=PackedStringArray("ModRows", "EmptyHint")]
 script = ExtResource("2_irfs")
+ItemScene = ExtResource("3_item")
 ModRows = NodePath("../ModRows")
 EmptyHint = NodePath("../EmptyHint")
-ItemScene = ExtResource("3_item")
 
 [node name="ModRows" type="VBoxContainer" parent="." unique_id=-2077528714]
 layout_mode = 2

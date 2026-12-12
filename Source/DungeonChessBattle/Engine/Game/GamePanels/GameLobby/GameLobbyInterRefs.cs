@@ -2,7 +2,7 @@ using DungeonChessBattle.Game.Services;
 using Godot;
 using Microsoft.Extensions.Logging;
 
-namespace DungeonChessBattle.Game.GamePanels;
+namespace DungeonChessBattle.Game.GamePanels.GameLobby;
 
 /// <summary>
 /// GameLobby 的导出引用集合，将 [Export] 字段从主脚本分离到独立节点。

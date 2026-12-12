@@ -2,7 +2,8 @@ using DungeonChessBattle.Game.Services;
 using Godot;
 using Microsoft.Extensions.Logging;
 
-namespace DungeonChessBattle.Game.GamePanels;
+using UnitCardControl = DungeonChessBattle.Game.GamePanels.UnitCard.UnitCard;
+namespace DungeonChessBattle.Game.GamePanels.RoomPreparation.UnitSelectPanel;
 
 /// <summary>
 /// 角色选取面板。以网格形式展示所有可用单位，用户点击选择一个职业。
@@ -57,7 +58,7 @@ public partial class UnitSelectPanel : BaseGamePanel
 
         foreach (var config in ServiceLocator.ContentRegistry.GetPlayerSelectableUnits())
         {
-            var card = _refs.UnitCardScene.Instantiate<UnitCard>();
+            var card = _refs.UnitCardScene.Instantiate<UnitCardControl>();
             card.SetupUnit(config.ConfigKey, config.BaseConfig.MaxHealth);
             card.UnitSelected += OnCardSelected;
             _refs.UnitCardGrid.AddChild(card);

@@ -6,7 +6,8 @@ using DungeonChessBattle.Game.Services;
 using DungeonChessBattle.Session.Contracts;
 using DungeonChessBattle.Battle.Config.Contracts.Content;
 
-namespace DungeonChessBattle.Game.GamePanels;
+using UnitCardControl = DungeonChessBattle.Game.GamePanels.UnitCard.UnitCard;
+namespace DungeonChessBattle.Game.GamePanels.RoomPreparation;
 
 /// <summary>
 /// 房间准备界面。玩家进入房间后选择阵营单位并准备，房主在全员准备后开始战斗。
@@ -320,7 +321,7 @@ public partial class RoomPreparation : BaseGamePanel
 
         foreach (var player in players)
         {
-            var card = InterRefs.UnitCardScene.Instantiate<UnitCard>();
+            var card = InterRefs.UnitCardScene.Instantiate<UnitCardControl>();
             string? unitConfigKey = snapshot?.Units.FirstOrDefault(u => u.PlayerName == player.PlayerName)?.UnitConfigKey;
 
             if (unitConfigKey != null && ServiceLocator.ContentRegistry.GetUnit(unitConfigKey) is { } config)

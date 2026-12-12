@@ -1,7 +1,8 @@
 using DungeonChessBattle.Game.Services;
 using DungeonChessBattle.Lobby.Protocol.Dtos;
 
-namespace DungeonChessBattle.Game.GamePanels;
+using RoomInfoPanel = DungeonChessBattle.Game.GamePanels.RoomInfo.RoomInfo;
+namespace DungeonChessBattle.Game.GamePanels.GameLobby;
 
 /// <summary>
 /// GameLobby 的房间列表（招募板）UI 处理：列表刷新、卡片创建、选中与状态文字。
@@ -65,11 +66,11 @@ public partial class GameLobby
     /// </summary>
     /// <param name="room">房间列表条目。</param>
     /// <returns>创建好的房间卡片实例。</returns>
-    private RoomInfo CreateRoomInfoCard(RoomListing room)
+    private RoomInfoPanel CreateRoomInfoCard(RoomListing room)
     {
         if (InterRefs?.RoomInfoScene is null)
             throw new InvalidOperationException("RoomInfoScene is not assigned.");
-        var instance = InterRefs.RoomInfoScene.Instantiate<RoomInfo>();
+        var instance = InterRefs.RoomInfoScene.Instantiate<RoomInfoPanel>();
         instance.Setup(room);
         instance.RoomSelected += OnRoomSelected;
         return instance;

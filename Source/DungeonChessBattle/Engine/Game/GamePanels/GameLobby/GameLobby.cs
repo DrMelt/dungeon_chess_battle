@@ -4,9 +4,11 @@ using DungeonChessBattle.Battle.Client;
 using DungeonChessBattle.Lobby.Protocol.Dtos;
 using DungeonChessBattle.Game.Services;
 using DungeonChessBattle.Session.Contracts;
-using DungeonChessBattle.Game.ReplayUI;
 
-namespace DungeonChessBattle.Game.GamePanels;
+using DungeonChessBattle.Game.ReplayUI.ReplayPanel;
+using RoomPreparationPanel = DungeonChessBattle.Game.GamePanels.RoomPreparation.RoomPreparation;
+using RoomInfoPanel = DungeonChessBattle.Game.GamePanels.RoomInfo.RoomInfo;
+namespace DungeonChessBattle.Game.GamePanels.GameLobby;
 
 /// <summary>
 /// 游戏大厅主控脚本，负责房间列表展示（招募板）、创建/加入房间等操作。
@@ -22,7 +24,7 @@ public partial class GameLobby : BaseGamePanel
 
     /// <summary>房间准备界面引用。</summary>
     [Export]
-    private RoomPreparation? _roomPreparation;
+    private RoomPreparationPanel? _roomPreparation;
 
     /// <summary>回放入口面板引用，跨场景节点，由 MainScene 注入。</summary>
     [Export]
@@ -43,7 +45,7 @@ public partial class GameLobby : BaseGamePanel
     /// <summary>当前选中的房间 ID。</summary>
     private string? _selectedRoomId;
     /// <summary>房间 ID 到卡片节点的缓存。</summary>
-    private readonly Dictionary<string, RoomInfo> _roomInfoCache = [];
+    private readonly Dictionary<string, RoomInfoPanel> _roomInfoCache = [];
     /// <summary>缓存的服务端房间列表。</summary>
     private List<RoomListing>? _lastRoomListings;
     /// <summary>当前选中房间的列表配置。</summary>
