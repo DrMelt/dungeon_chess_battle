@@ -15,7 +15,7 @@ dotnet build DungeonChessBattle.slnx
 
 解决方案包含 Debug、ExportDebug、ExportRelease 与 Release 四个配置。Debug 构建引擎工程时自动构建服务端宿主工程，保证客户端拉起的服务器子进程与当前提交一致。
 
-项目版本在 `Directory.Build.props` 统一声明，包版本在 `Directory.Packages.props` 集中管理。
+目标框架、语言版本、可空与文档生成设置以及项目版本在 `Directory.Build.props` 统一声明，包版本在 `Directory.Packages.props` 集中管理。
 
 ## 源码运行
 

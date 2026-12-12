@@ -1,11 +1,4 @@
 <Project Sdk="Godot.NET.Sdk/4.8.0">
-  <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
-    <LangVersion>latest</LangVersion>
-    <ImplicitUsings>enable</ImplicitUsings>
-    <Nullable>enable</Nullable>
-    <GenerateDocumentationFile>true</GenerateDocumentationFile>
-  </PropertyGroup>
 
   <!-- mod 管理与展示装配都产出真实 Godot 对象，故与主工程同用 Godot.NET.Sdk。
        本库不定义 GodotObject 子类：可被 .tres/.tscn 引用的脚本类必须留在 Godot 工程目录内。
