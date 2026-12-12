@@ -29,7 +29,7 @@ public partial class ClickableStateBar : Control
     }
 
     /// <summary>鼠标是否悬停在该状态条上。</summary>
-    private bool mouseOn = false;
+    private bool mouseOn;
 
     /// <summary>当前绑定的单位只读视图。</summary>
     private IBattleUnitView? bindingUnit;
@@ -91,8 +91,8 @@ public partial class ClickableStateBar : Control
     {
         if (InterRefs == null || bindingUnit == null)
             return;
-        InterRefs.ContainerBuffsRef?.UpdateUI_WithUnit(bindingUnit);
-        InterRefs.HpStateBarRef?.UpdateUI_WithUnit(bindingUnit, SessionRef);
-        InterRefs.SkillProgressBarRef?.UpdateUI_WithUnit(bindingUnit);
+        InterRefs.ContainerBuffsRef?.UpdateUIWithUnit(bindingUnit);
+        InterRefs.HpStateBarRef?.UpdateUIWithUnit(bindingUnit, SessionRef);
+        InterRefs.SkillProgressBarRef?.UpdateUIWithUnit(bindingUnit);
     }
 }

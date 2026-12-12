@@ -1,4 +1,5 @@
 using System;
+using System.Globalization;
 using DungeonChessBattle.Battle.Config.Contracts.Combat;
 using DungeonChessBattle.Battle.Contracts.Combat;
 using DungeonChessBattle.Game.Services;
@@ -132,7 +133,7 @@ public partial class ButtonSkillBase : Button
             if (_labelCooldownTimeRef != null)
             {
                 _labelCooldownTimeRef.Visible = true;
-                _labelCooldownTimeRef.Text = remaining.ToString("F1");
+                _labelCooldownTimeRef.Text = remaining.ToString("F1", CultureInfo.CurrentCulture);
             }
         }
         else

@@ -1,5 +1,6 @@
 using System;
 using System.Diagnostics;
+using System.Globalization;
 using System.IO;
 using System.Net;
 using System.Net.Sockets;
@@ -143,13 +144,13 @@ public sealed class ServerProcessHost : IServerHost
                     psi.FileName = exe;
                 }
                 psi.ArgumentList.Add("--port");
-                psi.ArgumentList.Add(port.ToString());
+                psi.ArgumentList.Add(port.ToString(CultureInfo.InvariantCulture));
                 if (!string.IsNullOrEmpty(serverPassword))
                     psi.Environment[ServerProcessEnv.Password] = serverPassword;
                 if (!string.IsNullOrEmpty(_config.ModDirectory))
                     psi.Environment[ServerProcessEnv.ModDir] = _config.ModDirectory;
                 // 注入父进程 PID，供服务器端 ParentProcessWatcher 检测客户端存活（防孤儿）
-                psi.Environment[ServerProcessEnv.ParentPid] = System.Environment.ProcessId.ToString();
+                psi.Environment[ServerProcessEnv.ParentPid] = System.Environment.ProcessId.ToString(CultureInfo.InvariantCulture);
 
                 process = new Process { StartInfo = psi, EnableRaisingEvents = true };
                 process.OutputDataReceived += (_, e) => ForwardLog(e.Data);

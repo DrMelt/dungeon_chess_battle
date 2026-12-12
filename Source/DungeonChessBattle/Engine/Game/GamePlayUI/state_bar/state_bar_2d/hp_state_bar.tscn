@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://djjaubphsavfy"]
 
-[ext_resource type="Script" uid="uid://dyrf14c74kw7q" path="res://GamePlayUI/state_bar/state_bar_2d/HP_StateBar.cs" id="1_x7igp"]
+[ext_resource type="Script" uid="uid://dyrf14c74kw7q" path="res://GamePlayUI/state_bar/state_bar_2d/HpStateBar.cs" id="1_x7igp"]
 [ext_resource type="Resource" uid="uid://b0iwa5usgilno" path="res://GamePlayUI/user_ui_settings/res_user_ui_settings.tres" id="2_tflsb"]
-[ext_resource type="Script" uid="uid://dscn0j88s24xn" path="res://GamePlayUI/state_bar/state_bar_2d/HP_StateBarInterRefs.cs" id="4_hpstatebar_interrefs"]
+[ext_resource type="Script" uid="uid://dscn0j88s24xn" path="res://GamePlayUI/state_bar/state_bar_2d/HpStateBarInterRefs.cs" id="4_hpstatebar_interrefs"]
 
 [node name="HP_StateBar" type="Control" unique_id=803507202]
 light_mask = 0

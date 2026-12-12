@@ -73,6 +73,6 @@ public partial class StateBarMark : Control
     /// <summary>更新状态标记的位置与血条显示。</summary>
     private void UpdateMark(StateBarMark2d mark, IBattleUnitView unit)
     {
-        mark.UpdateUI_WithUnit(unit, _sessionRef);
+        mark.UpdateUIWithUnit(unit, _sessionRef);
     }
 }

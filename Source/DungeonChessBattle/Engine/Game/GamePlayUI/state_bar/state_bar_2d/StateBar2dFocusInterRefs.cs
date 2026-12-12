@@ -7,10 +7,10 @@ namespace DungeonChessBattle.Game.GamePlayUI;
 /// <summary>
 /// StateBar2d_Focus 的导出引用集合，将 [Export] 字段从主脚本分离到独立节点。
 /// </summary>
-public partial class StateBar2d_FocusInterRefs : Node
+public partial class StateBar2dFocusInterRefs : Node
 {
     /// <summary>日志记录器。</summary>
-    private static readonly ILogger<StateBar2d_FocusInterRefs> _logger = ServiceLocator.GetLogger<StateBar2d_FocusInterRefs>();
+    private static readonly ILogger<StateBar2dFocusInterRefs> _logger = ServiceLocator.GetLogger<StateBar2dFocusInterRefs>();
 
     /// <summary>玩家 UI 设置资源。</summary>
     [Export]
@@ -28,7 +28,7 @@ public partial class StateBar2d_FocusInterRefs : Node
 
     /// <summary>血条状态组件。</summary>
     [Export]
-    public HP_StateBar? PanelFocusStateRef
+    public HpStateBar? PanelFocusStateRef
     {
         get; set;
     }

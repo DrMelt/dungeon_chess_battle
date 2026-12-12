@@ -1,6 +1,6 @@
 using DungeonChessBattle.Battle.Contracts.Combat;
 
-namespace DungeonChessBattle.Game.GamePlayUI.skill_list;
+namespace DungeonChessBattle.Game.GamePlayUI;
 
 /// <summary>
 /// 技能施放动作抽象：把已确定的施放意图提交给战斗服务。

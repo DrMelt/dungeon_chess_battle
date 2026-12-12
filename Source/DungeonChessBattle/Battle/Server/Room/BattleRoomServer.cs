@@ -1,4 +1,5 @@
 using System.Collections.Concurrent;
+using System.Diagnostics.CodeAnalysis;
 using DungeonChessBattle.Battle.Contracts.Camp;
 using DungeonChessBattle.Battle.Contracts.ValueObjects;
 using DungeonChessBattle.Battle.Logic;
@@ -30,6 +31,8 @@ namespace DungeonChessBattle.Battle.Server;
 /// 线程所有权：EntityManager 的所有操作，初始化、CreatePawnEntity、RPC、Update，
 /// 全部发生在房间线程；大厅线程只负责生命周期管理，启动、等待初始化、停止。
 /// </summary>
+[SuppressMessage("Design", "CA1001:Types that own disposable fields should be disposable",
+    Justification = "房间生命周期由 Stop 收口，Stop 在房间线程退出后释放初始化信号。")]
 public partial class BattleRoomServer : INetEventListener
 {
     private readonly NetManager _netManager;

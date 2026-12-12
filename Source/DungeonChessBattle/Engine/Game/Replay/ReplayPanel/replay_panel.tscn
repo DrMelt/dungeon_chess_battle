@@ -52,7 +52,6 @@ vertical_alignment = 1
 [node name="StatusLabel" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1702459388]
 layout_mode = 2
 theme_override_font_sizes/font_size = 14
-text = ""
 horizontal_alignment = 1
 vertical_alignment = 1
 

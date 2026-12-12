@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 using DungeonChessBattle.Battle.Server.Contracts;
 
 namespace DungeonChessBattle.Server.Host;
@@ -9,6 +10,8 @@ namespace DungeonChessBattle.Server.Host;
 /// <param name="roomManager">战斗房间生命周期协调器。</param>
 /// <param name="logger">日志记录器。</param>
 /// <param name="interval">清理周期。</param>
+[SuppressMessage("Design", "CA1001:Types that own disposable fields should be disposable",
+    Justification = "生命周期由宿主 Start/Stop 收口，Stop 释放 CancellationTokenSource。")]
 public sealed class RoomCleanupLoop(IBattleRoomManager roomManager, ILogger<RoomCleanupLoop> logger,
     TimeSpan? interval = null)
 {

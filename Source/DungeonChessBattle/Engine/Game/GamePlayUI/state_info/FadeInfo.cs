@@ -19,7 +19,7 @@ public partial class FadeInfo : Control
     [Export]
     private float fadeTimeScale = 1.0f;
     /// <summary>当前淡出进度时间。</summary>
-    private float fadeTime = 0.0f;
+    private float fadeTime;
 
     /// <summary>
     /// 节点就绪：校验导出引用是否已赋值。

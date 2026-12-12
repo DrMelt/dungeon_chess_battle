@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using DungeonChessBattle.Battle.Contracts.Combat;
 using DungeonChessBattle.Battle.Contracts.ValueObjects;
 using DungeonChessBattle.Battle.Client;
-using DungeonChessBattle.Game.GamePlayUI.battle_event_log;
 using DungeonChessBattle.Game.BattleScene;
 using DungeonChessBattle.Game.Services;
 using Godot;

@@ -5,12 +5,12 @@ using Microsoft.Extensions.Logging;
 namespace DungeonChessBattle.Game.GamePlayUI;
 
 /// <summary>
-/// HP_StateBar 的导出引用集合，将 [Export] 字段从主脚本分离到独立节点。
+/// HpStateBar 的导出引用集合，将 [Export] 字段从主脚本分离到独立节点。
 /// </summary>
-public partial class HP_StateBarInterRefs : Node
+public partial class HpStateBarInterRefs : Node
 {
     /// <summary>日志记录器。</summary>
-    private static readonly ILogger<HP_StateBarInterRefs> _logger = ServiceLocator.GetLogger<HP_StateBarInterRefs>();
+    private static readonly ILogger<HpStateBarInterRefs> _logger = ServiceLocator.GetLogger<HpStateBarInterRefs>();
 
     /// <summary>玩家 UI 设置资源，用于获取阵营颜色。</summary>
     [Export]

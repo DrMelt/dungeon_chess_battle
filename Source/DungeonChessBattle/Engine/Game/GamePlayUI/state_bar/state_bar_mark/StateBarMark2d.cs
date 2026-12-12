@@ -28,13 +28,13 @@ public partial class StateBarMark2d : Control
     /// </summary>
     /// <param name="unit">目标单位只读视图。</param>
     /// <param name="session">战斗会话上下文，向下传递给血条做阵营关系着色。</param>
-    public void UpdateUI_WithUnit(IBattleUnitView unit, BattleSessionContext? session)
+    public void UpdateUIWithUnit(IBattleUnitView unit, BattleSessionContext? session)
     {
         var camera3D = GetViewport().GetCamera3D();
         var pos = unit.Position;
         var screenPos = camera3D.UnprojectPosition(new Vector3(pos.X, 0f, pos.Y) + Vector3.Up * 2.2f);
         GlobalPosition = screenPos;
 
-        InterRefs?.PanelUnitStateBarRef?.UpdateUI_WithUnit(unit, session);
+        InterRefs?.PanelUnitStateBarRef?.UpdateUIWithUnit(unit, session);
     }
 }

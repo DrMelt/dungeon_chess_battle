@@ -1,3 +1,4 @@
+using System.Globalization;
 using DungeonChessBattle.Game.Services;
 using Godot;
 using Microsoft.Extensions.Logging;
@@ -47,7 +48,7 @@ public partial class TookDamageInfo : FadeInfo
         {
             damageLabel.SelfModulate = playerUISettings.PhysicalInfoColor;
         }
-        damageLabel.Text = damage.ToString("F0");
+        damageLabel.Text = damage.ToString("F0", CultureInfo.CurrentCulture);
     }
 
     /// <summary>
@@ -60,7 +61,7 @@ public partial class TookDamageInfo : FadeInfo
         if (damageLabel == null)
             return;
         damageLabel.SelfModulate = color;
-        damageLabel.Text = value.ToString("F0");
+        damageLabel.Text = value.ToString("F0", CultureInfo.CurrentCulture);
     }
 
     /// <summary>

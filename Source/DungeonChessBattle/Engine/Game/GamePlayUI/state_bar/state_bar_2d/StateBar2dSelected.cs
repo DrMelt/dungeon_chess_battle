@@ -7,7 +7,7 @@ namespace DungeonChessBattle.Game.GamePlayUI;
 /// 焦点/选中单位的 2D 状态栏容器。
 /// 每帧按本地焦点单位刷新显示 Buff、状态与施法进度，无选中时隐藏。
 /// </summary>
-public partial class StateBar2d_Selected : Control
+public partial class StateBar2dSelected : Control
 {
 
     /// <summary>战斗会话上下文引用，提供本地焦点单位并向下传递给血条做阵营关系着色。</summary>
@@ -15,7 +15,7 @@ public partial class StateBar2d_Selected : Control
     private BattleSessionContext? _sessionRef;
 
     /// <summary>导出引用集合节点。</summary>
-    public StateBar2d_FocusInterRefs? InterRefs
+    public StateBar2dFocusInterRefs? InterRefs
     {
         get; private set;
     }
@@ -25,7 +25,7 @@ public partial class StateBar2d_Selected : Control
     /// </summary>
     public override void _Ready()
     {
-        InterRefs = GetNode<StateBar2d_FocusInterRefs>("StateBar2d_FocusInterRefs");
+        InterRefs = GetNode<StateBar2dFocusInterRefs>("StateBar2d_FocusInterRefs");
     }
 
     /// <summary>
@@ -42,9 +42,9 @@ public partial class StateBar2d_Selected : Control
         {
             Visible = true;
 
-            InterRefs.HboxContainerBuffsRef?.UpdateUI_WithUnit(focusUnit);
-            InterRefs.PanelFocusStateRef?.UpdateUI_WithUnit(focusUnit, _sessionRef);
-            InterRefs.PanelSkillProgressBarRef?.UpdateUI_WithUnit(focusUnit);
+            InterRefs.HboxContainerBuffsRef?.UpdateUIWithUnit(focusUnit);
+            InterRefs.PanelFocusStateRef?.UpdateUIWithUnit(focusUnit, _sessionRef);
+            InterRefs.PanelSkillProgressBarRef?.UpdateUIWithUnit(focusUnit);
         }
         else
         {

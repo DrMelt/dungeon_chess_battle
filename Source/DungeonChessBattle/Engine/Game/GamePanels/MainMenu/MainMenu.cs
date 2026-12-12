@@ -1,3 +1,4 @@
+using System.Globalization;
 using Godot;
 using Microsoft.Extensions.Logging;
 using DungeonChessBattle.Battle.Contracts.ValueObjects;
@@ -69,7 +70,7 @@ public partial class MainMenu : BaseGamePanel
         _gameLobby?.Visible = false;
 
         // 默认端口
-        InterRefs?.PortInput?.Text = LobbyTransport.DefaultPort.ToString();
+        InterRefs?.PortInput?.Text = LobbyTransport.DefaultPort.ToString(CultureInfo.InvariantCulture);
     }
 
     /// <summary>

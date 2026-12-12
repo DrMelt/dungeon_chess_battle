@@ -8,7 +8,6 @@ using DungeonChessBattle.Game.Services;
 using Godot;
 using Microsoft.Extensions.Logging;
 using DamageType = DungeonChessBattle.Battle.Contracts.Combat.DamageType;
-using DungeonChessBattle.Game.GamePlayUI.state_info;
 
 namespace DungeonChessBattle.Game.GamePlayUI;
 

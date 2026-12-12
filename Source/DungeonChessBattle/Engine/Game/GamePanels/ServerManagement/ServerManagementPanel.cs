@@ -1,3 +1,4 @@
+using System.Globalization;
 using Godot;
 using Microsoft.Extensions.Logging;
 using DungeonChessBattle.Game.Services;
@@ -37,7 +38,7 @@ public partial class ServerManagementPanel : BaseGamePanel
             return;
         }
 
-        InterRefs?.PortInput?.Text = LobbyTransport.DefaultPort.ToString();
+        InterRefs?.PortInput?.Text = LobbyTransport.DefaultPort.ToString(CultureInfo.InvariantCulture);
         InterRefs?.StartButton?.Pressed += OnStartPressed;
         var stopBtn = InterRefs?.StopButton;
         if (stopBtn is not null)

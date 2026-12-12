@@ -9,4 +9,4 @@ namespace DungeonChessBattle.Battle.Modding.Manager;
 [JsonSourceGenerationOptions(PropertyNamingPolicy = JsonKnownNamingPolicy.CamelCase)]
 [JsonSerializable(typeof(ModManifestJson))]
 [JsonSerializable(typeof(ModEnablementJson))]
-internal partial class ModJsonContext : JsonSerializerContext;
+internal sealed partial class ModJsonContext : JsonSerializerContext;

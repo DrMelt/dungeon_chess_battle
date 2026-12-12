@@ -1,3 +1,4 @@
+using System.Globalization;
 using DungeonChessBattle.Battle.Contracts.Buffs;
 using DungeonChessBattle.Battle.Contracts.Combat;
 using DungeonChessBattle.Game.Services;
@@ -70,7 +71,7 @@ public partial class TextureRectBuffIcon : TextureRect
             return;
 
         UpdateDurationLabel();
-        superpositionsLabelRef.Text = buff.Stacks.ToString();
+        superpositionsLabelRef.Text = buff.Stacks.ToString(CultureInfo.CurrentCulture);
 
         durationLabelRef.LabelSettings.FontColor =
             buff.SourceUnitId == focusUnit.UnitId ? fromFocusUnit : fromOther;
@@ -98,6 +99,6 @@ public partial class TextureRectBuffIcon : TextureRect
     {
         if (durationLabelRef == null || _focusUnit == null || BindingBuffData == null)
             return;
-        durationLabelRef.Text = BindingBuffData.Remaining.ToString("F0");
+        durationLabelRef.Text = BindingBuffData.Remaining.ToString("F0", CultureInfo.CurrentCulture);
     }
 }

@@ -13,11 +13,11 @@ namespace DungeonChessBattle.Battle.Client;
 public abstract class NetworkClientBase : INetEventListener
 {
     /// <summary>底层 LiteNetLib 网络管理器。</summary>
-    protected readonly NetManager _netClient;
+    protected NetManager NetClient { get; }
     /// <summary>当前连接的服务端 peer；未连接时为 null。</summary>
-    protected NetPeer? _serverPeer;
+    protected NetPeer? ServerPeer { get; set; }
     /// <summary>日志记录器。</summary>
-    protected readonly ILogger _logger;
+    protected ILogger Logger { get; }
 
     /// <summary>完全连接成功事件。</summary>
     public event Action? OnFullyConnected;
@@ -25,13 +25,13 @@ public abstract class NetworkClientBase : INetEventListener
     public event Action? OnFullyDisconnected;
 
     /// <summary>当前是否已连接到服务端。</summary>
-    public bool IsConnected => _serverPeer != null;
+    public bool IsConnected => ServerPeer != null;
 
     /// <param name="logger">日志记录器。</param>
     protected NetworkClientBase(ILogger logger)
     {
-        _logger = logger;
-        _netClient = new NetManager(this);
+        Logger = logger;
+        NetClient = new NetManager(this);
     }
 
     /// <summary>
@@ -39,8 +39,8 @@ public abstract class NetworkClientBase : INetEventListener
     /// </summary>
     public virtual void Connect(string host, int port, string connectionKey)
     {
-        _netClient.Start();
-        _netClient.Connect(host, port, connectionKey);
+        NetClient.Start();
+        NetClient.Connect(host, port, connectionKey);
     }
 
     /// <summary>
@@ -50,15 +50,15 @@ public abstract class NetworkClientBase : INetEventListener
     public virtual void Reconnect(string host, int port, string connectionKey)
     {
         OnReconnectCleanup();
-        _netClient.Start();
-        _netClient.Connect(host, port, connectionKey);
+        NetClient.Start();
+        NetClient.Connect(host, port, connectionKey);
     }
 
     /// <summary>子类重写以在重连时清理自身状态。</summary>
     protected virtual void OnReconnectCleanup()
     {
-        _netClient.Stop();
-        _serverPeer = null;
+        NetClient.Stop();
+        ServerPeer = null;
     }
 
     /// <summary>
@@ -67,13 +67,13 @@ public abstract class NetworkClientBase : INetEventListener
     public virtual void Disconnect()
     {
         OnDisconnectCleanup();
-        _netClient.Stop();
+        NetClient.Stop();
     }
 
     /// <summary>子类重写以在断开时清理自身状态。</summary>
     protected virtual void OnDisconnectCleanup()
     {
-        _serverPeer = null;
+        ServerPeer = null;
     }
 
     /// <summary>
@@ -83,7 +83,7 @@ public abstract class NetworkClientBase : INetEventListener
     /// <param name="delta">距上一帧的秒数。</param>
     public virtual void Update(float delta)
     {
-        _netClient.PollEvents();
+        NetClient.PollEvents();
         UpdateAfterPollEvents(delta);
     }
 
@@ -95,26 +95,26 @@ public abstract class NetworkClientBase : INetEventListener
     /// <summary>发送原始字节数据到服务端。</summary>
     public void SendCommand(byte[] messageBytes)
     {
-        if (_serverPeer == null)
+        if (ServerPeer == null)
             return;
-        _serverPeer.Send(messageBytes, DeliveryMethod.ReliableOrdered);
+        ServerPeer.Send(messageBytes, DeliveryMethod.ReliableOrdered);
     }
 
     #region INetEventListener 骨架
 
     void INetEventListener.OnPeerConnected(NetPeer peer)
     {
-        _serverPeer = peer;
-        if (_logger.IsEnabled(LogLevel.Information))
-            _logger.LogInformation("Connected. PeerId={PeerId}", peer.Id);
+        ServerPeer = peer;
+        if (Logger.IsEnabled(LogLevel.Information))
+            Logger.LogInformation("Connected. PeerId={PeerId}", peer.Id);
         OnPeerConnectedInternal(peer);
         OnFullyConnected?.Invoke();
     }
 
     void INetEventListener.OnPeerDisconnected(NetPeer peer, DisconnectInfo disconnectInfo)
     {
-        if (_logger.IsEnabled(LogLevel.Information))
-            _logger.LogInformation("Disconnected. Reason={Reason}", disconnectInfo.Reason);
+        if (Logger.IsEnabled(LogLevel.Information))
+            Logger.LogInformation("Disconnected. Reason={Reason}", disconnectInfo.Reason);
         OnPeerDisconnectedInternal(peer, disconnectInfo);
         OnFullyDisconnected?.Invoke();
     }

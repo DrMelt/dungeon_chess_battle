@@ -23,8 +23,8 @@ public partial class RoomBattleClient
             // 房间标识随同步线缆到达，先过值对象判定：非法即视为无标识，事件不外发房间 ID
             _currentRoomId = RoomId.TryCreate(entity.RoomId.Value) ?? RoomId.None;
         }
-        if (_logger.IsEnabled(LogLevel.Information))
-            _logger.LogInformation("Room entity created: {RoomId}, phase={Phase}, startUnix={StartUnix}, dungeonKey={DungeonKey}",
+        if (Logger.IsEnabled(LogLevel.Information))
+            Logger.LogInformation("Room entity created: {RoomId}, phase={Phase}, startUnix={StartUnix}, dungeonKey={DungeonKey}",
                 entity.RoomId.Value, (BattlePhase)entity.BattlePhase.Value,
                 entity.BattleStartUnixTime.Value, entity.DungeonKey.Value);
     }
@@ -37,8 +37,8 @@ public partial class RoomBattleClient
         // 只构建领域单位并注册；位移、生命等状态由 ClientBattleLoop 每渲染帧从 SyncVar 回填。
         AddPawnUnit(pawn);
 
-        if (_logger.IsEnabled(LogLevel.Information))
-            _logger.LogInformation("UnitPawn entity created: {UnitName}, Camps={Camps}, Pos={Position}",
+        if (Logger.IsEnabled(LogLevel.Information))
+            Logger.LogInformation("UnitPawn entity created: {UnitName}, Camps={Camps}, Pos={Position}",
                 unitName, string.Join(",", pawn.CampTags), pawn.Position.Value);
     }
 
@@ -51,8 +51,8 @@ public partial class RoomBattleClient
     private void OnUnitControllerCreated(UnitController controller)
     {
         var pawnName = controller.ControlledEntity?.UnitKeyName.Value ?? "(null)";
-        if (_logger.IsEnabled(LogLevel.Information))
-            _logger.LogInformation(
+        if (Logger.IsEnabled(LogLevel.Information))
+            Logger.LogInformation(
                 "UnitController constructed: PawnName={PawnName}, IsLocalControlled={IsLocalControlled}, AlreadyBound={AlreadyBound}",
                 pawnName, controller.IsLocalControlled, _localController != null);
 
@@ -61,8 +61,8 @@ public partial class RoomBattleClient
 
         _localController = controller;
         _localNetId = controller.ControlledEntity?.Id ?? 0;
-        if (_logger.IsEnabled(LogLevel.Information))
-            _logger.LogInformation("Local UnitController bound: {PawnName}", pawnName);
+        if (Logger.IsEnabled(LogLevel.Information))
+            Logger.LogInformation("Local UnitController bound: {PawnName}", pawnName);
     }
 
 }

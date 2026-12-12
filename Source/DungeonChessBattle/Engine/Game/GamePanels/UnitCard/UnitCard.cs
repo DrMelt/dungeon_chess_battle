@@ -1,3 +1,4 @@
+using System.Globalization;
 using DungeonChessBattle.Game.Services;
 using Godot;
 using Microsoft.Extensions.Logging;
@@ -73,7 +74,7 @@ public partial class UnitCard : Control
     {
         UnitConfigKey = configKey;
         _nameText = ServiceLocator.ModAssets?.Registry.GetUnit(configKey)?.DisplayLabel ?? configKey;
-        _hpValueText = maxHealth.ToString("F0");
+        _hpValueText = maxHealth.ToString("F0", CultureInfo.CurrentCulture);
         ApplyTexts();
     }
 

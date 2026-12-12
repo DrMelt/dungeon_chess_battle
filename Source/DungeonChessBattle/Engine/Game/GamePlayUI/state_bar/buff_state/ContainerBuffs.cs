@@ -45,7 +45,7 @@ public partial class ContainerBuffs : Control
     /// 按当前单位刷新 Buff 图标：同步源列表，仅增删时建/删图标，内容变化由图标内部短路刷新。
     /// </summary>
     /// <param name="unit">目标单位只读视图，null 表示清空。</param>
-    public void UpdateUI_WithUnit(IBattleUnitView? unit)
+    public void UpdateUIWithUnit(IBattleUnitView? unit)
     {
         _focusUnit = unit;
         if (InterRefs == null)

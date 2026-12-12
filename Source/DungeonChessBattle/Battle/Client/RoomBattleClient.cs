@@ -317,7 +317,7 @@ public partial class RoomBattleClient(ILogger<RoomBattleClient> logger,
         }
         catch (Exception ex) when (IsMalformedFrame(ex))
         {
-            _logger.LogWarning(ex, "Discard malformed entity sync frame: {Reason}", ex.Message);
+            Logger.LogWarning(ex, "Discard malformed entity sync frame: {Reason}", ex.Message);
         }
     }
 
@@ -340,7 +340,7 @@ public partial class RoomBattleClient(ILogger<RoomBattleClient> logger,
         }
         catch (Exception ex) when (IsMalformedFrame(ex))
         {
-            _logger.LogWarning(ex, "Discard malformed reliable battle event log: {Reason}", ex.Message);
+            Logger.LogWarning(ex, "Discard malformed reliable battle event log: {Reason}", ex.Message);
             return;
         }
         if (log.Events is not { Length: > 0 })
@@ -388,8 +388,8 @@ public partial class RoomBattleClient(ILogger<RoomBattleClient> logger,
         // 展示取数：ClientBattleLoop 的 VisualUpdate 每渲染帧把 SyncVar 读数回填进本地 BattleScene。
         _entityManager.AddLocalSingleton(new ClientBattleLoop(this));
 
-        if (_logger.IsEnabled(LogLevel.Information))
-            _logger.LogInformation("LES EntityManager created for peer {PeerId}", peer.Id);
+        if (Logger.IsEnabled(LogLevel.Information))
+            Logger.LogInformation("LES EntityManager created for peer {PeerId}", peer.Id);
     }
 
     /// <summary>对端断开时清理房间会话状态。</summary>
@@ -431,8 +431,8 @@ public partial class RoomBattleClient(ILogger<RoomBattleClient> logger,
         };
         controller.SendCastSkillRequest(req, onResult =>
         {
-            if (!onResult && _logger.IsEnabled(LogLevel.Information))
-                _logger.LogInformation("CastSkill rejected by server: skill={SkillId}, target={TargetId}",
+            if (!onResult && Logger.IsEnabled(LogLevel.Information))
+                Logger.LogInformation("CastSkill rejected by server: skill={SkillId}, target={TargetId}",
                     skillId, targetNetId);
         });
     }
@@ -450,12 +450,12 @@ public partial class RoomBattleClient(ILogger<RoomBattleClient> logger,
 
         controller.SendSetFocusTargetRequest(new SetFocusTargetRequest { TargetNetId = targetNetId }, onResult =>
         {
-            if (!onResult && _logger.IsEnabled(LogLevel.Debug))
-                _logger.LogDebug("SetFocusTarget rejected by server: target={TargetId}", targetNetId);
+            if (!onResult && Logger.IsEnabled(LogLevel.Debug))
+                Logger.LogDebug("SetFocusTarget rejected by server: target={TargetId}", targetNetId);
         });
 
-        if (_logger.IsEnabled(LogLevel.Debug))
-            _logger.LogDebug("SetFocusTarget: unit={UnitId} -> target={TargetId}", _localNetId, targetNetId);
+        if (Logger.IsEnabled(LogLevel.Debug))
+            Logger.LogDebug("SetFocusTarget: unit={UnitId} -> target={TargetId}", _localNetId, targetNetId);
     }
 
     /// <summary>Godot UI 层调用，提交当前帧的移动输入到 LES 框架。
@@ -466,12 +466,12 @@ public partial class RoomBattleClient(ILogger<RoomBattleClient> logger,
         if (_localController != null)
         {
             _localController.SubmitInput(moveDir);
-            if (_logger.IsEnabled(LogLevel.Trace))
-                _logger.LogTrace("Input submitted: dir={MoveDir}", moveDir);
+            if (Logger.IsEnabled(LogLevel.Trace))
+                Logger.LogTrace("Input submitted: dir={MoveDir}", moveDir);
         }
-        else if (_logger.IsEnabled(LogLevel.Warning) && moveDir != System.Numerics.Vector2.Zero)
+        else if (Logger.IsEnabled(LogLevel.Warning) && moveDir != System.Numerics.Vector2.Zero)
         {
-            _logger.LogWarning("Local controller not ready, input dropped: dir={MoveDir}", moveDir);
+            Logger.LogWarning("Local controller not ready, input dropped: dir={MoveDir}", moveDir);
         }
     }
 
@@ -488,7 +488,7 @@ public partial class RoomBattleClient(ILogger<RoomBattleClient> logger,
     {
         get
         {
-            var peer = _serverPeer;
+            var peer = ServerPeer;
             return new TransportMetrics(
                 peer?.RoundTripTime ?? 0, peer?.Ping ?? 0,
                 _packetsInPerSecond, _bytesInPerSecond, _packetsOutPerSecond, _bytesOutPerSecond,
@@ -543,7 +543,7 @@ public partial class RoomBattleClient(ILogger<RoomBattleClient> logger,
     {
         get
         {
-            var peer = _serverPeer;
+            var peer = ServerPeer;
             string host = peer?.Address.ToString() ?? "";
             int port = peer?.Port ?? 0;
             return new NetworkStatusSnapshot(IsConnected, host, port, TransportMetrics, BattleEntityMetrics);

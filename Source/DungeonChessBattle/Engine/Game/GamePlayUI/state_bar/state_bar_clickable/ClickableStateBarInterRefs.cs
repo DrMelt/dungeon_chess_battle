@@ -28,7 +28,7 @@ public partial class ClickableStateBarInterRefs : Node
 
     /// <summary>血条状态组件。</summary>
     [Export]
-    public HP_StateBar? HpStateBarRef
+    public HpStateBar? HpStateBarRef
     {
         get; set;
     }

@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Globalization;
 using DungeonChessBattle.Battle.Contracts.Combat;
 using DungeonChessBattle.Game.Services;
 using Godot;
@@ -36,7 +37,7 @@ public partial class SkillProgressBar : Control
     /// 根据单位数值视图刷新施法进度条；无施法时隐藏。
     /// </summary>
     /// <param name="unit">目标单位数值视图。</param>
-    public void UpdateUI_WithUnit(ICombatValuesView unit)
+    public void UpdateUIWithUnit(ICombatValuesView unit)
     {
         if (InterRefs == null)
             return;
@@ -60,7 +61,7 @@ public partial class SkillProgressBar : Control
         Visible = true;
         InterRefs.LabelSkillNameRef?.Text = ServiceLocator.ModAssets?.Registry.GetSkill(castingKey)?.DisplayLabel ?? castingKey.Id;
         var remaining = unit.SkillCastRemaining;
-        InterRefs.LabelRemainingTimeRef?.Text = remaining.ToString("F1");
+        InterRefs.LabelRemainingTimeRef?.Text = remaining.ToString("F1", CultureInfo.CurrentCulture);
         var total = Mathf.Max(config.SpellTime, 0.001f);
         InterRefs.ProgressBarRef?.Value = Mathf.Clamp(1f - remaining / total, 0f, 1f);
     }

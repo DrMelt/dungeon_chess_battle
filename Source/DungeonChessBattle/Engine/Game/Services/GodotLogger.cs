@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Concurrent;
+using System.Globalization;
 using Godot;
 using Microsoft.Extensions.Logging;
 
@@ -70,7 +71,7 @@ internal sealed class GodotLogger(string categoryName) : ILogger
             return;
 
         string message = formatter(state, exception);
-        string timestamp = DateTime.Now.ToString("HH:mm:ss.fff");
+        string timestamp = DateTime.Now.ToString("HH:mm:ss.fff", CultureInfo.InvariantCulture);
         string full = $"[{timestamp}] [{_categoryName}] {message}";
         if (exception != null)
             full += $"\n{exception}";

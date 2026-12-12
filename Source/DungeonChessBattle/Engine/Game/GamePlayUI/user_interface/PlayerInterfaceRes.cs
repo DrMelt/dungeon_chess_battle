@@ -30,7 +30,7 @@ public partial class PlayerInterfaceRes : Resource
     {
         get;
         set;
-    } = null;
+    }
 
     /// <summary>当前是否在等待技能目标选择（由 SkillsList 写入，战斗输入应阻塞）。</summary>
     public bool IsWaitingSkillTarget

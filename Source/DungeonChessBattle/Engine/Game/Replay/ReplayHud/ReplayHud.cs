@@ -1,4 +1,6 @@
 using System;
+using System.Globalization;
+using System.Text;
 using DungeonChessBattle.Game.Services;
 using Godot;
 using Microsoft.Extensions.Logging;
@@ -29,6 +31,8 @@ public partial class ReplayHud : Control
     private const string PlayText = "播放";
     /// <summary>倍速按钮文案模板。</summary>
     private const string SpeedText = "倍速 {0:0}x";
+    /// <summary>倍速按钮文案的编译期复合格式。</summary>
+    private static readonly CompositeFormat SpeedFormat = CompositeFormat.Parse(SpeedText);
 
     /// <summary>节点就绪：获取引用集合并绑定控制按钮与进度滑条。</summary>
     public override void _Ready()
@@ -66,7 +70,7 @@ public partial class ReplayHud : Control
         if (_refs.PlayButton is { } play)
             play.Text = _coordinator?.IsPaused == true ? PlayText : PauseText;
         if (_refs.SpeedButton is { } speed)
-            speed.Text = string.Format(SpeedText, _coordinator?.PlaySpeed ?? 1f);
+            speed.Text = string.Format(CultureInfo.CurrentCulture, SpeedFormat, _coordinator?.PlaySpeed ?? 1f);
     }
 
     /// <summary>播放/暂停按钮回调。</summary>

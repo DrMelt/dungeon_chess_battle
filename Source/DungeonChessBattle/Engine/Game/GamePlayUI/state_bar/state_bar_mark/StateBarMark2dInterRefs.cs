@@ -14,7 +14,7 @@ public partial class StateBarMark2dInterRefs : Node
 
     /// <summary>单位血条状态组件。</summary>
     [Export]
-    public HP_StateBar? PanelUnitStateBarRef
+    public HpStateBar? PanelUnitStateBarRef
     {
         get; private set;
     }

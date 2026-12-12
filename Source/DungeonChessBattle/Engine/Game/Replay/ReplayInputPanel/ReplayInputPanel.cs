@@ -1,4 +1,5 @@
 using System;
+using System.Globalization;
 using System.Text;
 using DungeonChessBattle.Game.Services;
 using DungeonChessBattle.Replay;
@@ -128,7 +129,7 @@ public partial class ReplayInputPanel : Control
         {
             string color = ColorFor(i, index);
             string marker = i == index ? CurrentMarker : "  ";
-            text.Append($"[color={color}]{marker}{Line(engine, entries[i])}[/color]\n");
+            text.Append(CultureInfo.CurrentCulture, $"[color={color}]{marker}{Line(engine, entries[i])}[/color]\n");
         }
 
         if (_refs?.ListLabel is { } label)

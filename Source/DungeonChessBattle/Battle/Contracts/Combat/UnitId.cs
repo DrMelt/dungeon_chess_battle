@@ -1,3 +1,5 @@
+using System.Globalization;
+
 namespace DungeonChessBattle.Battle.Contracts.Combat;
 
 /// <summary>
@@ -30,5 +32,5 @@ public readonly record struct UnitId
     public static implicit operator ushort(UnitId id) => id._value;
 
     /// <inheritdoc />
-    public override string ToString() => _value.ToString();
+    public override string ToString() => _value.ToString(CultureInfo.InvariantCulture);
 }

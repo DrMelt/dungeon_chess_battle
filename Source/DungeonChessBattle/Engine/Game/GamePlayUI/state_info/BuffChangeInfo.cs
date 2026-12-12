@@ -2,7 +2,6 @@ using DungeonChessBattle.Battle.Contracts.ValueObjects;
 using DungeonChessBattle.Game.Services;
 using Godot;
 using Microsoft.Extensions.Logging;
-using DungeonChessBattle.Game.GamePlayUI.state_info;
 
 namespace DungeonChessBattle.Game.GamePlayUI;
 
